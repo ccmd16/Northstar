@@ -1,0 +1,31 @@
+DMBOT Motor Driver--V3.0
+ Debug Info:
+Firmware Version: 7318
+Sub Version: 009
+Imax: 41.044777
+ I_U Offset:     2141.0500
+ I_V Offset:     2088.5259
+ I_W Offset:     2114.3159
+ Position Sensor Electrical Offset:   -2.7922
+ Mechanical Offset:   0.0000
+ Output Position:  2.8904
+ CAN ID:     0x006
+ MASTER ID:  0x016
+ CAN Baud: 1.00Mbps
+
+ Motor Info:
+ Rs  = 92.0854 m
+ Ls  = 41.6447 H
+ f = 0.0044 Wb
+V_BUS=25.8901
+
+ Control Mode :
+1:MIT Mode <----
+2:position-speed cascade Mode
+3:speed Mode
+4:Hybrid control Mode
+
+ Commands:
+ m - Motor Mode
+ s - Setup Mode
+ esc - Exit to Menu
