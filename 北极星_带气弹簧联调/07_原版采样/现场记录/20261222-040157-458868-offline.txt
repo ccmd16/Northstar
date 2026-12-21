@@ -1,0 +1,10 @@
+Stage offline using original InstallVehicle.py, original v4 and OBSERVE with local xPack OpenOCD
+xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:44)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+shutdown command invoked
+v4 42780 305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623
+observe d39059ac18d0 66012 9ce792d31c36d811830392517b5a8012fc6bb7607e165267a6f19efa216dae8a
+仅检查文件，未连接设备。第二行为目标。
+Verified files and OpenOCD target configuration.

@@ -1,0 +1,59 @@
+2026-12-22T03:37:42.004057 query-once
+2026-12-22T03:37:42.004562 ReadJoints.py.txt
+Horco Horco CMSIS-DAP be784c3e
+DP 0x6ba02477
+Chip 0x10016483 Core 0x411fc272 Halted False
+Same board True
+PC15 high, CAN1 listen only, TX disconnected, pending=0, rounds 0
+rounds 0 rc 0 sent 0 reply 0x0 duplicate 0x0
+
+exit 0
+2026-12-22T03:37:43.640638 ReadJoints.py.txt --query-once
+Horco Horco CMSIS-DAP be784c3e
+DP 0x6ba02477
+Chip 0x10016483 Core 0x411fc272 Halted False
+Same board True
+PC15 high, CAN1 listen only, TX disconnected, pending=0, rounds 0
+Restored PC15 high, CAN1 listen only, TX disconnected, pending=0
+rounds 1 rc 0 sent 12 reply 0xfff duplicate 0x0
+3 ESC_ID rx=0x013 value=3 OK
+3 MST_ID rx=0x013 value=19 OK
+3 CTRL_MODE rx=0x013 value=1 OK
+4 ESC_ID rx=0x014 value=4 OK
+4 MST_ID rx=0x014 value=20 OK
+4 CTRL_MODE rx=0x014 value=1 OK
+5 ESC_ID rx=0x015 value=5 OK
+5 MST_ID rx=0x015 value=21 OK
+5 CTRL_MODE rx=0x015 value=1 OK
+6 ESC_ID rx=0x016 value=6 OK
+6 MST_ID rx=0x016 value=22 OK
+6 CTRL_MODE rx=0x016 value=1 OK
+
+exit 0
+2026-12-22T03:37:46.008525 ReadMonitor.py.txt
+time 2026-12-22T03:37:47.199320 probe be784c3e
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 DHCSR 0x10000
+CCCR 0x20 PD0/PD1 mode,pull,af 0x2 0x5 0x99 TX pending/sent [(0, 0), (0, 0), (0, 0)] other CCCR [1, 1] IR 0x200
+DM rounds 1 PC15 high True
+status 0x4e533031 init 0 ready 1 uptime 242452 count 487612 ids 6 overflow,rxErr,overrun [0, 0, 0]
+ID 0x202 count 244017 last 242475 flags 0 DLC 8 data 1067000000021300
+ID 0x201 count 243598 last 242481 flags 0 DLC 8 data 10610000ffbb1100
+ID 0x13 count 3 last 240697 flags 0 DLC 8 data 0300330a01000000
+ID 0x14 count 3 last 240773 flags 0 DLC 8 data 0400330a01000000
+ID 0x15 count 3 last 240849 flags 0 DLC 8 data 0500330a01000000
+ID 0x16 count 3 last 240924 flags 0 DLC 8 data 0600330a01000000
+CCCR 0x20 PD0/PD1 mode,pull,af 0x2 0x5 0x99 TX pending/sent [(0, 0), (0, 0), (0, 0)] other CCCR [1, 1] IR 0x200
+DM rounds 1 PC15 high True
+status 0x4e533031 init 0 ready 1 uptime 244161 count 491045 ids 6 overflow,rxErr,overrun [0, 0, 0]
+ID 0x202 count 245737 last 244173 flags 0 DLC 8 data 1067000001401300
+ID 0x201 count 245316 last 244179 flags 0 DLC 8 data 10610000ffbb1100
+ID 0x13 count 3 last 240697 flags 0 DLC 8 data 0300330a01000000
+ID 0x14 count 3 last 240773 flags 0 DLC 8 data 0400330a01000000
+ID 0x15 count 3 last 240849 flags 0 DLC 8 data 0500330a01000000
+ID 0x16 count 3 last 240924 flags 0 DLC 8 data 0600330a01000000
+PASS
+
+exit 0
+Restored passive state verified. Matching joint fields: 12 /12.
+PASS 12 verified fields + passive state

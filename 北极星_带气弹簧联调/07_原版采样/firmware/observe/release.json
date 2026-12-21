@@ -1,0 +1,143 @@
+{
+    "mode": "observe",
+    "sha256": "9ce792d31c36d811830392517b5a8012fc6bb7607e165267a6f19efa216dae8a",
+    "settings": {
+        "pulse": null,
+        "duration": null,
+        "ramp": null,
+        "saturation": null,
+        "maxPitch": null,
+        "maxRoll": null,
+        "armTilt": null,
+        "trim": null,
+        "radius": null,
+        "maxSpeed": null,
+        "maxYaw": null,
+        "accel": null,
+        "yawGain": null,
+        "maxError": null,
+        "rcMs": null,
+        "wheelMs": null,
+        "hipMs": null,
+        "mode": "observe",
+        "axis": null,
+        "activeHips": true,
+        "radio": "CRSF",
+        "map": [
+            1,
+            2,
+            3
+        ],
+        "forward": null,
+        "turn": null,
+        "wheelNmPerAmp": [
+            null,
+            null
+        ],
+        "gain": [
+            null,
+            null,
+            null,
+            null
+        ],
+        "motor": [
+            {
+                "feedback": null,
+                "output": null,
+                "limit": null,
+                "measuredMax": null,
+                "speedMax": null,
+                "temperature": null
+            },
+            {
+                "feedback": null,
+                "output": null,
+                "limit": null,
+                "measuredMax": null,
+                "speedMax": null,
+                "temperature": null
+            },
+            {
+                "feedback": null,
+                "output": null,
+                "limit": null,
+                "measuredMax": null,
+                "speedMax": null,
+                "temperature": null
+            },
+            {
+                "feedback": null,
+                "output": null,
+                "limit": null,
+                "measuredMax": null,
+                "speedMax": null,
+                "temperature": null
+            },
+            {
+                "feedback": null,
+                "output": null,
+                "limit": null,
+                "measuredMax": null,
+                "speedMax": null,
+                "temperature": null
+            },
+            {
+                "feedback": null,
+                "output": null,
+                "limit": null,
+                "measuredMax": null,
+                "speedMax": null,
+                "temperature": null
+            }
+        ],
+        "hip": [
+            {
+                "zero": null,
+                "scale": null,
+                "min": null,
+                "max": null,
+                "hold": null,
+                "tolerance": null,
+                "bias": null,
+                "kp": null,
+                "kd": null
+            },
+            {
+                "zero": null,
+                "scale": null,
+                "min": null,
+                "max": null,
+                "hold": null,
+                "tolerance": null,
+                "bias": null,
+                "kp": null,
+                "kd": null
+            },
+            {
+                "zero": null,
+                "scale": null,
+                "min": null,
+                "max": null,
+                "hold": null,
+                "tolerance": null,
+                "bias": null,
+                "kp": null,
+                "kd": null
+            },
+            {
+                "zero": null,
+                "scale": null,
+                "min": null,
+                "max": null,
+                "hold": null,
+                "tolerance": null,
+                "bias": null,
+                "kp": null,
+                "kd": null
+            }
+        ],
+        "review": "",
+        "evidence": ""
+    },
+    "tag": "d39059ac18d0"
+}

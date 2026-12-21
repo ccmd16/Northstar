@@ -1,0 +1,56 @@
+2026-12-22T05:23:50.518505 v4-long-status
+Horco Horco CMSIS-DAP be784c3e SWD CAN1 status only / no reset, halt, flash or actuator commands
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 Halted False
+Same MC02 UID True
+vectors 0x24002080 0x800154d
+Flash 42780 bytes SHA256 305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623
+V4 EXACT MATCH
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [3267908, 6614527, 6, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+CAN1 controller {'0x0': '0x32141218', '0x4': '0x87654321', '0xc': '0xa33', '0x10': '0x80', '0x14': '0x0', '0x18': '0x20', '0x1c': '0x12003a13', '0x20': '0x0', '0x28': '0xffff0000', '0x48': '0x0', '0x50': '0x0', '0x54': '0x1b829099', '0x58': '0x99', '0x5c': '0x3', '0x80': '0x2b', '0x84': '0x1c0000', '0x88': '0x80070', '0xa0': '0x300b0', '0xb0': '0x30188', '0xbc': '0x777', '0xc0': '0x43000278', '0xc4': '0x0', '0xc8': '0x7', '0xcc': '0x0', '0xd8': '0x0', '0xdc': '0x0', '0xe0': '0xffffffff', '0xe4': '0x0', '0xf0': '0x30260', '0xf4': '0x0'}
+GPIOD mode, type, pull, af, input 0xfffaeae2 0x0 0x41015 0x7770809 0x366
+ID 0x202 count 3309825 last 3268012 flags 0 DLC 8 0e140000fff81300
+wheel 0x202 rpm 0 temp 19
+ID 0x201 count 3304222 last 3268011 flags 0 DLC 8 1dd6000000211300
+wheel 0x201 rpm 0 temp 19
+ID 0x13 count 169 last 3120480 flags 0 DLC 8 035da07ff8001714
+ID 0x14 count 167 last 3120681 flags 0 DLC 8 0478267ff7fe1714
+ID 0x15 count 163 last 3120118 flags 0 DLC 8 058ec47ff7ff1814
+ID 0x16 count 162 last 3120289 flags 0 DLC 8 0664a77ff7ff1514
+ID 0x202 count 3310200 last 3268382 flags 0 DLC 8 0e140000fff81300
+wheel 0x202 rpm 0 temp 19
+ID 0x201 count 3304596 last 3268381 flags 0 DLC 8 1dd6000000211300
+wheel 0x201 rpm 0 temp 19
+ID 0x13 count 169 last 3120480 flags 0 DLC 8 035da07ff8001714
+ID 0x14 count 167 last 3120681 flags 0 DLC 8 0478267ff7fe1714
+ID 0x15 count 163 last 3120118 flags 0 DLC 8 058ec47ff7ff1814
+ID 0x16 count 162 last 3120289 flags 0 DLC 8 0664a77ff7ff1514
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [3268371, 6615472, 6, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+Preflight passed, timed once per slot, max 300 s. Stop marker 北极星_带气弹簧联调\07_原版采样\现场记录\20261222-052349-143629-stop.request
+LIVE 4/4 fresh disabled replies. UTC-local 2026-12-22T05:23:53.457632 elapsed 1.5 s {3: 2, 4: 2, 5: 2, 6: 2} lost {3: 0, 4: 0, 5: 0, 6: 0}
+RECOVERED: MON=1, DAR=0, PD1 detached, AF restored, 54 TX words restored, config identical
+READY WHL: passive, baseline captured {3: 2, 4: 2, 5: 2, 6: 2} 2026-12-22T05:23:53.529549
+Both wheel motions observed {513: 353, 514: 217} seconds 28.83
+Resuming status-only stream 2026-12-22T05:24:20.856270
+seconds 30.9 unique {3: 5, 4: 5, 5: 5, 6: 4} gaps {3: 0, 4: 0, 5: 0, 6: 0} wheels rpm [0, 0] last rad [-4.045, -1.4384, 2.1906, -2.1086]
+seconds 41.1 unique {3: 19, 4: 17, 5: 16, 6: 18} gaps {3: 0, 4: 1, 5: 2, 6: 0} wheels rpm [0, 0] last rad [-3.506, -0.7349, 1.3006, -2.7461]
+seconds 51.1 unique {3: 31, 4: 31, 5: 29, 6: 31} gaps {3: 1, 4: 1, 5: 2, 6: 0} wheels rpm [0, 0] last rad [-3.4892, -0.8967, 1.5341, -2.5736]
+seconds 61.0 unique {3: 41, 4: 43, 5: 42, 6: 43} gaps {3: 4, 4: 2, 5: 2, 6: 1} wheels rpm [0, 0] last rad [-3.4892, -0.8967, 1.5341, -2.5736]
+seconds 71.0 unique {3: 53, 4: 54, 5: 55, 6: 54} gaps {3: 4, 4: 3, 5: 2, 6: 2} wheels rpm [0, 0] last rad [-3.4892, -0.8967, 1.5341, -2.5736]
+seconds 81.0 unique {3: 64, 4: 65, 5: 66, 6: 65} gaps {3: 4, 4: 3, 5: 2, 6: 2} wheels rpm [0, 0] last rad [-3.4892, -0.8967, 1.5341, -2.5736]
+seconds 91.0 unique {3: 76, 4: 78, 5: 79, 6: 78} gaps {3: 5, 4: 3, 5: 2, 6: 2} wheels rpm [0, 0] last rad [-3.4892, -0.8967, 1.5341, -2.5736]
+END 338 scheduled windows, unique {3: 80, 4: 82, 5: 82, 6: 82} lost {3: 5, 4: 3, 5: 2, 6: 2} user stop True
+RECOVERED: MON=1, DAR=0, PD1 detached, AF restored, 54 TX words restored, config identical
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [3362753, 6806847, 6, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+ID 0x202 count 3405836 last 3362781 flags 0 DLC 8 0c280000003d1300
+wheel 0x202 rpm 0 temp 19
+ID 0x201 count 3400064 last 3362781 flags 0 DLC 8 00240000ffb11300
+wheel 0x201 rpm 0 temp 19
+ID 0x13 count 249 last 3362271 flags 0 DLC 8 035c457ff8001714
+ID 0x14 count 249 last 3362456 flags 0 DLC 8 0476d17ff7fd1714
+ID 0x15 count 245 last 3361895 flags 0 DLC 8 058fb57ff8001814
+ID 0x16 count 244 last 3362088 flags 0 DLC 8 0665a57ff7ff1514
+PASS: passive state, TX empty, v4 request unchanged. Scheduled 338 fresh {3: 80, 4: 82, 5: 82, 6: 82} missed {3: 5, 4: 3, 5: 2, 6: 2}

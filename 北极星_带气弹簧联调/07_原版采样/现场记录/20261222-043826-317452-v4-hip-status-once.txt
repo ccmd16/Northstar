@@ -1,0 +1,50 @@
+2026-12-22T04:38:27.574094 v4-hip-status-once
+Horco Horco CMSIS-DAP be784c3e SWD CAN1 status only / no reset, halt, flash or actuator commands
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 Halted False
+Same MC02 UID True
+vectors 0x24002080 0x800154d
+Flash 42780 bytes SHA256 305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623
+V4 EXACT MATCH
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [544961, 1100137, 2, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+CAN1 controller {'0x0': '0x32141218', '0x4': '0x87654321', '0xc': '0xa33', '0x10': '0x80', '0x14': '0x0', '0x18': '0x20', '0x1c': '0x12003a13', '0x20': '0x0', '0x28': '0xffff0000', '0x48': '0x0', '0x50': '0x0', '0x54': '0x1b829099', '0x58': '0x99', '0x5c': '0x3', '0x80': '0x2b', '0x84': '0x1c0000', '0x88': '0x80070', '0xa0': '0x300b0', '0xb0': '0x30188', '0xbc': '0x777', '0xc0': '0x43000278', '0xc4': '0x0', '0xc8': '0x7', '0xcc': '0x0', '0xd8': '0x0', '0xdc': '0x0', '0xe0': '0xffffffff', '0xe4': '0x0', '0xf0': '0x30260', '0xf4': '0x0'}
+GPIOD mode, type, pull, af, input 0xfffaeae2 0x0 0x41015 0x7770809 0x367
+ID 0x202 count 550627 last 545049 flags 0 DLC 8 105a0000004c1300
+wheel 0x202 rpm 0 temp 19
+ID 0x201 count 549688 last 545049 flags 0 DLC 8 0c970000ffb21300
+wheel 0x201 rpm 0 temp 19
+ID 0x202 count 551058 last 545475 flags 0 DLC 8 105a000000071300
+wheel 0x202 rpm 0 temp 19
+ID 0x201 count 550118 last 545474 flags 0 DLC 8 0c970000fff31300
+wheel 0x201 rpm 0 temp 19
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [545464, 1101183, 2, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+Preflight passed. Queue slot 0 only, no repeats, v4 live with no joint frames.
+ONE attempt, no retry: ID 0x7ff, standard DLC4, data 03 00 cc 00, board ms 545585
+pending, TXBTO, TXBCF 0 1 0
+reply 0x13 1 545600 0360d47ff7ff1714
+Feedback 0x13 id 3 state 0 raw_pos 24788 rad -3.043984 deg -174.407 speed -0.011 load -0.0132 temp [23, 20]
+ONE attempt, no retry: ID 0x7ff, standard DLC4, data 04 00 cc 00, board ms 545705
+pending, TXBTO, TXBCF 0 1 0
+reply 0x14 1 545717 047b2e7ff7fe1714
+Feedback 0x14 id 4 state 0 raw_pos 31534 rad -0.47055 deg -26.961 speed -0.011 load -0.0396 temp [23, 20]
+ONE attempt, no retry: ID 0x7ff, standard DLC4, data 05 00 cc 00, board ms 545806
+pending, TXBTO, TXBCF 0 1 0
+reply 0x15 1 545823 058c4f7ff8001713
+Feedback 0x15 id 5 state 0 raw_pos 35919 rad 1.20222 deg 68.882 speed -0.011 load 0.0132 temp [23, 19]
+ONE attempt, no retry: ID 0x7ff, standard DLC4, data 06 00 cc 00, board ms 545926
+pending, TXBTO, TXBCF 0 0 1
+STOP not confirmed transmitted. No retry.
+RECOVERED: MON=1, DAR=0, PD1 detached, AF restored, 54 TX words restored, config identical
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [546201, 1102657, 5, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+ID 0x202 count 551821 last 546234 flags 0 DLC 8 105a0000ffc91300
+wheel 0x202 rpm 0 temp 19
+ID 0x201 count 550879 last 546234 flags 0 DLC 8 0c97000000331300
+wheel 0x201 rpm 0 temp 19
+ID 0x13 count 1 last 545600 flags 0 DLC 8 0360d47ff7ff1714
+ID 0x14 count 1 last 545717 flags 0 DLC 8 047b2e7ff7fe1714
+ID 0x15 count 1 last 545823 flags 0 DLC 8 058c4f7ff8001713
+PASS: back to listen only; wheel data live and stationary, v4 trigger unchanged, unique new replies 3
+Attempts (may include unconfirmed), no automatic repeats [3, 4, 5, 6]

@@ -1,0 +1,2 @@
+﻿uptime_ms,id,feedback_id,state,position_raw,position_rad,position_deg,speed_rad_s,torque_Nm,mos_C,rotor_C,raw_data
+1276684,6,0x16,0,25166,-2.8997863736934466,-166.14552070218025,-0.010989010989014503,-0.01318681318681314,21,19,06624e7ff7ff1513

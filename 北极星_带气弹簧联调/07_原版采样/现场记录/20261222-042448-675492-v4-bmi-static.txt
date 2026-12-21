@@ -1,0 +1,39 @@
+2026-12-22T04:24:49.792700 v4-bmi-static
+Horco Horco CMSIS-DAP be784c3e SWD temporary IMU GPIO only / no reset, halt, firmware, RAM, CAN or power control writes
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 Halted False
+Same MC02 UID True
+vectors 0x24002080 0x800154d
+Flash 42780 bytes SHA256 305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623
+V4 EXACT MATCH
+watch [1314074673, 0, 1, 740370, 0, 0, 0, 0, 0] query [1314079821, 0, 0, 0, 0, 0, 0, 0] CAN modes [32, 1, 1] pending/sent [(0, 0), (0, 0), (0, 0)] PC15 high True PD0/PD1 mode 2
+SYSCFG.PMCR 0x3000000
+Saved GPIO snapshot {'0x58020400': '0xeffffebf', '0x58020404': '0x0', '0x58020408': '0xc0', '0x5802040c': '0x100', '0x58020414': '0x0', '0x5802041c': '0x0', '0x58020420': '0x0', '0x58020424': '0x7000000', '0x58020800': '0x7fffffff', '0x58020804': '0x0', '0x58020808': '0x0', '0x5802080c': '0x0', '0x58020814': '0x8000', '0x5802081c': '0x0', '0x58020820': '0x0', '0x58020824': '0x0'}
+line levels 0b1010 True
+accel ID over I2C 0x18 b'\x1e'
+Initial accel [reg:value] {124: 3, 125: 0, 64: 168, 65: 1}
+Active accel {124: 0, 125: 4, 64: 168, 65: 1}
+One accel sample [0.0235, 78, 301, 5420, 0.0142822265625, 0.05511474609375, 0.992431640625, 0.9940634680674018, -0.8232265709262584, 3.178659157386739]
+Final accel {124: 3, 125: 0, 64: 168, 65: 1}
+ACCEL RESTORED EXACTLY. I2C still responding
+北极星_带气弹簧联调\07_原版采样\现场记录\20261222-042448-675492-accel.csv n 18 s 1.0085 independent values 18
+ax_g mean,sd,min,max 0.01387 0.00107 0.01154 0.01556
+ay_g mean,sd,min,max 0.05451 0.00106 0.05255 0.05621
+az_g mean,sd,min,max 0.99002 0.00139 0.9873 0.99243
+norm_g mean,sd,min,max 0.99162 0.00138 0.98894 0.99406
+pitch_deg mean,sd,min,max -0.80115 0.06165 -0.89947 -0.66725
+roll_deg mean,sd,min,max 3.15177 0.06231 3.03781 3.25267
+watch [1314074673, 0, 1, 742260, 0, 0, 0, 0, 0] query [1314079821, 0, 0, 0, 0, 0, 0, 0] CAN modes [32, 1, 1] pending/sent [(0, 0), (0, 0), (0, 0)] PC15 high True PD0/PD1 mode 2
+Initial gyro [reg:value] {0: 15, 15: 0, 16: 128, 17: 0}
+One gyro sample [0.008, -72, -4, 40, -4.39453125, -0.244140625, 2.44140625]
+Final gyro {0: 15, 15: 0, 16: 128, 17: 0}
+GYRO READ ONLY, settings identical
+北极星_带气弹簧联调\07_原版采样\现场记录\20261222-042448-675492-gyro.csv n 18 s 0.5235 independent values 18
+wx_dps mean,sd,min,max 0.92909 3.37339 -4.39453 8.54492
+wy_dps mean,sd,min,max -0.57644 2.39892 -4.63867 4.02832
+wz_dps mean,sd,min,max 1.04438 3.28539 -4.15039 5.00488
+ACCEL FINAL register and I2C mode verified after gyro
+Restored GPIO snapshot {'0x58020400': '0xeffffebf', '0x58020404': '0x0', '0x58020408': '0xc0', '0x5802040c': '0x100', '0x58020414': '0x0', '0x5802041c': '0x0', '0x58020420': '0x0', '0x58020424': '0x7000000', '0x58020800': '0x7fffffff', '0x58020804': '0x0', '0x58020808': '0x0', '0x5802080c': '0x0', '0x58020814': '0x8000', '0x5802081c': '0x0', '0x58020820': '0x0', '0x58020824': '0x0'}
+GPIO RESTORED EXACTLY, 16 registers matched including unrelated bits
+watch [1314074673, 0, 1, 743095, 0, 0, 0, 0, 0] query [1314079821, 0, 0, 0, 0, 0, 0, 0] CAN modes [32, 1, 1] pending/sent [(0, 0), (0, 0), (0, 0)] PC15 high True PD0/PD1 mode 2
+v4 running; no CAN activity; elapsed ms 2725

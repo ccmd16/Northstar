@@ -1,0 +1,31 @@
+2026-12-22T05:06:06.229308 v4-encoder-window-passive
+Horco Horco CMSIS-DAP be784c3e SWD read only / no reset, halt, write or resume
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 Halted False
+Same MC02 UID True
+vectors 0x24002080 0x800154d
+Flash 42780 bytes SHA256 305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623
+V4 EXACT MATCH
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [2203660, 4458890, 6, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+ID 0x202 count 2231371 last 2203687 flags 0 DLC 8 10590000ffc91300
+wheel 0x202 rpm 0 temp 19
+ID 0x201 count 2227571 last 2203687 flags 0 DLC 8 0dcc0000fff91300
+wheel 0x201 rpm 0 temp 19
+ID 0x13 count 1 last 545600 flags 0 DLC 8 0360d47ff7ff1714
+ID 0x14 count 1 last 545717 flags 0 DLC 8 047b2e7ff7fe1714
+ID 0x15 count 1 last 545823 flags 0 DLC 8 058c4f7ff8001713
+ID 0x16 count 1 last 1276684 flags 0 DLC 8 06624e7ff7ff1513
+SWD passive monitor window / 45 seconds / no CAN TX
+5 sec, snapshots 321 increments {'0x201': 5059, '0x202': 5067, '0x13': 0, '0x14': 0, '0x15': 0, '0x16': 0} wheel peaks {513: 0, 514: 0}
+10 sec, snapshots 652 increments {'0x201': 10113, '0x202': 10130, '0x13': 0, '0x14': 0, '0x15': 0, '0x16': 0} wheel peaks {513: 0, 514: 0}
+15 sec, snapshots 986 increments {'0x201': 15176, '0x202': 15201, '0x13': 0, '0x14': 0, '0x15': 0, '0x16': 0} wheel peaks {513: 0, 514: 0}
+20 sec, snapshots 1319 increments {'0x201': 20234, '0x202': 20267, '0x13': 0, '0x14': 0, '0x15': 0, '0x16': 0} wheel peaks {513: 0, 514: 0}
+25 sec, snapshots 1657 increments {'0x201': 25295, '0x202': 25337, '0x13': 0, '0x14': 0, '0x15': 0, '0x16': 0} wheel peaks {513: 0, 514: 0}
+30 sec, snapshots 1988 increments {'0x201': 30350, '0x202': 30401, '0x13': 0, '0x14': 0, '0x15': 0, '0x16': 0} wheel peaks {513: 0, 514: 0}
+35 sec, snapshots 2309 increments {'0x201': 35417, '0x202': 35476, '0x13': 0, '0x14': 0, '0x15': 0, '0x16': 0} wheel peaks {513: 0, 514: 0}
+40 sec, snapshots 2640 increments {'0x201': 40467, '0x202': 40535, '0x13': 0, '0x14': 0, '0x15': 0, '0x16': 0} wheel peaks {513: 0, 514: 0}
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [2248696, 4550089, 6, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+END, snapshots 2962 increments {'0x201': 45518, '0x202': 45594, '0x13': 0, '0x14': 0, '0x15': 0, '0x16': 0} wheel peaks {513: 0, 514: 0}
+PASS: listen only throughout. No CAN request sent.

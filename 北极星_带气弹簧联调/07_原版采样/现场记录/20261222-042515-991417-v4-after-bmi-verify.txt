@@ -1,0 +1,19 @@
+2026-12-22T04:25:16.898253 v4-after-bmi-verify
+Horco Horco CMSIS-DAP be784c3e SWD read only / no reset, halt, write or resume
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 Halted False
+Same MC02 UID True
+vectors 0x24002080 0x800154d
+Flash 42780 bytes SHA256 305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623
+V4 EXACT MATCH
+watch [1314074673, 0, 1, 767444, 0, 0, 0, 0, 0] query [1314079821, 0, 0, 0, 0, 0, 0, 0] CAN modes [32, 1, 1] pending/sent [(0, 0), (0, 0), (0, 0)] PC15 high True PD0/PD1 mode 2
+RCC AHB4ENR,APB1LENR 0x20006ff 0x40160008
+SPI2 peripheral clock enabled False
+PB13 mode type speed pull in out lock af 3 0 0 0 0 0 0 0
+PC0 mode type speed pull in out lock af 3 0 0 0 0 0 0 0
+PC1 mode type speed pull in out lock af 3 0 0 0 0 0 0 0
+PC2 mode type speed pull in out lock af 3 0 0 0 0 0 0 0
+PC3 mode type speed pull in out lock af 3 0 0 0 0 0 0 0
+New SWD session, 16/16 GPIO configuration values unchanged vs pre-sampling state
+watch [1314074673, 0, 1, 767565, 0, 0, 0, 0, 0] query [1314079821, 0, 0, 0, 0, 0, 0, 0] CAN modes [32, 1, 1] pending/sent [(0, 0), (0, 0), (0, 0)] PC15 high True PD0/PD1 mode 2
+Read-only inspection finished, no writes

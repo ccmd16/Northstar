@@ -1,0 +1,14 @@
+2026-12-22T04:13:34.083174 v4-can-disconnected-readonly
+Horco Horco CMSIS-DAP be784c3e SWD read only / no reset, halt, write or resume
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 Halted False
+Same MC02 UID True
+vectors 0x24002080 0x800154d
+Flash 42780 bytes SHA256 305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623
+V4 EXACT MATCH
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [64777, 0, 0, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [66586, 0, 0, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+PASS v4 passive only, no pending TX
+no new CAN frames during sample; drive power not inferred

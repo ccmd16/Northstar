@@ -1,0 +1,45 @@
+2026-12-22T03:42:59.855610 wheel-passive
+Horco Horco CMSIS-DAP be784c3e SWD read only / no reset, halt, write or resume
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 Halted False
+Same MC02 UID True
+vectors 0x24002080 0x800154d
+Flash 42780 bytes SHA256 305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623
+V4 EXACT MATCH
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [555976, 1122469, 6, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [1, 0, 12, 4095, 0]
+ID 0x202 count 561755 last 556016 flags 0 DLC 8 1067000000051300
+rpm 0 temp 19
+ID 0x201 count 560756 last 556018 flags 0 DLC 8 013d0000ffc11100
+rpm 0 temp 17
+ID 0x13 count 3 last 240697 flags 0 DLC 8 0300330a01000000
+ID 0x14 count 3 last 240773 flags 0 DLC 8 0400330a01000000
+ID 0x15 count 3 last 240849 flags 0 DLC 8 0500330a01000000
+ID 0x16 count 3 last 240924 flags 0 DLC 8 0600330a01000000
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [557826, 1126200, 6, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [1, 0, 12, 4095, 0]
+ID 0x202 count 563621 last 557858 flags 0 DLC 8 1067000000061300
+rpm 0 temp 19
+ID 0x201 count 562619 last 557860 flags 0 DLC 8 013d0000fff31100
+rpm 0 temp 17
+ID 0x13 count 3 last 240697 flags 0 DLC 8 0300330a01000000
+ID 0x14 count 3 last 240773 flags 0 DLC 8 0400330a01000000
+ID 0x15 count 3 last 240849 flags 0 DLC 8 0500330a01000000
+ID 0x16 count 3 last 240924 flags 0 DLC 8 0600330a01000000
+PASS v4 passive only, no pending TX
+PASS fresh wheels [('0x202', 1866), ('0x201', 1863)]
+CSV 北极星_带气弹簧联调\现场记录\20261222-034259-086186-wheel-samples.csv
+HOST LOG STOP FLAG 北极星_带气弹簧联调\现场记录\20261222-034259-086186-end-capture.flag
+CAPTURE ACTIVE baseline [0.109, 557986, 1126532, 557998, 562759, 317, 0, 6, 17, 557997, 563762, 4199, 0, -61, 19] 2026-12-22T03:43:02.795527
+total samples 4337 active counts [137, 169] elapsed_s 69.875
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [627763, 1267822, 6, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [1, 0, 12, 4095, 0]
+ID 0x202 count 634496 last 627795 flags 0 DLC 8 07350000008c1300
+rpm 0 temp 19
+ID 0x201 count 633364 last 627797 flags 0 DLC 8 0c98000000441100
+rpm 0 temp 17
+ID 0x13 count 3 last 240697 flags 0 DLC 8 0300330a01000000
+ID 0x14 count 3 last 240773 flags 0 DLC 8 0400330a01000000
+ID 0x15 count 3 last 240849 flags 0 DLC 8 0500330a01000000
+ID 0x16 count 3 last 240924 flags 0 DLC 8 0600330a01000000
+END: listening, no TX pending. 2026-12-22T03:44:12.601260

@@ -1,0 +1,340 @@
+from pathlib import Path
+import sys,datetime,time,os
+folder=Path('北极星_带气弹簧联调/07_原版采样')/'现场记录'
+folder.mkdir(parents=True,exist_ok=True)
+stamp=datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+def output(suffix):
+    logfile=folder/(stamp+'-'+suffix+'.txt')
+    print(str(logfile))
+    class Both:
+        def __init__(self):self.f=logfile.open('x',encoding='utf8')
+        def write(self,v): self.f.write(v);self.f.flush();sys.__stdout__.write(v);return len(v)
+        def flush(self):self.f.flush();sys.__stdout__.flush()
+    sys.stdout=Both()
+    print(datetime.datetime.now().isoformat(),suffix)
+from pyocd.core.helpers import ConnectHelper
+from pyocd.coresight.ap import APv1Address, AccessPort
+import hashlib,struct,zipfile
+output('v4-dynamic-status')
+def need(ok,why):
+ if not ok:
+  print('STOP',why)
+  raise SystemExit(2)
+with zipfile.ZipFile(r'G:\北极星14kg_实车控制与完整调试交接包_ELRS.zip') as z:
+ b=z.read('NS14/local/diagnostics/northstar/can1-20261217/monitor-v4-joint-read.bin')
+ need(b==z.read('NS14/local/build/northstar-can1-monitor/zephyr/zephyr.bin'),'archive image mismatch')
+digest=hashlib.sha256(b).hexdigest()
+need(len(b)==42780 and digest=='305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623','local v4 mismatch')
+s=ConnectHelper.session_with_chosen_probe(blocking=False,unique_id='be784c3e',auto_open=False,target_override='cortex_m',frequency=4000000,options={'connect_mode':'attach','resume_on_disconnect':False,'no_config':True})
+need(s is not None and s.probe.unique_id=='be784c3e','Horco not found')
+try:
+ s.open(init_board=False)
+ print(s.probe.description,s.probe.unique_id,'SWD CAN1 status only / no reset, halt, flash or actuator commands')
+ dp=s.board.target.dp
+ dp.create_connect_sequence().invoke()
+ print('DP',hex(dp.read_dp(0)))
+ ap=AccessPort.create(dp,APv1Address(0))
+ rd=ap.read32
+ chip=rd(0x5c001000)
+ print('DBG',hex(chip),'CPUID',hex(rd(0xe000ed00)),'Halted',bool(rd(0xe000edf0)&0x20000))
+ need(chip==0x10016483 and not rd(0xe000edf0)&0x20000,'wrong chip / halted')
+ same=hashlib.sha256(struct.pack('<III',*[rd(0x1ff1e800+i) for i in (0,4,8)])).hexdigest()=='7cecee2373c5a90e8dcfe223ac0ef0c7804d5e2f24585c83f7554d266de0dae0'
+ print('Same MC02 UID',same)
+ need(same,'board mismatch')
+ vec=(rd(0x08000000),rd(0x08000004))
+ print('vectors',*[hex(x) for x in vec])
+ need(vec==(0x24002080,0x0800154d),'v4 vector mismatch')
+ live=bytes(ap.read_memory_block8(0x08000000,42780))
+ print('Flash',len(live),'bytes SHA256',hashlib.sha256(live).hexdigest())
+ need(live==b,'firmware mismatch')
+ print('V4 EXACT MATCH')
+ a,j,c,d=0x24000428,0x240003a8,0x58020800,0x58020c00
+ import math
+ F=0x4000a000
+ def reg(o): return rd(F+o)
+ cfg=[0,4,0x0c,0x10,0x14,0x18,0x1c,0x20,0x28,0x48,0x50,0x54,0x58,0x5c,0x80,0x84,0x88,0xa0,0xb0,0xbc,0xc0,0xc4,0xc8,0xcc,0xd8,0xdc,0xe0,0xe4,0xf0,0xf4]
+ def regs():
+  rc={x:reg(x) for x in cfg}
+  print("CAN1 controller", {hex(k):hex(v) for k,v in rc.items()})
+  print("GPIOD mode, type, pull, af, input",*(hex(rd(d+i)) for i in (0,4,12,32,16)))
+  return rc
+ def mread(addr,n):
+  return list(ap.read_memory_block32(addr,n))
+ def monitor():
+  h=mread(a,9)
+  q=mread(j,8)
+  pc15=rd(c)>>30==1 and bool(rd(c+20)&rd(c+16)&32768)
+  cccr=[rd(base+24) for base in (F,0x4000a400,0x4000d400)]
+  tx=[(rd(base+0xcc),rd(base+0xd8)) for base in (F,0x4000a400,0x4000d400)]
+  md=rd(d)&15
+  print('PC15 high',pc15,'CCCR',*[hex(v) for v in cccr],'PD0/PD1 mode',hex(md),'TX pending/sent',tx)
+  print('uptime/count/ids/overflow/rxerr/overrun',h[3:],'DM rounds,rc,sent,reply,duplicate',q[3:])
+  need(pc15 and cccr==[32,1,1] and md==2 and rd(d+12)&12==4 and not any(x[0] for x in tx) and not any(x[1] for x in tx[1:]) and not (tx[0][1] and not q[3]),'unexpected bus state')
+  need(h[:3]==[0x4e533031,0,1] and h[5]<=64 and q[:3]==[0x4e53444d,0,0] and not any(h[6:]),'monitor not idle or receive errors')
+  return h,q
+ def table(verbose=True):
+  h=mread(a,9)
+  need(h[:3]==[0x4e533031,0,1] and h[5]<=8 and not any(h[6:]),'unknown frame count or errors')
+  buf=mread(a+36,7*h[5]) if h[5] else []
+  frames={}
+  for i in range(h[5]):
+   key,count,last,flags,n,lo,hi=buf[i*7:i*7+7]
+   raw=struct.pack('<II',lo,hi)
+   if verbose:print('ID',hex(key),'count',count,'last',last,'flags',flags,'DLC',n,raw.hex())
+   need(key in (0x201,0x202,0x13,0x14,0x15,0x16) and key not in frames and flags==0 and n==8,'unrecognized frame or DLC')
+   if key in (0x201,0x202):
+    rpm=int.from_bytes(raw[2:4],'big',signed=True)
+    if verbose:print('wheel',hex(key),'rpm',rpm,'temp',raw[6])
+    need(raw[0]<32 and abs(rpm)<900,'wheel value or unexpected rpm')
+   frames[key]=(count,last,raw)
+  return h,frames
+ def decode(key,raw):
+  need(len(raw)==8 and raw[0]&15==key-16 and raw[1:4] not in (bytes.fromhex('003308'),bytes.fromhex('003307'),bytes.fromhex('00330a')),'not confirmed feedback')
+  status=raw[0]>>4
+  p,v,t=int.from_bytes(raw[1:3],'big'),int.from_bytes(raw[3:5],'big')>>4,int.from_bytes(raw[4:6],'big')&4095
+  angle=p*25/65535-12.5
+  spd=v*90/4095-45
+  load=t*108/4095-54
+  if False:print('Feedback',hex(key),'id',raw[0]&15,'state',status,'raw_pos',p,'rad',round(angle,6),'deg',round(math.degrees(angle),3),'speed',round(spd,4),'load',round(load,4),'temp',list(raw[6:]))
+  need(status==0,'driver not disabled, or error flag')
+  return (key-16,hex(key),status,p,angle,math.degrees(angle),spd,load,raw[6],raw[7],raw.hex())
+ def showtx(rc):
+  tx=rc[0xc0]
+  size=[8,12,16,20,24,32,48,64][rc[0xc8]&7]+8
+  nb=(tx>>16)&63
+  nq=(tx>>24)&63
+  addr=(tx&0xfffc)+0x4000ac00
+  print('TX array start',hex(addr),'element bytes',size,'dedicated',nb,'fifo/queue',nq)
+  if 0x4000ac00<=addr<0x4000af50 and 0<nb+nq<=3 and addr+(nb+nq)*size<=0x4000af50:
+   for i in range(nb+nq):
+    print('TX slot',i,*[hex(x) for x in mread(addr+i*size,4)])
+ import csv
+ W={0x201,0x202}
+ TX=0x4000ae78
+ boot_min=2632599
+ def check0():
+  h,q=monitor()
+  need(h[3]>=boot_min and not any(q[3:]),'boot or firmware query state changed')
+  need(not rd(0xe000edf0)&0x20000,'core halted')
+  return h[3]
+ def wheels(u,start=None):
+  need(W<=u.keys(),'wheels missing')
+  for k in W:
+   n,when,x=u[k]
+   need(n and x[6]<75 and abs(int.from_bytes(x[2:4],'big',signed=True))<900,'wheel speed, hot or invalid')
+   if start is not None:need(n>start[k][0] and when>start[k][1]  ,'stale wheel data')
+ def fixed():
+  return {o:reg(o) for o in cfg if o not in (0x50,0xc4,0xcc,0xd8,0xdc,0xf4)}
+ def no_other():
+  need(not any(mread(j+4,7)) and rd(j)==0x4e53444d and rd(a)==0x4e533031 and rd(a+8)==1 and rd(a+12)>=boot_min and not rd(0xe000edf0)&0x20000,'controller state or query changed')
+  need(all(rd(base+24)==1 and not rd(base+0xcc) and not rd(base+0xd8) for base in (0x4000a400,0x4000d400)),'unexpected CAN2 or 3')
+  need(rd(c)>>30==1 and rd(c+20)&rd(c+16)&32768,'PC15 not high')
+ def idle():
+  need(not any(reg(o) for o in (0xc4,0xcc,0xf4)) and reg(0xdc) in (0,1) and reg(0xd8) in (0,1),'busy or nonempty')
+  need(not (reg(0x50)&0x3ffff9ee),'unexpected CAN interrupt or error')
+ def rw(adr,v):
+  need(adr in (d,d+32,F+0x18,F+0x50,F+0xd4,TX,TX+4,TX+8),'unguarded address')
+  if adr==d:need(v in (mode,mode|8),'not PD1')
+  if adr==d+32:need(v in (af,af|0x90),'not AF9')
+  if adr==F+0x18:need(v in (33,35,64,65,67,32),'unsupported mode')
+  if adr==F+0x50:need(v&~0xe00==0,'unrelated IRQ')
+  if adr==F+0xd4:need(v==1,'other cancellation')
+  if adr==TX:need(v in (0,0x1ffc0000),'ID guard')
+  if adr==TX+4:need(v in (0,0x40000),'DLC guard')
+  if adr==TX+8:need(v==0 or v in (0xcc0003,0xcc0004,0xcc0005,0xcc0006),'data guard')
+  ap.write32(adr,v)
+ def cccr(v):
+  rw(F+24,v)
+  for _ in range(12):
+   if reg(24)==v:return
+  raise RuntimeError('mode failed '+hex(v)+' live '+hex(reg(24)))
+ def change(want):
+  x=reg(24)
+  need(x in (32,33,35,64,65,67),'unknown controller flags')
+  if not x&1:cccr(x|1)
+  if not x&2:cccr(x|3)
+  if reg(24)!=(want|3):cccr(want|3)
+  cccr(want)
+ def disconnect_tx():
+  actual=rd(d)
+  need(actual in (mode,mode|8),'GPIOD changed unexpectedly')
+  if actual!=mode:rw(d,mode)
+  need(rd(d)==mode and rd(d+12)&12==4,'failed to detach TX')
+ def restore():
+  disconnect_tx()
+  if reg(0xcc):
+   need(reg(0xcc)==1,'unknown tx')
+   rw(F+0xd4,1)
+   time.sleep(.003)
+  need(not reg(0xcc),'unresolved pending Tx')
+  need(rd(d+32) in (af,af|0x90),'GPIO AF changed')
+  if rd(d+32)!=af:rw(d+32,af)
+  if reg(24)!=32:change(32)
+  need(reg(24)==32 and not reg(0xcc) and reg(0xc0)==0x43000278,'failed to resume passive')
+  if mread(TX,3)!=[0,0,0]:
+   for z in (8,4,0):rw(TX+z,0)
+  generated=(reg(0x50)&0xe00)&~ir
+  if generated:rw(F+0x50,generated)
+  dp.flush()
+  actual=fixed()
+  mismatch={hex(k):[hex(before[k]),hex(actual[k])] for k in actual if before[k]!=actual[k]}
+  if mismatch:print('config differences',mismatch)
+  need(not mismatch and mread(TX,54)==ram0 and rd(d)==mode and rd(d+32)==af,'recovery config mismatch')
+  need(not any(reg(o) for o in (0xcc,0xd8,0xdc,0xf4)),'pending or unreset flags')
+  print('RECOVERED: MON=1, DAR=0, PD1 detached, AF restored, 54 TX words restored, config identical')
+ def fresh_keys(u):
+  need(set(u)==W|set(seen) and all(u[k]==v for k,v in seen.items()),'unexpected new frame or duplicate')
+ def run4():
+  no_other()
+  idle()
+  need(reg(0x18)==32 and mread(TX,54)==[0]*54 and rd(d)==mode and rd(d+32)==af,'initial state mismatch')
+  change(64)
+  time.sleep(.012)
+  need(reg(0x18)==64 and reg(0xcc)==0 and reg(0xd8)==0 and rd(d)==mode and rd(d+32)==af,'DAR transition mismatch')
+  rw(d+32,af|0x90)
+  need(rd(d+32)==af|0x90 and rd(d)==mode and not reg(0xcc),'AF9 verify failed')
+  rw(d,mode|8)
+  dp.flush()
+  start=time.monotonic()
+  ready=False
+  report=5
+  gap={n:0 for n in range(3,7)}
+  lastw={}
+  def logw(u,mark):
+   for k in sorted(W):
+    n,tm,x=u[k]
+    if n==lastw.get(k):continue
+    rpm=int.from_bytes(x[2:4],'big',signed=True)
+    wr.writerow([round(time.monotonic()-start,5),tm,hex(k),k-512,n,int.from_bytes(x[:2],'big'),rpm,int.from_bytes(x[4:6],'big',signed=True),x[6],x.hex(),mark])
+    lastw[k]=n
+  def finished():
+   return time.monotonic()-start>=90 or stop.exists()
+  for seq in range(720):
+   if finished():break
+   idx=3+seq%4
+   target=idx+16
+   no_other()
+   idle()
+   irq=reg(0x50)&0x600
+   if irq:rw(F+0x50,irq)
+   need(not reg(0x50)&0x600,'old event not cleared')
+   h,u=table(False)
+   fresh_keys(u)
+   wheels(u,u1)
+   logw(u,'pre')
+   need(not reg(0xcc) and reg(0x18)==64 and reg(0xc0)==0x43000278 and reg(0xc8)==7 and reg(0xc4)==0 and reg(0x54)&0xe00==0,'unexpected controller')
+   need(rd(d)==mode|8 and rd(d+32)==af|0x90 and rd(d+12)&12==4,'PD1 changed')
+   word=0xcc0000+idx
+   rw(TX,0x1ffc0000);rw(TX+4,0x40000);rw(TX+8,word)
+   dp.flush()
+   trial=mread(TX,4)
+   need(trial==[0x7ff<<18,4<<16,int.from_bytes(bytes([idx,0,204,0]),'little'),0],'unsafe readback')
+   idle()
+   h2,u2=table(False)
+   fresh_keys(u2)
+   wheels(u2,u)
+   logw(u2,'before')
+   need(reg(24)==64 and not reg(0xcc) and not reg(0xc4) and rd(j+4)==0 and rd(j+8)==0 and len(attempted)==seq,'queue, monitor or sequence changed')
+   t=rd(a+12)
+   need(t>=t0 and all(-100<t-u2[k][1]<180 for k in W),'stale wheels, or board restarted')
+   if finished():break
+   sentAt=time.monotonic()
+   need(not attempted or sentAt-attempted[-1][2]>=.105,'rate limit')
+   attempted.append((idx,t,sentAt))
+   ap.write32(F+0xd0,1)
+   dp.flush()
+   time.sleep(.027)
+   pending,sent,cancel=reg(0xcc),reg(0xd8),reg(0xdc)
+   event=reg(0x50)
+   need(not pending and (sent,cancel) in ((1,0),(0,1)),'unknown transmission outcome')
+   h3,u3=table(False)
+   wheels(u3,u2)
+   logw(u3,'post')
+   if sent and u3[target]==seen[target]:
+    time.sleep(.043)
+    h3,u3=table(False)
+    logw(u3,'wait')
+   cnt,when,raw=u3[target]
+   stamp_sec=round(sentAt-start,6)
+   if not sent or u3[target]==seen[target]:
+    fresh_keys(u3)
+    reason='cancel' if not sent else 'no_reply'
+    jw.writerow([seq,stamp_sec,t,idx,reason,hex(event)]+['']*14)
+    gap[idx]+=1
+    missed[idx]+=1
+    need(gap[idx]<4,'four consecutive gaps for one hip')
+   else:
+    need(event&0x200 and cnt==seen[target][0]+1 and t<=when<t+180 and when>seen[target][1],'stale, late or multiple reply')
+    seen[target]=u3[target]
+    fresh_keys(u3)
+    v=decode(target,raw)
+    jw.writerow([seq,stamp_sec,t,idx,'fresh',hex(event),cnt,when,when-t]+list(v))
+    need(abs(v[6])<1.5 and max(raw[6:])<85,'unusual speed or temperature, stop sampling')
+    gap[idx]=0
+    counts[idx]+=1
+    last[ idx ]=when
+   fj.flush();fw.flush()
+   if not ready and min(counts.values())>=2 and h3[3]-min(last.values())<1300:
+    ready=True
+    print('LIVE 4/4 fresh disabled replies. UTC-local',datetime.datetime.now().isoformat(),'elapsed',round(time.monotonic()-start,1),'s',counts,'lost',missed)
+   if time.monotonic()-start>=report:
+    print('seconds',round(time.monotonic()-start,1),'unique',counts,'gaps',missed,'wheels rpm',[int.from_bytes(u3[k][2][2:4],'big',signed=True) for k in sorted(W)],'last rad',[round(int.from_bytes(seen[k][2][1:3],'big')*25/65535-12.5,4) for k in sorted(seen)])
+    report+=10
+   while time.monotonic()-sentAt<.116 and not finished():
+    time.sleep(.011)
+    h4,u4=table(False)
+    fresh_keys(u4)
+    wheels(u4,u2)
+    logw(u4,'period')
+  print('END',len(attempted),'scheduled windows, unique',counts,'lost',missed,'user stop',stop.exists())
+ t0=check0()
+ rc=regs()
+ mode,af=rd(d),rd(d+32)
+ ir=reg(0x50)
+ before=fixed()
+ need(mode==0xfffaeae2 and af==0x7770809 and rd(d+4)==0 and rd(d+12)==0x41015,'pin preflight failed')
+ limits={0:0x32141218,4:0x87654321,24:32,28:0x12003a13,0x54:0x1b829099,0x58:0x99,0x5c:3,0x80:43,0x84:0x1c0000,0x88:0x80070,0xa0:0x300b0,0xb0:0x30188,0xbc:0x777,0xc0:0x43000278,0xc8:7,0xe0:0xffffffff,0xe4:0,0xf0:0x30260}
+ need(all(before[o]==v for o,v in limits.items()) and not ir&0xe00,'unexpected MCAN setup')
+ ram0=mread(TX,54)
+ need(ram0==[0]*54 and not reg(0xd8),'TX not empty')
+ attempted=[]
+ seen={19:(1,545600,bytes.fromhex('0360d47ff7ff1714')),20:(1,545717,bytes.fromhex('047b2e7ff7fe1714')),21:(1,545823,bytes.fromhex('058c4f7ff8001713')),22:(1,1276684,bytes.fromhex('06624e7ff7ff1513'))}
+ counts={i:0 for i in (3,4,5,6)}
+ missed=counts.copy()
+ last=counts.copy()
+ h0,u0=table()
+ fresh_keys(u0)
+ wheels(u0)
+ time.sleep(.36)
+ h1,u1=table()
+ wheels(u1,u0)
+ fresh_keys(u1)
+ need(all(u1[k][2][:4]==u0[k][2][:4] and u1[k][2][2:4]==bytes(2) for k in W),'not stationary at start')
+ need(check0()>t0 and not reg(0xdc),'preflight uptime or cancellation state')
+ stop=folder/(stamp+'-stop.request')
+ print('Preflight passed, timed once per slot, max 90 s. Stop marker',stop)
+ with (folder/(stamp+'-dynamic-hip.csv')).open('x',encoding='utf-8-sig',newline='') as fj,(folder/(stamp+'-dynamic-wheel.csv')).open('x',encoding='utf-8-sig',newline='') as fw:
+  jw=csv.writer(fj);wr=csv.writer(fw)
+  jw.writerow('seq seconds send_ms request_id outcome irq count uptime_ms delta_ms id feedback_id state position_raw position_rad position_deg speed_rad_s torque_Nm mos_C rotor_C raw_data'.split())
+  wr.writerow('seconds uptime_ms feedback_id id count rotor_raw rpm raw_current temperature_C raw_data sample'.split())
+  try:
+   run4()
+  finally:
+   for rt in range(3):
+    try:
+     restore()
+     break
+    except BaseException as err:
+     print('RESTORE exception',repr(err))
+     if rt==2:raise
+     time.sleep(.03)
+   time.sleep(.18)
+   t1=check0()
+   h4,u4=table()
+   need(t1>t0,'reset')
+   wheels(u4,u1)
+   fresh_keys(u4)
+   print('PASS: passive state, TX empty, v4 request unchanged. Scheduled',len(attempted),'fresh',counts,'missed',missed)
+ need(min(counts.values())>0,'missing hips')
+finally:
+ s.close()

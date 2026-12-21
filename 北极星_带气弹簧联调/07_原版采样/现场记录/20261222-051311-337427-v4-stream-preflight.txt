@@ -1,0 +1,49 @@
+2026-12-22T05:13:12.813844 v4-stream-preflight
+Horco Horco CMSIS-DAP be784c3e SWD read only / no reset, halt, write or resume
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 Halted False
+Same MC02 UID True
+vectors 0x24002080 0x800154d
+Flash 42780 bytes SHA256 305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623
+V4 EXACT MATCH
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [2630306, 5322824, 6, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+CAN1 controller {'0x0': '0x32141218', '0x4': '0x87654321', '0xc': '0xa33', '0x10': '0x80', '0x14': '0x0', '0x18': '0x20', '0x1c': '0x12003a13', '0x20': '0x0', '0x28': '0xffff0000', '0x48': '0x0', '0x50': '0x0', '0x54': '0x1b829099', '0x58': '0x99', '0x5c': '0x3', '0x80': '0x2b', '0x84': '0x1c0000', '0x88': '0x80070', '0xa0': '0x300b0', '0xb0': '0x30188', '0xbc': '0x777', '0xc0': '0x43000278', '0xc4': '0x0', '0xc8': '0x7', '0xcc': '0x0', '0xd8': '0x0', '0xdc': '0x0', '0xe0': '0xffffffff', '0xe4': '0x0', '0xf0': '0x30260', '0xf4': '0x0'}
+GPIOD mode, type, pull, af, input 0xfffaeae2 0x0 0x41015 0x7770809 0x367
+TX array start 0x4000ae78 element bytes 72 dedicated 0 fifo/queue 3
+TX slot 0 0x0 0x0 0x0 0x0
+TX slot 1 0x0 0x0 0x0 0x0
+TX slot 2 0x0 0x0 0x0 0x0
+ID 0x202 count 2663770 last 2630416 flags 0 DLC 8 150a0000000c1300
+wheel 0x202 rpm 0 temp 19
+ID 0x201 count 2659246 last 2630416 flags 0 DLC 8 0dcc0000ff911300
+wheel 0x201 rpm 0 temp 19
+ID 0x13 count 1 last 545600 flags 0 DLC 8 0360d47ff7ff1714
+ID 0x14 count 1 last 545717 flags 0 DLC 8 047b2e7ff7fe1714
+ID 0x15 count 1 last 545823 flags 0 DLC 8 058c4f7ff8001713
+ID 0x16 count 1 last 1276684 flags 0 DLC 8 06624e7ff7ff1513
+rx delta since start {'0x202': 1110, '0x201': 1108, '0x13': 0, '0x14': 0, '0x15': 0, '0x16': 0}
+ID 0x202 count 2665983 last 2632600 flags 0 DLC 8 150a000000031300
+wheel 0x202 rpm 0 temp 19
+ID 0x201 count 2661455 last 2632600 flags 0 DLC 8 0dcc000000421300
+wheel 0x201 rpm 0 temp 19
+ID 0x13 count 1 last 545600 flags 0 DLC 8 0360d47ff7ff1714
+ID 0x14 count 1 last 545717 flags 0 DLC 8 047b2e7ff7fe1714
+ID 0x15 count 1 last 545823 flags 0 DLC 8 058c4f7ff8001713
+ID 0x16 count 1 last 1276684 flags 0 DLC 8 06624e7ff7ff1513
+rx delta since start {'0x202': 2213, '0x201': 2209, '0x13': 0, '0x14': 0, '0x15': 0, '0x16': 0}
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [2632599, 5327458, 6, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+No fresh joint frame 0x13
+No fresh joint frame 0x14
+No fresh joint frame 0x15
+No fresh joint frame 0x16
+CACHED id, count, ms 0x13 1 545600
+Feedback 0x13 id 3 state 0 raw_pos 24788 rad -3.043984 deg -174.407 speed -0.011 load -0.0132 temp [23, 20]
+CACHED id, count, ms 0x14 1 545717
+Feedback 0x14 id 4 state 0 raw_pos 31534 rad -0.47055 deg -26.961 speed -0.011 load -0.0396 temp [23, 20]
+CACHED id, count, ms 0x15 1 545823
+Feedback 0x15 id 5 state 0 raw_pos 35919 rad 1.20222 deg 68.882 speed -0.011 load 0.0132 temp [23, 19]
+CACHED id, count, ms 0x16 1 1276684
+Feedback 0x16 id 6 state 0 raw_pos 25166 rad -2.899786 deg -166.146 speed -0.011 load -0.0132 temp [21, 19]
+PASS original image and passive session, verified PD1 and TX array. No CAN request sent.

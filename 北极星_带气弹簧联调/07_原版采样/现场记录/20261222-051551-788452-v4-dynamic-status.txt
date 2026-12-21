@@ -1,0 +1,51 @@
+2026-12-22T05:15:53.509255 v4-dynamic-status
+Horco Horco CMSIS-DAP be784c3e SWD CAN1 status only / no reset, halt, flash or actuator commands
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 Halted False
+Same MC02 UID True
+vectors 0x24002080 0x800154d
+Flash 42780 bytes SHA256 305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623
+V4 EXACT MATCH
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [2791141, 5648499, 6, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+CAN1 controller {'0x0': '0x32141218', '0x4': '0x87654321', '0xc': '0xa33', '0x10': '0x80', '0x14': '0x0', '0x18': '0x20', '0x1c': '0x12003a13', '0x20': '0x0', '0x28': '0xffff0000', '0x48': '0x0', '0x50': '0x0', '0x54': '0x1b829099', '0x58': '0x99', '0x5c': '0x3', '0x80': '0x2b', '0x84': '0x1c0000', '0x88': '0x80070', '0xa0': '0x300b0', '0xb0': '0x30188', '0xbc': '0x777', '0xc0': '0x43000278', '0xc4': '0x0', '0xc8': '0x7', '0xcc': '0x0', '0xd8': '0x0', '0xdc': '0x0', '0xe0': '0xffffffff', '0xe4': '0x0', '0xf0': '0x30260', '0xf4': '0x0'}
+GPIOD mode, type, pull, af, input 0xfffaeae2 0x0 0x41015 0x7770809 0x367
+ID 0x202 count 2826776 last 2791285 flags 0 DLC 8 150a0000003e1300
+wheel 0x202 rpm 0 temp 19
+ID 0x201 count 2821978 last 2791286 flags 0 DLC 8 0dcc0000fff91300
+wheel 0x201 rpm 0 temp 19
+ID 0x13 count 1 last 545600 flags 0 DLC 8 0360d47ff7ff1714
+ID 0x14 count 1 last 545717 flags 0 DLC 8 047b2e7ff7fe1714
+ID 0x15 count 1 last 545823 flags 0 DLC 8 058c4f7ff8001713
+ID 0x16 count 1 last 1276684 flags 0 DLC 8 06624e7ff7ff1513
+ID 0x202 count 2827151 last 2791655 flags 0 DLC 8 150a000000471300
+wheel 0x202 rpm 0 temp 19
+ID 0x201 count 2822352 last 2791655 flags 0 DLC 8 0dcc0000fff91300
+wheel 0x201 rpm 0 temp 19
+ID 0x13 count 1 last 545600 flags 0 DLC 8 0360d47ff7ff1714
+ID 0x14 count 1 last 545717 flags 0 DLC 8 047b2e7ff7fe1714
+ID 0x15 count 1 last 545823 flags 0 DLC 8 058c4f7ff8001713
+ID 0x16 count 1 last 1276684 flags 0 DLC 8 06624e7ff7ff1513
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [2791643, 5649519, 6, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+Preflight passed, timed once per slot, max 90 s. Stop marker 北极星_带气弹簧联调\07_原版采样\现场记录\20261222-051551-788452-stop.request
+LIVE 4/4 fresh disabled replies. UTC-local 2026-12-22T05:15:57.374244 elapsed 2.1 s {3: 3, 4: 3, 5: 2, 6: 2} lost {3: 0, 4: 0, 5: 1, 6: 0}
+seconds 5.0 unique {3: 7, 4: 6, 5: 5, 6: 5} gaps {3: 0, 4: 0, 5: 1, 6: 1} wheels rpm [0, 0] last rad [-3.3568, -0.7666, 1.4422, -2.6705]
+seconds 15.0 unique {3: 19, 4: 19, 5: 17, 6: 16} gaps {3: 0, 4: 0, 5: 1, 6: 2} wheels rpm [0, 0] last rad [-3.3568, -0.7666, 1.4422, -2.6705]
+seconds 25.2 unique {3: 30, 4: 31, 5: 30, 6: 27} gaps {3: 1, 4: 0, 5: 1, 6: 3} wheels rpm [0, 0] last rad [-3.3568, -0.7666, 1.4422, -2.6705]
+seconds 35.0 unique {3: 42, 4: 42, 5: 40, 6: 39} gaps {3: 1, 4: 1, 5: 2, 6: 3} wheels rpm [0, 0] last rad [-3.3568, -0.7666, 1.4422, -2.6705]
+seconds 45.1 unique {3: 54, 4: 54, 5: 53, 6: 52} gaps {3: 1, 4: 1, 5: 2, 6: 3} wheels rpm [0, 0] last rad [-3.3568, -0.7666, 1.4422, -2.6705]
+seconds 55.0 unique {3: 67, 4: 66, 5: 64, 6: 64} gaps {3: 1, 4: 1, 5: 3, 6: 3} wheels rpm [0, 0] last rad [-3.3568, -0.7666, 1.4422, -2.6705]
+seconds 65.1 unique {3: 79, 4: 79, 5: 77, 6: 76} gaps {3: 1, 4: 1, 5: 3, 6: 3} wheels rpm [0, 0] last rad [-3.3568, -0.7666, 1.4422, -2.6705]
+seconds 75.2 unique {3: 91, 4: 91, 5: 89, 6: 89} gaps {3: 1, 4: 1, 5: 3, 6: 3} wheels rpm [0, 0] last rad [-3.3568, -0.7666, 1.4422, -2.6705]
+seconds 85.1 unique {3: 104, 4: 103, 5: 100, 6: 100} gaps {3: 1, 4: 1, 5: 4, 6: 4} wheels rpm [0, 0] last rad [-3.3568, -0.7666, 1.4422, -2.6705]
+END 441 scheduled windows, unique {3: 110, 4: 109, 5: 106, 6: 106} lost {3: 1, 4: 1, 5: 4, 6: 4} user stop False
+config differences {'0x10': ['0x0', '0x80']}
+STOP recovery config mismatch
+RESTORE exception SystemExit(2)
+config differences {'0x10': ['0x0', '0x80']}
+STOP recovery config mismatch
+RESTORE exception SystemExit(2)
+config differences {'0x10': ['0x0', '0x80']}
+STOP recovery config mismatch
+RESTORE exception SystemExit(2)

@@ -1,0 +1,132 @@
+from pathlib import Path
+import sys,datetime,time,os
+folder=Path('北极星_带气弹簧联调/07_原版采样')/'现场记录'
+folder.mkdir(parents=True,exist_ok=True)
+stamp=datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+def output(suffix):
+    logfile=folder/(stamp+'-'+suffix+'.txt')
+    print(str(logfile))
+    class Both:
+        def __init__(self):self.f=logfile.open('x',encoding='utf8')
+        def write(self,v): self.f.write(v);self.f.flush();sys.__stdout__.write(v);return len(v)
+        def flush(self):self.f.flush();sys.__stdout__.flush()
+    sys.stdout=Both()
+    print(datetime.datetime.now().isoformat(),suffix)
+from pyocd.core.helpers import ConnectHelper
+from pyocd.coresight.ap import APv1Address, AccessPort
+import hashlib,struct,zipfile
+output('v4-long-post-readonly')
+def need(ok,why):
+ if not ok:
+  print('STOP',why)
+  raise SystemExit(2)
+with zipfile.ZipFile(r'G:\北极星14kg_实车控制与完整调试交接包_ELRS.zip') as z:
+ b=z.read('NS14/local/diagnostics/northstar/can1-20261217/monitor-v4-joint-read.bin')
+ need(b==z.read('NS14/local/build/northstar-can1-monitor/zephyr/zephyr.bin'),'archive image mismatch')
+digest=hashlib.sha256(b).hexdigest()
+need(len(b)==42780 and digest=='305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623','local v4 mismatch')
+s=ConnectHelper.session_with_chosen_probe(blocking=False,unique_id='be784c3e',auto_open=False,target_override='cortex_m',frequency=4000000,options={'connect_mode':'attach','resume_on_disconnect':False,'no_config':True})
+need(s is not None and s.probe.unique_id=='be784c3e','Horco not found')
+try:
+ s.open(init_board=False)
+ print(s.probe.description,s.probe.unique_id,'SWD read only / no reset, halt, write or resume')
+ dp=s.board.target.dp
+ dp.create_connect_sequence().invoke()
+ print('DP',hex(dp.read_dp(0)))
+ ap=AccessPort.create(dp,APv1Address(0))
+ rd=ap.read32
+ chip=rd(0x5c001000)
+ print('DBG',hex(chip),'CPUID',hex(rd(0xe000ed00)),'Halted',bool(rd(0xe000edf0)&0x20000))
+ need(chip==0x10016483 and not rd(0xe000edf0)&0x20000,'wrong chip / halted')
+ same=hashlib.sha256(struct.pack('<III',*[rd(0x1ff1e800+i) for i in (0,4,8)])).hexdigest()=='7cecee2373c5a90e8dcfe223ac0ef0c7804d5e2f24585c83f7554d266de0dae0'
+ print('Same MC02 UID',same)
+ need(same,'board mismatch')
+ vec=(rd(0x08000000),rd(0x08000004))
+ print('vectors',*[hex(x) for x in vec])
+ need(vec==(0x24002080,0x0800154d),'v4 vector mismatch')
+ live=bytes(ap.read_memory_block8(0x08000000,42780))
+ print('Flash',len(live),'bytes SHA256',hashlib.sha256(live).hexdigest())
+ need(live==b,'firmware mismatch')
+ print('V4 EXACT MATCH')
+ a,j,c,d=0x24000428,0x240003a8,0x58020800,0x58020c00
+ import math
+ F=0x4000a000
+ def reg(o): return rd(F+o)
+ cfg=[0,4,0x0c,0x10,0x14,0x18,0x1c,0x20,0x28,0x48,0x50,0x54,0x58,0x5c,0x80,0x84,0x88,0xa0,0xb0,0xbc,0xc0,0xc4,0xc8,0xcc,0xd8,0xdc,0xe0,0xe4,0xf0,0xf4]
+ def regs():
+  rc={x:reg(x) for x in cfg}
+  print("CAN1 controller", {hex(k):hex(v) for k,v in rc.items()})
+  print("GPIOD mode, type, pull, af, input",*(hex(rd(d+i)) for i in (0,4,12,32,16)))
+  return rc
+ def mread(addr,n):
+  return list(ap.read_memory_block32(addr,n))
+ def monitor():
+  h=mread(a,9)
+  q=mread(j,8)
+  pc15=rd(c)>>30==1 and bool(rd(c+20)&rd(c+16)&32768)
+  cccr=[rd(base+24) for base in (F,0x4000a400,0x4000d400)]
+  tx=[(rd(base+0xcc),rd(base+0xd8)) for base in (F,0x4000a400,0x4000d400)]
+  md=rd(d)&15
+  print('PC15 high',pc15,'CCCR',*[hex(v) for v in cccr],'PD0/PD1 mode',hex(md),'TX pending/sent',tx)
+  print('uptime/count/ids/overflow/rxerr/overrun',h[3:],'DM rounds,rc,sent,reply,duplicate',q[3:])
+  need(pc15 and cccr==[32,1,1] and md==2 and rd(d+12)&12==4 and not any(x[0] for x in tx) and not any(x[1] for x in tx[1:]) and not (tx[0][1] and not q[3]),'unexpected bus state')
+  need(h[:3]==[0x4e533031,0,1] and h[5]<=64 and q[:3]==[0x4e53444d,0,0] and not any(h[6:]),'monitor not idle or receive errors')
+  return h,q
+ def table(verbose=True):
+  h=mread(a,9)
+  need(h[:3]==[0x4e533031,0,1] and h[5]<=8 and not any(h[6:]),'unknown frame count or errors')
+  buf=mread(a+36,7*h[5]) if h[5] else []
+  frames={}
+  for i in range(h[5]):
+   key,count,last,flags,n,lo,hi=buf[i*7:i*7+7]
+   raw=struct.pack('<II',lo,hi)
+   if verbose:print('ID',hex(key),'count',count,'last',last,'flags',flags,'DLC',n,raw.hex())
+   need(key in (0x201,0x202,0x13,0x14,0x15,0x16) and key not in frames and flags==0 and n==8,'unrecognized frame or DLC')
+   if key in (0x201,0x202):
+    rpm=int.from_bytes(raw[2:4],'big',signed=True)
+    if verbose:print('wheel',hex(key),'rpm',rpm,'temp',raw[6])
+    need(raw[0]<32,'invalid wheel encoder')
+   frames[key]=(count,last,raw)
+  return h,frames
+ def decode(key,raw):
+  need(len(raw)==8 and raw[0]&15==key-16 and raw[1:4] not in (bytes.fromhex('003308'),bytes.fromhex('003307'),bytes.fromhex('00330a')),'not confirmed feedback')
+  status=raw[0]>>4
+  p,v,t=int.from_bytes(raw[1:3],'big'),int.from_bytes(raw[3:5],'big')>>4,int.from_bytes(raw[4:6],'big')&4095
+  angle=p*25/65535-12.5
+  spd=v*90/4095-45
+  load=t*108/4095-54
+  print('Feedback',hex(key),'id',raw[0]&15,'state',status,'raw_pos',p,'rad',round(angle,6),'deg',round(math.degrees(angle),3),'speed',round(spd,4),'load',round(load,4),'temp',list(raw[6:]))
+  need(status==0,'driver not disabled, or error flag')
+  return (key-16,hex(key),status,p,angle,math.degrees(angle),spd,load,raw[6],raw[7],raw.hex())
+ def showtx(rc):
+  tx=rc[0xc0]
+  size=[8,12,16,20,24,32,48,64][rc[0xc8]&7]+8
+  nb=(tx>>16)&63
+  nq=(tx>>24)&63
+  addr=(tx&0xfffc)+0x4000ac00
+  print('TX array start',hex(addr),'element bytes',size,'dedicated',nb,'fifo/queue',nq)
+  if 0x4000ac00<=addr<0x4000af50 and 0<nb+nq<=3 and addr+(nb+nq)*size<=0x4000af50:
+   for i in range(nb+nq):
+    print('TX slot',i,*[hex(x) for x in mread(addr+i*size,4)])
+ h0,q0=monitor()
+ rr=regs()
+ showtx(rr)
+ m0,u0=table()
+ for i in range(4):
+  time.sleep(.54)
+  m1,u1=table(i==3)
+  if i%2==1: print('rx delta since start',{hex(k):v[0]-u0.get(k,[0])[0] for k,v in u1.items()})
+ h1,q1=monitor()
+ need(h1[3]>h0[3] and q0==q1 and not rd(0xe000edf0)&0x20000,'board changed')
+ for k in range(0x13,0x17):
+  if k in u1 and u1[k][0]>u0.get(k,[0])[0]:decode(k,u1[k][2])
+  else:print('No fresh joint frame',hex(k))
+ need(not reg(0xcc) and not reg(0xd8) and not reg(0xdc) and not reg(0xf4) and reg(0x18)==32 and reg(0xc0)==0x43000278,'pending or config')
+ need(rd(d)==0xfffaeae2 and rd(d+32)==0x7770809 and rd(d+12)==0x41015 and mread(0x4000ae78,54)==[0]*54,'pin/queue status')
+ for k in range(0x13,0x17):
+  if k in u1:
+   print('CACHED id, count, ms',hex(k),*u1[k][:2])
+   decode(k,u1[k][2])
+ print('PASS original image and passive session, restored PD1 and TX array. No CAN request sent.')
+finally:
+ s.close()

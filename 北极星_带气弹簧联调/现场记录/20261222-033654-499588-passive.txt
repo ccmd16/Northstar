@@ -1,0 +1,22 @@
+2026-12-22T03:36:55.335597 passive
+Horco Horco CMSIS-DAP be784c3e SWD read only / no reset, halt, write or resume
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 Halted False
+Same MC02 UID True
+vectors 0x24002080 0x800154d
+Flash 42780 bytes SHA256 305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623
+V4 EXACT MATCH
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [191403, 384220, 2, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+ID 0x202 count 192298 last 191435 flags 0 DLC 8 1067000000061300
+rpm 0 temp 19
+ID 0x201 count 191964 last 191438 flags 0 DLC 8 10610000003b1100
+rpm 0 temp 17
+PC15 high True CCCR 0x20 0x1 0x1 PD0/PD1 mode 0x2 TX pending/sent [(0, 0), (0, 0), (0, 0)]
+uptime/count/ids/overflow/rxerr/overrun [193233, 387914, 2, 0, 0, 0] DM rounds,rc,sent,reply,duplicate [0, 0, 0, 0, 0]
+ID 0x202 count 194144 last 193257 flags 0 DLC 8 10670000ffc31300
+rpm 0 temp 19
+ID 0x201 count 193807 last 193260 flags 0 DLC 8 10610000ffbb1100
+rpm 0 temp 17
+PASS v4 passive only, no pending TX
+PASS fresh wheels [('0x202', 1846), ('0x201', 1843)]
