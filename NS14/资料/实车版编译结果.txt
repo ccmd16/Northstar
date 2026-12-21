@@ -1,0 +1,11 @@
+vactive
+配置 balance #define VEHICLE_TAG "684229ec0621"
+           FLASH:       66012 B       768 KB      8.39%
+             RAM:       18396 B       320 KB      5.61%
+字节数 66012 SHA256 72617400a5222e07b57edea5c3f5079490a6d0811da740ff3e4f344bccfd02d4
+vobserve
+配置 observe #define VEHICLE_TAG "d39059ac18d0"
+           FLASH:       66012 B       768 KB      8.39%
+             RAM:       18396 B       320 KB      5.61%
+字节数 66012 SHA256 9ce792d31c36d811830392517b5a8012fc6bb7607e165267a6f19efa216dae8a
+第一项为临时虚拟参数交叉编译，未随包提供其镜像。第二项为随包采样版。

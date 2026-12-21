@@ -1,0 +1,111 @@
+烧录和复位
+Open On-Chip Debugger 0.12.0-g91bd278 (2026-03-25-02:08)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : Using CMSIS-DAPv2 interface with VID:PID=0xfaed:0x4874, serial=be784c3e
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: JTAG supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: UART via USB COM port supported
+Info : CMSIS-DAP: FW Version = V208 v0.1
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 1 SWDIO/TMS = 1 TDI = 1 TDO = 1 nTRST = 0 nRESET = 1
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 8000 kHz
+Info : SWD DPIDR 0x6ba02477
+Info : [stm32h7x.cpu0] Cortex-M7 r1p2 processor detected
+Info : [stm32h7x.cpu0] target has 8 breakpoints, 4 watchpoints
+Info : gdb port disabled
+Info : gdb port disabled
+RX during precheck=739
+[stm32h7x.cpu0] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x0800120c msp: 0x24002000
+Info : Device: STM32H72x/73x
+Info : flash size probed value 1024k
+Info : STM32H7 flash has a single bank
+Info : Bank (0) size is 1024 kb, base address is 0x08000000
+ERASE_MS=859
+Info : Padding image section 0 at 0x0800a71c with 4 bytes (bank write end alignment)
+WRITE_MS=848
+VERIFY_MS=76
+INIT_TO_RESET_MS=2752
+BOOT OK: 5V enable high, listen only, uptime_ms=542, frames=1109
+shutdown command invoked
+PROCESS_MS=3249
+
+重启后串口
+RX only COM15 115200 8 N 1
+bytes 460 time 2.41 sample CAN1 LISTEN ms=8018 init=0 total=16236 ids=2 err=0 overrun=0 drop=0
+RX 0x201 +1017 last_ms=8024 data=0F670000FFF61100
+RX 0x202 +1019 last_ms=8028 data=10080000000A1100
+DELTA 0x201=1017 0x202=1019 0x013=0 0x014=0 0x015=0 0x016=0
+CAN1 LISTEN ms=9003 init=0 total=18230 ids=2 err=0 overrun=0 drop=0
+RX 0x201 +996 last_ms=9008 data=0F670000FFD91100
+RX 0x202 +998 last_ms=9013 data=10080000FF7D1100
+DELTA 0x201=996 0x202=998 0x013=0 0x014=0 0x015=0 0x016=0
+
+查询前的状态
+Horco Horco CMSIS-DAP be784c3e
+DP 0x6ba02477
+Chip 0x10016483 Core 0x411fc272 Halted False
+Same board True
+PC15 high, CAN1 listen only, TX disconnected, pending=0, rounds 0
+rounds 0 rc 0 sent 0 reply 0x0 duplicate 0x0
+
+单次查询
+Horco Horco CMSIS-DAP be784c3e
+DP 0x6ba02477
+Chip 0x10016483 Core 0x411fc272 Halted False
+Same board True
+PC15 high, CAN1 listen only, TX disconnected, pending=0, rounds 0
+Restored PC15 high, CAN1 listen only, TX disconnected, pending=0
+rounds 1 rc 0 sent 12 reply 0x0 duplicate 0x0
+3 ESC_ID NO REPLY
+3 MST_ID NO REPLY
+3 CTRL_MODE NO REPLY
+4 ESC_ID NO REPLY
+4 MST_ID NO REPLY
+4 CTRL_MODE NO REPLY
+5 ESC_ID NO REPLY
+5 MST_ID NO REPLY
+5 CTRL_MODE NO REPLY
+6 ESC_ID NO REPLY
+6 MST_ID NO REPLY
+6 CTRL_MODE NO REPLY
+
+查询后只读复核
+time 2026-12-21T20:03:13.336802 probe be784c3e
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 DHCSR 0x1010001
+CCCR 0x20 PD0/PD1 mode,pull,af 0x2 0x5 0x99 TX pending/sent [(0, 0), (0, 0), (0, 0)] other CCCR [1, 1] IR 0x200
+DM rounds 1 PC15 high True
+status 0x4e533031 init 0 ready 1 uptime 39420 count 79831 ids 2 overflow,rxErr,overrun [0, 0, 0]
+ID 0x201 count 39886 last 39432 flags 0 DLC 8 data 0f670000ffc41100
+ID 0x202 count 39965 last 39438 flags 0 DLC 8 data 10070000ffc11100
+CCCR 0x20 PD0/PD1 mode,pull,af 0x2 0x5 0x99 TX pending/sent [(0, 0), (0, 0), (0, 0)] other CCCR [1, 1] IR 0x200
+DM rounds 1 PC15 high True
+status 0x4e533031 init 0 ready 1 uptime 41048 count 83158 ids 2 overflow,rxErr,overrun [0, 0, 0]
+ID 0x201 count 41555 last 41082 flags 0 DLC 8 data 0f670000ffaf1100
+ID 0x202 count 41640 last 41091 flags 0 DLC 8 data 1007000000541100
+PASS
+
+发送缓冲区与接收过滤器
+Horco Horco CMSIS-DAP be784c3e
+DP 0x6ba02477
+Chip 0x10016483 Core 0x411fc272 Halted False
+Same board True
+SIDFC 0x1c0000
+XIDFC 0x80070
+RXF0C 0x300b0
+RXF1C 0x30188
+RXESC 0x777
+TXBC 0x43000278
+TXESC 0x7
+TXEFC 0x30260
+IR 0x200
+SID filter 0 0x88000000
+TX 0 0x4000ae78 ID 0x7ff DLC 8 payload 0600330a00000000
+TX 1 0x4000aec0 ID 0x0 DLC 0 payload 0000000000000000
+TX 2 0x4000af08 ID 0x0 DLC 0 payload 0000000000000000
+CAN1 0x20 pending 0 PC15 1 rounds 1 IDs 2

@@ -1,0 +1,241 @@
+{
+  "bias": {
+    "repo": "Tensor-0/rm-biased-parallel-controller",
+    "sha": "cd0b7a7f4cb5fcf9c4478abc563f14f25cbb83c3",
+    "files": 2822,
+    "size": 307489052,
+    "submodules": [],
+    "date": "2026-05-02T09:57:58Z",
+    "tree": "07db0a9cb38d47746447fe296217a70ceb2002ad",
+    "name": "rm-biased-parallel-controller",
+    "url": "https://github.com/Tensor-0/rm-biased-parallel-controller/tree/cd0b7a7f4cb5fcf9c4478abc563f14f25cbb83c3",
+    "zip": "rm-biased-parallel-controller-cd0b7a7f.zip"
+  },
+  "cas": {
+    "repo": "Zhang-Qingyang/CascadeInfantry",
+    "sha": "c3504e071df23a8b3f859974738d74885aa5ed14",
+    "files": 3240,
+    "size": 513088067,
+    "submodules": [],
+    "date": "2026-08-25T15:40:43Z",
+    "tree": "949bb8244aed706ad8f5245554b5e1574d17e5db",
+    "name": "CascadeInfantry",
+    "url": "https://github.com/Zhang-Qingyang/CascadeInfantry/tree/c3504e071df23a8b3f859974738d74885aa5ed14",
+    "zip": "CascadeInfantry-c3504e07.zip"
+  },
+  "zju": {
+    "repo": "MATH-286-Pro/ZJUI-Balance-Infantry-Ver-1.0",
+    "sha": "b2bd648952003c91f4118b5d8f6c20446b3b028a",
+    "files": 302,
+    "size": 44052449,
+    "submodules": [],
+    "date": "2025-06-06T16:12:45Z",
+    "tree": "84f4864bdb8082f83440e32e976ae9383fe59d87",
+    "name": "ZJUI-Balance-Infantry-Ver-1.0",
+    "url": "https://github.com/MATH-286-Pro/ZJUI-Balance-Infantry-Ver-1.0/tree/b2bd648952003c91f4118b5d8f6c20446b3b028a",
+    "zip": "ZJUI-Balance-Infantry-Ver-1.0-b2bd6489.zip"
+  },
+  "xdu": {
+    "repo": "XDU-IRobot/balance_chassis",
+    "sha": "497b909dc8278d1a2901c4109cef961013f4c5ce",
+    "files": 110,
+    "size": 11631533,
+    "submodules": [
+      [
+        "libs/librm",
+        "dd6b3de68fc7abf2bdf6edfd0b9b442291bd0128"
+      ],
+      [
+        "libs/tinyfsm",
+        "01908cab0397fcdadb0a14e9a3187c308e2708ca"
+      ]
+    ],
+    "date": "2025-09-19T02:43:55Z",
+    "tree": "8f1db2bf7f2abc67e7854f460eb6abf784d316c9",
+    "name": "balance_chassis",
+    "url": "https://github.com/XDU-IRobot/balance_chassis/tree/497b909dc8278d1a2901c4109cef961013f4c5ce",
+    "zip": "balance_chassis-497b909d.zip"
+  },
+  "ljw": {
+    "repo": "LJW0401/Wheel_Leg_Balance_Vehicle",
+    "sha": "32d711e613b061efe90593bc7fead65e33ad8baa",
+    "files": 341,
+    "size": 25697194,
+    "submodules": [],
+    "date": "2024-10-24T15:37:27Z",
+    "tree": "bed9b83b91bedb3ad2495ad973f7574af751b3aa",
+    "name": "Wheel_Leg_Balance_Vehicle",
+    "url": "https://github.com/LJW0401/Wheel_Leg_Balance_Vehicle/tree/32d711e613b061efe90593bc7fead65e33ad8baa",
+    "zip": "Wheel_Leg_Balance_Vehicle-32d711e6.zip"
+  },
+  "dmctrl": {
+    "repo": "dmBots/motor-control-routine",
+    "sha": "ae6c1031056908d3d8059f003bd015a9d6b21894",
+    "files": 623,
+    "size": 84876986,
+    "submodules": [],
+    "date": "2026-07-20T12:19:54Z",
+    "tree": "46075a6425e74b255194312a017ac08695b45587",
+    "name": "motor-control-routine",
+    "url": "https://github.com/dmBots/motor-control-routine/tree/ae6c1031056908d3d8059f003bd015a9d6b21894",
+    "zip": "motor-control-routine-ae6c1031.zip"
+  },
+  "j8009": {
+    "repo": "dmBots/DM-J8009-2EC",
+    "sha": "17a970d5ac99b2baad24e577415b1df291c210c8",
+    "files": 13,
+    "size": 53979139,
+    "submodules": [],
+    "date": "2026-12-14T10:02:47Z",
+    "tree": "9009403db6ec8d23335fbee1b2f99fd90aa7f67b",
+    "name": "DM-J8009-2EC",
+    "url": "https://github.com/dmBots/DM-J8009-2EC/tree/17a970d5ac99b2baad24e577415b1df291c210c8",
+    "zip": "DM-J8009-2EC-17a970d5.zip"
+  },
+  "reborn": {
+    "repo": "JerryGong0911/RM2024_Reborn_LegWheel_Chassis",
+    "sha": "77e8b66d3628571b45879f5c3c9e49f3f593096e",
+    "files": 203,
+    "size": 20002841,
+    "date": "2025-09-09T05:42:56Z",
+    "tree": "615d19857adaf1c5df364567808961fd770d68a6",
+    "name": "RM2024_Reborn_LegWheel_Chassis",
+    "url": "https://github.com/JerryGong0911/RM2024_Reborn_LegWheel_Chassis/tree/77e8b66d3628571b45879f5c3c9e49f3f593096e",
+    "zip": "RM2024_Reborn_LegWheel_Chassis-77e8b66d.zip"
+  },
+  "dmrefs": {
+    "repo": "dmBots/damiao-document",
+    "sha": "5e5a6932b8f013636415174c7433b9685ba24aa2",
+    "files": 6,
+    "size": 21421360,
+    "date": "2026-04-16T02:44:54Z",
+    "tree": "dbe8a30fad6eceaa64b2370c2d51389bf23a5e4b",
+    "name": "damiao-document",
+    "url": "https://github.com/dmBots/damiao-document/tree/5e5a6932b8f013636415174c7433b9685ba24aa2",
+    "zip": "damiao-document-5e5a6932.zip"
+  },
+  "tandem": {
+    "name": "balance_chassis",
+    "repo": "XDU-IRobot/balance_chassis",
+    "sha": "f9036edb734192feb6cf8333058f4bd788a4486c",
+    "tree": "08cfaa5adf059ca0c6b27afca1bf2507bfec3deb",
+    "date": "2025-07-21T13:11:53Z",
+    "files": 112,
+    "size": 14174793,
+    "submodules": [
+      [
+        "libs/librm",
+        "dd6b3de68fc7abf2bdf6edfd0b9b442291bd0128"
+      ],
+      [
+        "libs/tinyfsm",
+        "01908cab0397fcdadb0a14e9a3187c308e2708ca"
+      ]
+    ],
+    "url": "https://github.com/XDU-IRobot/balance_chassis/tree/f9036edb734192feb6cf8333058f4bd788a4486c",
+    "zip": "balance_chassis-f9036edb.zip"
+  },
+  "librm": {
+    "name": "librm",
+    "repo": "SF4cl/librm",
+    "sha": "dd6b3de68fc7abf2bdf6edfd0b9b442291bd0128",
+    "tree": "ad7db4f033cd3a045aed47afebe28909a53d4e10",
+    "date": "2025-02-19T14:12:03Z",
+    "files": 433,
+    "size": 6462428,
+    "submodules": [
+      [
+        "libs/eternal",
+        "42801e2a736f362ae851b7962b4aa1d4f4b2d424"
+      ],
+      [
+        "libs/kalman",
+        "5b442bc1f6c7f6814a761518f96439ad1e992302"
+      ],
+      [
+        "libs/serial",
+        "b146f3000f638572432b0ec5d38fc5a8ffa638bf"
+      ]
+    ],
+    "url": "https://github.com/SF4cl/librm/tree/dd6b3de68fc7abf2bdf6edfd0b9b442291bd0128",
+    "zip": "librm-dd6b3de6.zip"
+  },
+  "tinyfsm": {
+    "name": "tinyfsm",
+    "repo": "digint/tinyfsm",
+    "sha": "01908cab0397fcdadb0a14e9a3187c308e2708ca",
+    "tree": "57addd88bf4aa038bd474171cb60f34d8e67cf99",
+    "date": "2022-06-11T15:06:49Z",
+    "files": 30,
+    "size": 59232,
+    "submodules": [],
+    "omitted": [
+      [
+        ".gitattributes",
+        "ec1c5eefbf29a88d36e0c530c0bd33a392314f50"
+      ],
+      [
+        "examples/api/.gitignore",
+        "1a2f05a5644049957727b9aa832e4146839ac972"
+      ],
+      [
+        "examples/elevator/.gitignore",
+        "6c2c5f36eba7fe4c0870259dff2d43e2f301a691"
+      ]
+    ],
+    "url": "https://github.com/digint/tinyfsm/tree/01908cab0397fcdadb0a14e9a3187c308e2708ca",
+    "zip": "tinyfsm-01908cab.zip"
+  },
+  "eternal": {
+    "name": "eternal",
+    "repo": "mapbox/eternal",
+    "sha": "42801e2a736f362ae851b7962b4aa1d4f4b2d424",
+    "tree": "103e86a162d81602a898af82ab2a3aced3a4f902",
+    "date": "2020-08-24T17:02:27Z",
+    "files": 13,
+    "size": 39789,
+    "submodules": [
+      [
+        "vendor/benchmark",
+        "bb15a4e3bf4c5941ee7124d284ed9ef96e9a1c68"
+      ]
+    ],
+    "url": "https://github.com/mapbox/eternal/tree/42801e2a736f362ae851b7962b4aa1d4f4b2d424",
+    "zip": "eternal-42801e2a.zip"
+  },
+  "kalman": {
+    "name": "kalman",
+    "repo": "SF4cl/kalman",
+    "sha": "5b442bc1f6c7f6814a761518f96439ad1e992302",
+    "tree": "b5bc802da96f2ffd69f062ba603567b9d0216a61",
+    "date": "2024-11-25T11:19:57Z",
+    "files": 45,
+    "size": 300686,
+    "submodules": [],
+    "url": "https://github.com/SF4cl/kalman/tree/5b442bc1f6c7f6814a761518f96439ad1e992302",
+    "zip": "kalman-5b442bc1.zip"
+  },
+  "serial": {
+    "name": "serial",
+    "repo": "lunarifish/serial",
+    "sha": "b146f3000f638572432b0ec5d38fc5a8ffa638bf",
+    "tree": "b05cb4809e239d0f01ec06a9c2780a796dd7c003",
+    "date": "2024-07-31T12:54:12Z",
+    "files": 34,
+    "size": 251871,
+    "submodules": [],
+    "url": "https://github.com/lunarifish/serial/tree/b146f3000f638572432b0ec5d38fc5a8ffa638bf",
+    "zip": "serial-b146f300.zip"
+  },
+  "benchmark": {
+    "name": "benchmark",
+    "repo": "google/benchmark",
+    "sha": "bb15a4e3bf4c5941ee7124d284ed9ef96e9a1c68",
+    "tree": "f6e2cd0da216d74fd666f98562b44b9075e4cb19",
+    "date": "2018-11-13T09:56:22Z",
+    "files": 117,
+    "size": 574659,
+    "url": "https://github.com/google/benchmark/tree/bb15a4e3bf4c5941ee7124d284ed9ef96e9a1c68",
+    "zip": "benchmark-bb15a4e3.zip"
+  }
+}

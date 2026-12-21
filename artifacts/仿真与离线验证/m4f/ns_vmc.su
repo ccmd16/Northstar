@@ -1,0 +1,4 @@
+src/ns_vmc.c:11:14:hermite	0	static
+src/ns_vmc.c:16:5:ns_vmc_state	24	static
+src/ns_vmc.c:34:5:ns_vmc_torque	0	static
+src/ns_vmc.c:44:5:ns_vmc_force	0	static

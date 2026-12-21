@@ -1,0 +1,1811 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="northstar">
+  <!-- 整车质量暂按 18 kg；各部件质量与转动惯量同比缩放，重心沿用装配模型估算。 -->
+  <mujoco>
+    <compiler strippath="false" discardvisual="false" fusestatic="false" />
+  </mujoco>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.05071291258 0.007369699921 0.1465928927" />
+      <mass value="16.302384159324" />
+      <inertia ixx="0.29092309710925" iyy="0.31005344129123" izz="0.17586189650075" ixy="-0.00087990657505798" ixz="0.013812786335302" iyz="0.0081254930923491" />
+    </inertial>
+    <collision name="contact_base_link">
+      <origin xyz="-5.364420026e-09 2.374830887e-11 -0.01416999635" rpy="0 0 0" />
+      <geometry>
+        <box size="0.2700000107 0.188 0.1356599927" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_housing">
+      <origin xyz="-0.03101414757 7.003398417e-10 0.2436862035" rpy="0 0 0" />
+      <geometry>
+        <box size="0.1509631779 0.0540000014 0.08723568098" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_light_bar">
+      <origin xyz="-0.1959575993 -5.973002121e-09 0.07436405651" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04998628289 0.2849999871 0.08472811431" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_computer_cover">
+      <origin xyz="-0.05018360859 -0.0695718263 0.1989200299" rpy="0 0 0" />
+      <geometry>
+        <box size="0.1104114249 0.05100000005 0.1296498643" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_neck_96_0">
+      <origin xyz="0.00394038856 -0.01049999999 0.09763435444" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03966262564 0.003000000026 0.02594870888" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_neck_96_1">
+      <origin xyz="-0.0221732934 -0.01049999999 0.1235830633" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06453011092 0.003000000026 0.02594870888" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_neck_96_2">
+      <origin xyz="-0.0444063805 -0.01049999999 0.1495317722" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03278454393 0.003000000026 0.02594870888" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_neck_96_3">
+      <origin xyz="-0.02004273701 -0.01049999999 0.1754804811" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05201452039 0.003000000026 0.02594870888" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_neck_104_0">
+      <origin xyz="-0.004645065405 -0.01349999999 0.08861286852" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05684517883 0.003000000026 0.02790573658" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_neck_104_1">
+      <origin xyz="-0.02009394439 -0.01349999999 0.1165186051" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0603714129 0.003000000026 0.02790573658" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_neck_104_2">
+      <origin xyz="-0.03631357104 -0.01349999999 0.1444243417" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04495030642 0.003000000026 0.02790573658" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_neck_104_3">
+      <origin xyz="-0.02266083355 -0.01349999999 0.1723300783" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05725169042 0.003000000026 0.02790573658" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_neck_152_0">
+      <origin xyz="0.00394038856 0.01050000001 0.09763435444" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03966262564 0.003000000026 0.02594870888" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_neck_152_1">
+      <origin xyz="-0.0221732934 0.01050000001 0.1235830633" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06453011092 0.003000000026 0.02594870888" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_neck_152_2">
+      <origin xyz="-0.0444063805 0.01050000001 0.1495317722" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03278454393 0.003000000026 0.02594870888" />
+      </geometry>
+    </collision>
+    <collision name="contact_base_link_neck_152_3">
+      <origin xyz="-0.02004273701 0.01050000001 0.1754804811" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05201452039 0.003000000026 0.02594870888" />
+      </geometry>
+    </collision>
+    <visual name="visual_base_link">
+      <geometry>
+        <mesh filename="meshes/base_link.obj" />
+      </geometry>
+      <material name="finish_base_link">
+        <color rgba="0.309803922 0.356862745 0.403921569 1" />
+      </material>
+    </visual>
+    <visual name="visual_light_mount">
+      <geometry>
+        <mesh filename="meshes/light_mount.obj" />
+      </geometry>
+      <material name="finish_light_mount">
+        <color rgba="0.184313725 0.22745098 0.274509804 1" />
+      </material>
+    </visual>
+    <visual name="visual_light_strip">
+      <geometry>
+        <mesh filename="meshes/light_strip.obj" />
+      </geometry>
+      <material name="finish_light_strip">
+        <color rgba="0.105882353 0.623529412 0.678431373 1" />
+      </material>
+    </visual>
+    <visual name="visual_chassis_electronics">
+      <geometry>
+        <mesh filename="meshes/chassis_electronics.obj" />
+      </geometry>
+      <material name="finish_chassis_electronics">
+        <color rgba="0.184313725 0.278431373 0.290196078 1" />
+      </material>
+    </visual>
+    <visual name="visual_lower_cover">
+      <geometry>
+        <mesh filename="meshes/lower_cover.obj" />
+      </geometry>
+      <material name="finish_lower_cover">
+        <color rgba="0.29 0.32 0.35 1" />
+      </material>
+    </visual>
+    <visual name="visual_base_mount_hardware">
+      <geometry>
+        <mesh filename="meshes/base_mount_hardware.obj" />
+      </geometry>
+      <material name="finish_base_mount_hardware">
+        <color rgba="0.53 0.57 0.61 1" />
+      </material>
+    </visual>
+    <visual name="visual_mount_bracket">
+      <geometry>
+        <mesh filename="meshes/mount_bracket.obj" />
+      </geometry>
+      <material name="finish_mount_bracket">
+        <color rgba="0.38 0.41 0.44 1" />
+      </material>
+    </visual>
+    <visual name="visual_mount_rim">
+      <geometry>
+        <mesh filename="meshes/mount_rim.obj" />
+      </geometry>
+      <material name="finish_mount_rim">
+        <color rgba="0.57 0.61 0.63 1" />
+      </material>
+    </visual>
+    <visual name="visual_mount_bearing">
+      <geometry>
+        <mesh filename="meshes/mount_bearing.obj" />
+      </geometry>
+      <material name="finish_mount_bearing">
+        <color rgba="0.31 0.34 0.37 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="guide_outer_01">
+    <inertial>
+      <origin xyz="2.775557562e-17 -2.980232727e-11 1.544988096e-17" />
+      <mass value="0.0054377426637865" />
+      <inertia ixx="6.2035580897799e-07" iyy="1.131050474084e-06" izz="6.2035580897799e-07" ixy="2.559793812753e-21" ixz="3.1250755882513e-23" iyz="1.3404497528315e-21" />
+    </inertial>
+    <visual name="visual_guide_outer_01">
+      <geometry>
+        <mesh filename="meshes/guide_outer_01.obj" />
+      </geometry>
+      <material name="color_guide_outer_01">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_outer_01">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.02000000086" length="0.01099999994" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_outer_01_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_outer_01" />
+    <origin xyz="0.2692867966 0.1065 -0.097" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_outer_02">
+    <inertial>
+      <origin xyz="-5.551115123e-17 -2.980232727e-11 1.843143693e-18" />
+      <mass value="0.0054377426637865" />
+      <inertia ixx="6.2035580897799e-07" iyy="1.131050474084e-06" izz="6.2035580897799e-07" ixy="-5.32937543558e-21" ixz="5.5575269496735e-23" iyz="9.2948635887917e-23" />
+    </inertial>
+    <visual name="visual_guide_outer_02">
+      <geometry>
+        <mesh filename="meshes/guide_outer_02.obj" />
+      </geometry>
+      <material name="color_guide_outer_02">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_outer_02">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.02000000086" length="0.01099999994" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_outer_02_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_outer_02" />
+    <origin xyz="0.2692867966 0.08250000003 -0.097" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_outer_03">
+    <inertial>
+      <origin xyz="5.551115123e-17 2.980232727e-11 2.710505431e-19" />
+      <mass value="0.0054377426637865" />
+      <inertia ixx="6.2035580897799e-07" iyy="1.131050474084e-06" izz="6.2035580897799e-07" ixy="-5.32937543558e-21" ixz="5.5575269496735e-23" iyz="9.2948635887917e-23" />
+    </inertial>
+    <visual name="visual_guide_outer_03">
+      <geometry>
+        <mesh filename="meshes/guide_outer_03.obj" />
+      </geometry>
+      <material name="color_guide_outer_03">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_outer_03">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.02000000086" length="0.01099999994" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_outer_03_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_outer_03" />
+    <origin xyz="0.2692867966 -0.08250000003 -0.097" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_outer_04">
+    <inertial>
+      <origin xyz="-5.551115123e-17 -2.980232033e-11 1.843143693e-18" />
+      <mass value="0.0054377426637865" />
+      <inertia ixx="6.2035580897799e-07" iyy="1.131050474084e-06" izz="6.2035580897799e-07" ixy="-5.32937543558e-21" ixz="5.5575269496735e-23" iyz="9.2948635887917e-23" />
+    </inertial>
+    <visual name="visual_guide_outer_04">
+      <geometry>
+        <mesh filename="meshes/guide_outer_04.obj" />
+      </geometry>
+      <material name="color_guide_outer_04">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_outer_04">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.02000000086" length="0.01099999994" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_outer_04_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_outer_04" />
+    <origin xyz="0.2692867966 -0.1065 -0.097" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_outer_05">
+    <inertial>
+      <origin xyz="-5.551115123e-17 -2.980232727e-11 1.626303259e-18" />
+      <mass value="0.0054377426637865" />
+      <inertia ixx="6.2035580897799e-07" iyy="1.131050474084e-06" izz="6.2035580897799e-07" ixy="-5.2874998025561e-21" ixz="-5.5575269496735e-23" iyz="7.803500390327e-24" />
+    </inertial>
+    <visual name="visual_guide_outer_05">
+      <geometry>
+        <mesh filename="meshes/guide_outer_05.obj" />
+      </geometry>
+      <material name="color_guide_outer_05">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_outer_05">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.02000000086" length="0.01099999994" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_outer_05_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_outer_05" />
+    <origin xyz="-0.2692867966 0.08250000003 -0.097" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_outer_06">
+    <inertial>
+      <origin xyz="-5.551115123e-17 -2.980232727e-11 1.843143693e-18" />
+      <mass value="0.0054377426637865" />
+      <inertia ixx="6.2035580897799e-07" iyy="1.131050474084e-06" izz="6.2035580897799e-07" ixy="-5.2891451944645e-21" ixz="8.5992645584971e-24" iyz="7.65815419437e-23" />
+    </inertial>
+    <visual name="visual_guide_outer_06">
+      <geometry>
+        <mesh filename="meshes/guide_outer_06.obj" />
+      </geometry>
+      <material name="color_guide_outer_06">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_outer_06">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.02000000086" length="0.01099999994" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_outer_06_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_outer_06" />
+    <origin xyz="-0.2692867966 -0.08249999997 -0.097" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_middle_01">
+    <inertial>
+      <origin xyz="2.775557562e-17 -2.607702942e-11 0" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="-7.22647594259e-22" ixz="3.6324441596865e-24" iyz="4.5306308139744e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_01">
+      <geometry>
+        <mesh filename="meshes/guide_middle_01.obj" />
+      </geometry>
+      <material name="color_guide_middle_01">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_01">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_middle_01_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_01" />
+    <origin xyz="0.200533078 0.101 -0.112" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_middle_02">
+    <inertial>
+      <origin xyz="2.775557562e-17 -2.607702942e-11 -1.734723476e-18" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="-7.2264534705596e-22" ixz="3.4195144790578e-24" iyz="6.0391294028133e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_02">
+      <geometry>
+        <mesh filename="meshes/guide_middle_02.obj" />
+      </geometry>
+      <material name="color_guide_middle_02">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_02">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_middle_02_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_02" />
+    <origin xyz="0.200533078 0.09000000003 -0.112" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_middle_03">
+    <inertial>
+      <origin xyz="2.775557562e-17 -2.607702942e-11 0" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="-7.2254730729109e-22" ixz="-3.4407203343601e-25" iyz="4.4485591846853e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_03">
+      <geometry>
+        <mesh filename="meshes/guide_middle_03.obj" />
+      </geometry>
+      <material name="color_guide_middle_03">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_03">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_middle_03_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_03" />
+    <origin xyz="0.150533078 0.101 -0.1185082909" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_middle_04">
+    <inertial>
+      <origin xyz="-2.775557562e-17 2.607702942e-11 0" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="-7.2322828767139e-22" ixz="-1.351351996127e-23" iyz="1.8453863195025e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_04">
+      <geometry>
+        <mesh filename="meshes/guide_middle_04.obj" />
+      </geometry>
+      <material name="color_guide_middle_04">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_04">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_middle_04_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_04" />
+    <origin xyz="0.150533078 0.08999999997 -0.1185082909" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_middle_05">
+    <inertial>
+      <origin xyz="2.775557562e-17 2.607702942e-11 0" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="7.1914216116401e-22" ixz="-3.6056918380581e-24" iyz="2.5850924710178e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_05">
+      <geometry>
+        <mesh filename="meshes/guide_middle_05.obj" />
+      </geometry>
+      <material name="color_guide_middle_05">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_05">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_middle_05_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_05" />
+    <origin xyz="-0.150533078 0.101 -0.1185082909" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_middle_06">
+    <inertial>
+      <origin xyz="-2.775557562e-17 -2.607702942e-11 3.469446952e-18" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="7.1974512499783e-22" ixz="1.2266152394243e-23" iyz="2.0162332195699e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_06">
+      <geometry>
+        <mesh filename="meshes/guide_middle_06.obj" />
+      </geometry>
+      <material name="color_guide_middle_06">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_06">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_middle_06_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_06" />
+    <origin xyz="-0.150533078 0.09000000003 -0.1185082909" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_middle_07">
+    <inertial>
+      <origin xyz="0 2.607702942e-11 0" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="7.197666381561e-22" ixz="-5.8889054854553e-24" iyz="3.9982220126249e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_07">
+      <geometry>
+        <mesh filename="meshes/guide_middle_07.obj" />
+      </geometry>
+      <material name="color_guide_middle_07">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_07">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_middle_07_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_07" />
+    <origin xyz="-0.200533078 0.101 -0.112" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_middle_08">
+    <inertial>
+      <origin xyz="0 2.607702942e-11 0" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="7.1966977034614e-22" ixz="-1.5192272213568e-24" iyz="5.9574331842826e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_08">
+      <geometry>
+        <mesh filename="meshes/guide_middle_08.obj" />
+      </geometry>
+      <material name="color_guide_middle_08">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_08">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_middle_08_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_08" />
+    <origin xyz="-0.200533078 0.08999999997 -0.112" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_inner_01">
+    <inertial>
+      <origin xyz="-2.428612866e-17 -5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="-3.3443056238847e-23" ixz="-1.8793952142237e-25" iyz="-8.5777953567315e-26" />
+    </inertial>
+    <visual name="visual_guide_inner_01">
+      <geometry>
+        <mesh filename="meshes/guide_inner_01.obj" />
+      </geometry>
+      <material name="color_guide_inner_01">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_01">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_inner_01_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_01" />
+    <origin xyz="0.04676221886 0.1015000001 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_inner_02">
+    <inertial>
+      <origin xyz="2.602085214e-17 5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="-3.435181055068e-23" ixz="1.2475676230079e-25" iyz="-1.7236183499568e-25" />
+    </inertial>
+    <visual name="visual_guide_inner_02">
+      <geometry>
+        <mesh filename="meshes/guide_inner_02.obj" />
+      </geometry>
+      <material name="color_guide_inner_02">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_02">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_inner_02_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_02" />
+    <origin xyz="0.04676221886 0.09149999994 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_inner_03">
+    <inertial>
+      <origin xyz="-2.775557562e-17 -5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="-3.4360753918881e-23" ixz="-5.9015515140594e-25" iyz="-5.2426589556083e-26" />
+    </inertial>
+    <visual name="visual_guide_inner_03">
+      <geometry>
+        <mesh filename="meshes/guide_inner_03.obj" />
+      </geometry>
+      <material name="color_guide_inner_03">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_03">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_inner_03_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_03" />
+    <origin xyz="0.01976221886 0.1015000001 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_inner_04">
+    <inertial>
+      <origin xyz="2.775557562e-17 5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="-3.435181055068e-23" ixz="1.2475676230079e-25" iyz="-1.7236183499568e-25" />
+    </inertial>
+    <visual name="visual_guide_inner_04">
+      <geometry>
+        <mesh filename="meshes/guide_inner_04.obj" />
+      </geometry>
+      <material name="color_guide_inner_04">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_04">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_inner_04_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_04" />
+    <origin xyz="0.01976221886 0.09149999994 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_inner_05">
+    <inertial>
+      <origin xyz="-2.775557562e-17 -5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="-3.4360753918881e-23" ixz="-5.9015515140594e-25" iyz="-5.2426589556083e-26" />
+    </inertial>
+    <visual name="visual_guide_inner_05">
+      <geometry>
+        <mesh filename="meshes/guide_inner_05.obj" />
+      </geometry>
+      <material name="color_guide_inner_05">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_05">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_inner_05_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_05" />
+    <origin xyz="-0.01975782687 0.1015000001 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_inner_06">
+    <inertial>
+      <origin xyz="2.775557562e-17 5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="-3.435181055068e-23" ixz="1.2475676230079e-25" iyz="-1.7236183499568e-25" />
+    </inertial>
+    <visual name="visual_guide_inner_06">
+      <geometry>
+        <mesh filename="meshes/guide_inner_06.obj" />
+      </geometry>
+      <material name="color_guide_inner_06">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_06">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_inner_06_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_06" />
+    <origin xyz="-0.01975782687 0.09149999994 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_inner_07">
+    <inertial>
+      <origin xyz="2.775557562e-17 5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="-3.435181055068e-23" ixz="1.2475676230079e-25" iyz="-1.7236183499568e-25" />
+    </inertial>
+    <visual name="visual_guide_inner_07">
+      <geometry>
+        <mesh filename="meshes/guide_inner_07.obj" />
+      </geometry>
+      <material name="color_guide_inner_07">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_07">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_inner_07_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_07" />
+    <origin xyz="-0.04675782687 0.1014999999 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="guide_inner_08">
+    <inertial>
+      <origin xyz="2.775557562e-17 5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="-3.435181055068e-23" ixz="1.2475676230079e-25" iyz="-1.7236183499568e-25" />
+    </inertial>
+    <visual name="visual_guide_inner_08">
+      <geometry>
+        <mesh filename="meshes/guide_inner_08.obj" />
+      </geometry>
+      <material name="color_guide_inner_08">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_08">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_inner_08_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_08" />
+    <origin xyz="-0.04675782687 0.09149999994 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <link name="left_arm217">
+    <inertial>
+      <origin xyz="-0.1162937314 -0.007604774088 0.01014909026" />
+      <mass value="0.15843463544893" />
+      <inertia ixx="7.9721004704868e-05" iyy="0.0013877198963443" izz="0.0013417962175618" ixy="6.2188060180911e-05" ixz="0.00012577145446436" iyz="-6.1217435119991e-06" />
+    </inertial>
+    <visual name="visual_left_arm217">
+      <geometry>
+        <mesh filename="meshes/left_arm217.obj" />
+      </geometry>
+      <material name="color_left_arm217">
+        <color rgba=".18 .52 .68 1" />
+      </material>
+    </visual>
+    <collision name="contact_left_arm217">
+      <origin xyz="-0.1080466665 -0.007604774088 0.009907969204" rpy="0 1.479351244 3.141592654" />
+      <geometry>
+        <cylinder radius="0.007" length="0.217" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_arm217_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="left_arm217" />
+    <origin xyz="-2.109423747e-15 0.1893 6.938893904e-17" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="left_arm117">
+    <inertial>
+      <origin xyz="0.03038083956 0.003049192698 -0.00286484321" />
+      <mass value="0.066706103170643" />
+      <inertia ixx="5.225745572832e-05" iyy="0.00016600787915813" izz="0.00019525944212001" ixy="-7.2775320229169e-06" ixz="1.3636804056917e-05" iyz="6.8625587385337e-07" />
+    </inertial>
+    <visual name="visual_left_arm117">
+      <geometry>
+        <mesh filename="meshes/left_arm117.obj" />
+      </geometry>
+      <material name="color_left_arm117">
+        <color rgba=".18 .52 .68 1" />
+      </material>
+    </visual>
+    <collision name="contact_left_arm117">
+      <origin xyz="0.05824162928 0.003049192698 -0.005492050505" rpy="0 1.664815988 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.117" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_arm117_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="left_arm117" />
+    <origin xyz="-2.109423747e-15 0.1893 6.938893904e-17" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="left_bar139">
+    <inertial>
+      <origin xyz="-0.08263723707 0.002914329687 -0.04256126184" />
+      <mass value="0.028181711720243" />
+      <inertia ixx="1.8063451889115e-05" iyy="7.361849392358e-05" izz="5.982431416824e-05" ixy="3.9389267840152e-06" ixz="-2.9273626086626e-05" iyz="2.0286943919564e-06" />
+    </inertial>
+    <visual name="visual_left_bar139">
+      <geometry>
+        <mesh filename="meshes/left_bar139.obj" />
+      </geometry>
+      <material name="color_left_bar139">
+        <color rgba=".60 .66 .70 1" />
+      </material>
+    </visual>
+    <collision name="contact_left_bar139">
+      <origin xyz="-0.06178660371 0.002914329687 -0.03182240723" rpy="0 2.046401302 3.141592654" />
+      <geometry>
+        <cylinder radius="0.007" length="0.139" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_bar139_joint" type="continuous">
+    <parent link="left_arm117" />
+    <child link="left_bar139" />
+    <origin xyz="0.1164832586 -0.0056 -0.01098410101" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="left_rocker">
+    <inertial>
+      <origin xyz="-0.08495945812 0.001382056943 0.06984356984" />
+      <mass value="0.038276519799383" />
+      <inertia ixx="5.5238115034461e-05" iyy="0.00012010143868498" izz="6.8680061283656e-05" ixy="-1.325404477242e-06" ixz="5.6957981849808e-05" iyz="8.6454789161079e-07" />
+    </inertial>
+    <visual name="visual_left_rocker">
+      <geometry>
+        <mesh filename="meshes/left_rocker.obj" />
+      </geometry>
+      <material name="color_left_rocker">
+        <color rgba=".60 .66 .70 1" />
+      </material>
+    </visual>
+    <collision name="contact_left_rocker">
+      <origin xyz="-0.07054205681 0.001382056943 0.06835631975" rpy="0 0.8011330966 3.141592654" />
+      <geometry>
+        <cylinder radius="0.007" length="0.1964562875" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_rocker_joint" type="continuous">
+    <parent link="left_bar139" />
+    <child link="left_rocker" />
+    <origin xyz="-0.1235732074 0.0113 -0.06364481447" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="left_carrier">
+    <inertial>
+      <origin xyz="0.1272396438 0.01983033049 -0.1008963227" />
+      <mass value="0.38503414809808" />
+      <inertia ixx="0.0018131753449818" iyy="0.0045484313830068" izz="0.0028766066479574" ixy="-0.00025235686562338" ixz="0.002080855985953" iyz="0.00019424073863344" />
+    </inertial>
+    <visual name="visual_left_carrier">
+      <geometry>
+        <mesh filename="meshes/left_carrier.obj" />
+      </geometry>
+      <material name="color_left_carrier">
+        <color rgba=".60 .66 .70 1" />
+      </material>
+    </visual>
+    <collision name="contact_left_carrier">
+      <origin xyz="0.1015110343 0.01983033049 -0.07960219789" rpy="0 2.235811791 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.258" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_carrier_joint" type="continuous">
+    <parent link="left_arm217" />
+    <child link="left_carrier" />
+    <origin xyz="-0.216093333 -7.771561172e-16 0.01981593841" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="left_bar100">
+    <inertial>
+      <origin xyz="0.04984605554 0.04151251602 -0.004338967578" />
+      <mass value="0.030742535440413" />
+      <inertia ixx="4.8521141820648e-06" iyy="6.5282021383014e-05" izz="6.7998900971395e-05" ixy="2.4817539673238e-07" ixz="5.5387291576538e-06" iyz="-2.1602910498465e-08" />
+    </inertial>
+    <visual name="visual_left_bar100">
+      <geometry>
+        <mesh filename="meshes/left_bar100.obj" />
+      </geometry>
+      <material name="color_left_bar100">
+        <color rgba=".60 .66 .70 1" />
+      </material>
+    </visual>
+    <collision name="contact_left_bar100">
+      <origin xyz="0.04981163871 0.04151251602 -0.004335971492" rpy="0 1.657624818 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_bar100_joint" type="continuous">
+    <parent link="left_carrier" />
+    <child link="left_bar100" />
+    <origin xyz="-0.03170400687 -0.04119504684 0.05093972859" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="left_wheel">
+    <inertial>
+      <origin xyz="0 0.0005671942627 0" />
+      <mass value="0.02778212301985" />
+      <inertia ixx="2.9193624400155e-05" iyy="5.5826839739094e-05" izz="2.9193624400155e-05" ixy="-3.4753210146781e-21" ixz="4.352534317634e-21" iyz="-2.0547586457458e-22" />
+    </inertial>
+    <visual name="visual_left_wheel">
+      <geometry>
+        <mesh filename="meshes/left_wheel.obj" />
+      </geometry>
+      <material name="color_left_wheel">
+        <color rgba=".09 .10 .12 1" />
+      </material>
+    </visual>
+    <collision name="contact_left_wheel">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.05000000198" length="0.02500000037" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="left_carrier" />
+    <child link="left_wheel" />
+    <origin xyz="0.2030220687 0.04499999981 -0.1592043958" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="left_spring_barrel">
+    <inertial>
+      <origin xyz="0.06688805368 0.00675 -0.01099381721" />
+      <mass value="0.070601801101772" />
+      <inertia ixx="4.8993041265724e-06" iyy="0.0001077615337178" izz="0.00010491661711327" ixy="-2.1920072000089e-20" ixz="1.6895414470202e-05" iyz="3.3097194090143e-21" />
+    </inertial>
+    <visual name="visual_left_spring_barrel">
+      <geometry>
+        <mesh filename="meshes/left_spring_barrel.obj" />
+      </geometry>
+      <material name="color_left_spring_barrel">
+        <color rgba=".77 .60 .28 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_spring_barrel_joint" type="continuous">
+    <parent link="left_carrier" />
+    <child link="left_spring_barrel" />
+    <origin xyz="0.05665732149 -0.01385 -0.04442913371" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="left_spring_rod">
+    <inertial>
+      <origin xyz="0.05606718081 -5.551115123e-17 -0.009215282903" />
+      <mass value="0.010849422648547" />
+      <inertia ixx="3.3269357908974e-07" iyy="8.1258898598618e-06" izz="7.8402538305171e-06" ixy="-6.9658841839455e-22" ixz="1.26821385509e-06" iyz="5.9691686694873e-23" />
+    </inertial>
+    <visual name="visual_left_spring_rod">
+      <geometry>
+        <mesh filename="meshes/left_spring_rod.obj" />
+      </geometry>
+      <material name="color_left_spring_rod">
+        <color rgba=".77 .60 .28 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_spring_rod_joint" type="prismatic">
+    <parent link="left_spring_barrel" />
+    <child link="left_spring_rod" />
+    <origin xyz="0.07039284098 0.00675 -0.01156986912" />
+    <axis xyz="0.9867603112 0 -0.1621853515" />
+    <limit lower="-0.007674654403" upper="0.0623253456" effort="0" velocity="1" />
+  </joint>
+  <link name="right_arm217">
+    <inertial>
+      <origin xyz="-0.1162937314 0.007604774088 0.01014909026" />
+      <mass value="0.15843463544893" />
+      <inertia ixx="7.9721004704868e-05" iyy="0.0013877198963443" izz="0.0013417962175618" ixy="-6.2188060180911e-05" ixz="0.00012577145446436" iyz="6.1217435119991e-06" />
+    </inertial>
+    <visual name="visual_right_arm217">
+      <geometry>
+        <mesh filename="meshes/right_arm217.obj" />
+      </geometry>
+      <material name="color_right_arm217">
+        <color rgba=".18 .52 .68 1" />
+      </material>
+    </visual>
+    <collision name="contact_right_arm217">
+      <origin xyz="-0.1080466665 0.007604774088 0.009907969204" rpy="0 1.479351244 3.141592654" />
+      <geometry>
+        <cylinder radius="0.007" length="0.217" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_arm217_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="right_arm217" />
+    <origin xyz="2.102484853e-15 -0.1893 -6.938893904e-17" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="right_arm117">
+    <inertial>
+      <origin xyz="0.0285578157 -0.003602675853 -0.002692935964" />
+      <mass value="0.070964370143813" />
+      <inertia ixx="5.3333639874165e-05" iyy="0.00017111326074946" izz="0.00019999729016997" ixy="6.1558497969926e-06" ixz="1.3985188400101e-05" iyz="-5.8048314154922e-07" />
+    </inertial>
+    <visual name="visual_right_arm117">
+      <geometry>
+        <mesh filename="meshes/right_arm117.obj" />
+      </geometry>
+      <material name="color_right_arm117">
+        <color rgba=".18 .52 .68 1" />
+      </material>
+    </visual>
+    <collision name="contact_right_arm117">
+      <origin xyz="0.05824162928 -0.003602675853 -0.005492050505" rpy="0 1.664815988 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.117" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_arm117_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="right_arm117" />
+    <origin xyz="2.102484853e-15 -0.1893 -6.938893904e-17" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="right_bar139">
+    <inertial>
+      <origin xyz="-0.08263723708 -0.00291432963 -0.0425612616" />
+      <mass value="0.028181711642386" />
+      <inertia ixx="1.806345158998e-05" iyy="7.3618493841625e-05" izz="5.9824314291172e-05" ixy="-3.9389267856543e-06" ixz="-2.9273625877641e-05" iyz="-2.0286942575504e-06" />
+    </inertial>
+    <visual name="visual_right_bar139">
+      <geometry>
+        <mesh filename="meshes/right_bar139.obj" />
+      </geometry>
+      <material name="color_right_bar139">
+        <color rgba=".60 .66 .70 1" />
+      </material>
+    </visual>
+    <collision name="contact_right_bar139">
+      <origin xyz="-0.06178660371 -0.00291432963 -0.03182240723" rpy="0 2.046401302 3.141592654" />
+      <geometry>
+        <cylinder radius="0.007" length="0.139" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_bar139_joint" type="continuous">
+    <parent link="right_arm117" />
+    <child link="right_bar139" />
+    <origin xyz="0.1164832586 0.0056 -0.01098410101" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="right_rocker">
+    <inertial>
+      <origin xyz="-0.08495945816 -0.001382056921 0.06984356994" />
+      <mass value="0.038276519721526" />
+      <inertia ixx="5.5238115157394e-05" iyy="0.00012010143897182" izz="6.8680061406588e-05" ixy="1.3254044653585e-06" ixz="5.6957982013717e-05" iyz="-8.6454785637019e-07" />
+    </inertial>
+    <visual name="visual_right_rocker">
+      <geometry>
+        <mesh filename="meshes/right_rocker.obj" />
+      </geometry>
+      <material name="color_right_rocker">
+        <color rgba=".60 .66 .70 1" />
+      </material>
+    </visual>
+    <collision name="contact_right_rocker">
+      <origin xyz="-0.07054205681 -0.001382056921 0.06835631975" rpy="0 0.8011330966 3.141592654" />
+      <geometry>
+        <cylinder radius="0.007" length="0.1964562875" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_rocker_joint" type="continuous">
+    <parent link="right_bar139" />
+    <child link="right_rocker" />
+    <origin xyz="-0.1235732074 -0.0113 -0.06364481447" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="right_carrier">
+    <inertial>
+      <origin xyz="0.126919366 -0.01983033025 -0.1008930827" />
+      <mass value="0.38503414113192" />
+      <inertia ixx="0.0018130578638783" iyy="0.0045295553527527" izz="0.0028578480975775" ixy="0.00025214866357238" ixz="0.0020749616354667" iyz="-0.00019423864095709" />
+    </inertial>
+    <visual name="visual_right_carrier">
+      <geometry>
+        <mesh filename="meshes/right_carrier.obj" />
+      </geometry>
+      <material name="color_right_carrier">
+        <color rgba=".60 .66 .70 1" />
+      </material>
+    </visual>
+    <collision name="contact_right_carrier">
+      <origin xyz="0.1015110343 -0.01983033025 -0.07960219789" rpy="0 2.235811791 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.258" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_carrier_joint" type="continuous">
+    <parent link="right_arm217" />
+    <child link="right_carrier" />
+    <origin xyz="-0.216093333 -3.816391647e-15 0.01981593841" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="right_bar100">
+    <inertial>
+      <origin xyz="0.04984605531 -0.04151251592 -0.004338967231" />
+      <mass value="0.030742535288796" />
+      <inertia ixx="4.8521141042077e-06" iyy="6.5282021014217e-05" izz="6.7998900520643e-05" ixy="-2.4817550876471e-07" ixz="5.5387291330673e-06" iyz="2.1603102207341e-08" />
+    </inertial>
+    <visual name="visual_right_bar100">
+      <geometry>
+        <mesh filename="meshes/right_bar100.obj" />
+      </geometry>
+      <material name="color_right_bar100">
+        <color rgba=".60 .66 .70 1" />
+      </material>
+    </visual>
+    <collision name="contact_right_bar100">
+      <origin xyz="0.04981163871 -0.04151251592 -0.004335971492" rpy="0 1.657624818 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_bar100_joint" type="continuous">
+    <parent link="right_carrier" />
+    <child link="right_bar100" />
+    <origin xyz="-0.03170400687 0.04119504684 0.05093972859" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="right_wheel">
+    <inertial>
+      <origin xyz="2.636779683e-16 -0.0005671942627 0" />
+      <mass value="0.02778212301985" />
+      <inertia ixx="2.9193624400155e-05" iyy="5.5826839739094e-05" izz="2.9193624400155e-05" ixy="-5.524142236497e-19" ixz="-5.9744223794286e-21" iyz="-1.3806200808257e-21" />
+    </inertial>
+    <visual name="visual_right_wheel">
+      <geometry>
+        <mesh filename="meshes/right_wheel.obj" />
+      </geometry>
+      <material name="color_right_wheel">
+        <color rgba=".09 .10 .12 1" />
+      </material>
+    </visual>
+    <collision name="contact_right_wheel">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.05000000198" length="0.02500000037" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="right_carrier" />
+    <child link="right_wheel" />
+    <origin xyz="0.2030220687 -0.04499999981 -0.1592043958" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="right_spring_barrel">
+    <inertial>
+      <origin xyz="0.06688805368 -0.00675 -0.01099381721" />
+      <mass value="0.070601801101772" />
+      <inertia ixx="4.8993041265724e-06" iyy="0.0001077615337178" izz="0.00010491661711327" ixy="-2.1201972382146e-18" ixz="1.6895414470202e-05" iyz="3.4743999027861e-19" />
+    </inertial>
+    <visual name="visual_right_spring_barrel">
+      <geometry>
+        <mesh filename="meshes/right_spring_barrel.obj" />
+      </geometry>
+      <material name="color_right_spring_barrel">
+        <color rgba=".77 .60 .28 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_spring_barrel_joint" type="continuous">
+    <parent link="right_carrier" />
+    <child link="right_spring_barrel" />
+    <origin xyz="0.05665732149 0.01385 -0.04442913371" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="right_spring_rod">
+    <inertial>
+      <origin xyz="0.05606718081 1.179611964e-15 -0.009215282903" />
+      <mass value="0.010849422648547" />
+      <inertia ixx="3.3269357908974e-07" iyy="8.1258898598618e-06" izz="7.8402538305171e-06" ixy="-1.616561823416e-19" ixz="1.26821385509e-06" iyz="2.6279894250444e-20" />
+    </inertial>
+    <visual name="visual_right_spring_rod">
+      <geometry>
+        <mesh filename="meshes/right_spring_rod.obj" />
+      </geometry>
+      <material name="color_right_spring_rod">
+        <color rgba=".77 .60 .28 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_spring_rod_joint" type="prismatic">
+    <parent link="right_spring_barrel" />
+    <child link="right_spring_rod" />
+    <origin xyz="0.07039284098 -0.00675 -0.01156986912" />
+    <axis xyz="0.9867603112 0 -0.1621853515" />
+    <limit lower="-0.007674654403" upper="0.0623253456" effort="0" velocity="1" />
+  </joint>
+  <link name="gooseneck">
+    <visual name="visual_gooseneck_plates">
+      <geometry>
+        <mesh filename="meshes/gooseneck_plates.obj" />
+      </geometry>
+      <material name="plates">
+        <color rgba="0.34 0.38 0.42 1" />
+      </material>
+    </visual>
+    <visual name="visual_gooseneck_hardware">
+      <geometry>
+        <mesh filename="meshes/gooseneck_hardware.obj" />
+      </geometry>
+      <material name="hardware">
+        <color rgba="0.66 0.69 0.72 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="gooseneck_fixed" type="fixed">
+    <origin xyz="-0.0252150329 0.00549999975 0.180482372" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="gooseneck" />
+  </joint>
+  <link name="gimbal_exterior">
+    <visual name="visual_gimbal_exterior_panel">
+      <geometry>
+        <mesh filename="meshes/gimbal_exterior_panel.obj" />
+      </geometry>
+      <material name="panel">
+        <color rgba="0.22 0.26 0.29 1" />
+      </material>
+    </visual>
+    <visual name="visual_gimbal_exterior_optics">
+      <geometry>
+        <mesh filename="meshes/gimbal_exterior_optics.obj" />
+      </geometry>
+      <material name="optics">
+        <color rgba="0.115 0.15 0.16 1" />
+      </material>
+    </visual>
+    <visual name="visual_gimbal_exterior_trim">
+      <geometry>
+        <mesh filename="meshes/gimbal_exterior_trim.obj" />
+      </geometry>
+      <material name="trim">
+        <color rgba="0.28 0.3 0.33 1" />
+      </material>
+    </visual>
+    <visual name="visual_gimbal_exterior_alloy">
+      <geometry>
+        <mesh filename="meshes/gimbal_exterior_alloy.obj" />
+      </geometry>
+      <material name="alloy">
+        <color rgba="0.65 0.67 0.7 1" />
+      </material>
+    </visual>
+    <visual name="visual_gimbal_exterior_dark">
+      <geometry>
+        <mesh filename="meshes/gimbal_exterior_dark.obj" />
+      </geometry>
+      <material name="dark">
+        <color rgba="0.135 0.15 0.17 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="gimbal_exterior_fixed" type="fixed">
+    <origin xyz="0.0434880508 -0.00549999975 0.000499652047" rpy="0 0 0" />
+    <parent link="gooseneck" />
+    <child link="gimbal_exterior" />
+  </joint>
+  <link name="computer_case">
+    <visual name="visual_computer_case_graphite">
+      <geometry>
+        <mesh filename="meshes/computer_case_graphite.obj" />
+      </geometry>
+      <material name="graphite">
+        <color rgba="0.3 0.31 0.34 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="computer_case_fixed" type="fixed">
+    <origin xyz="-0.0684566265 -0.0695718263 0.0179380063" rpy="0 0 0" />
+    <parent link="gimbal_exterior" />
+    <child link="computer_case" />
+  </joint>
+  <link name="guide_middle_09">
+    <inertial>
+      <origin xyz="2.775557562e-17 2.607702942e-11 0" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="7.22647594259e-22" ixz="3.6324441596865e-24" iyz="-4.5306308139744e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_09">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_middle_01.obj" />
+      </geometry>
+      <material name="color_guide_middle_09">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_09">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_middle_10">
+    <inertial>
+      <origin xyz="2.775557562e-17 2.607702942e-11 -1.734723476e-18" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="7.2264534705596e-22" ixz="3.4195144790578e-24" iyz="-6.0391294028133e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_10">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_middle_02.obj" />
+      </geometry>
+      <material name="color_guide_middle_10">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_10">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_middle_11">
+    <inertial>
+      <origin xyz="2.775557562e-17 2.607702942e-11 0" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="7.2254730729109e-22" ixz="-3.4407203343601e-25" iyz="-4.4485591846853e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_11">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_middle_03.obj" />
+      </geometry>
+      <material name="color_guide_middle_11">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_11">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_middle_12">
+    <inertial>
+      <origin xyz="-2.775557562e-17 -2.607702942e-11 0" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="7.2322828767139e-22" ixz="-1.351351996127e-23" iyz="-1.8453863195025e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_12">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_middle_04.obj" />
+      </geometry>
+      <material name="color_guide_middle_12">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_12">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_middle_13">
+    <inertial>
+      <origin xyz="2.775557562e-17 -2.607702942e-11 0" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="-7.1914216116401e-22" ixz="-3.6056918380581e-24" iyz="-2.5850924710178e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_13">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_middle_05.obj" />
+      </geometry>
+      <material name="color_guide_middle_13">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_13">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_middle_14">
+    <inertial>
+      <origin xyz="-2.775557562e-17 2.607702942e-11 3.469446952e-18" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="-7.1974512499783e-22" ixz="1.2266152394243e-23" iyz="-2.0162332195699e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_14">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_middle_06.obj" />
+      </geometry>
+      <material name="color_guide_middle_14">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_14">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_middle_15">
+    <inertial>
+      <origin xyz="0 -2.607702942e-11 0" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="-7.197666381561e-22" ixz="-5.8889054854553e-24" iyz="-3.9982220126249e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_15">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_middle_07.obj" />
+      </geometry>
+      <material name="color_guide_middle_15">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_15">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_middle_16">
+    <inertial>
+      <origin xyz="0 -2.607702942e-11 0" />
+      <mass value="0.0014444003947994" />
+      <inertia ixx="7.8358721410798e-08" iyy="1.4805104047001e-07" izz="7.8358721410798e-08" ixy="-7.1966977034614e-22" ixz="-1.5192272213568e-24" iyz="-5.9574331842826e-24" />
+    </inertial>
+    <visual name="visual_guide_middle_16">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_middle_08.obj" />
+      </geometry>
+      <material name="color_guide_middle_16">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_middle_16">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.01400000043" length="0.006000000052" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_inner_09">
+    <inertial>
+      <origin xyz="-2.428612866e-17 5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="3.3443056238847e-23" ixz="-1.8793952142237e-25" iyz="8.5777953567315e-26" />
+    </inertial>
+    <visual name="visual_guide_inner_09">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_inner_01.obj" />
+      </geometry>
+      <material name="color_guide_inner_09">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_09">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_inner_10">
+    <inertial>
+      <origin xyz="2.602085214e-17 -5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="3.435181055068e-23" ixz="1.2475676230079e-25" iyz="1.7236183499568e-25" />
+    </inertial>
+    <visual name="visual_guide_inner_10">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_inner_02.obj" />
+      </geometry>
+      <material name="color_guide_inner_10">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_10">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_inner_11">
+    <inertial>
+      <origin xyz="-2.775557562e-17 5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="3.4360753918881e-23" ixz="-5.9015515140594e-25" iyz="5.2426589556083e-26" />
+    </inertial>
+    <visual name="visual_guide_inner_11">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_inner_03.obj" />
+      </geometry>
+      <material name="color_guide_inner_11">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_11">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_inner_12">
+    <inertial>
+      <origin xyz="2.775557562e-17 -5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="3.435181055068e-23" ixz="1.2475676230079e-25" iyz="1.7236183499568e-25" />
+    </inertial>
+    <visual name="visual_guide_inner_12">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_inner_04.obj" />
+      </geometry>
+      <material name="color_guide_inner_12">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_12">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_inner_13">
+    <inertial>
+      <origin xyz="-2.775557562e-17 5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="3.4360753918881e-23" ixz="-5.9015515140594e-25" iyz="5.2426589556083e-26" />
+    </inertial>
+    <visual name="visual_guide_inner_13">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_inner_05.obj" />
+      </geometry>
+      <material name="color_guide_inner_13">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_13">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_inner_14">
+    <inertial>
+      <origin xyz="2.775557562e-17 -5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="3.435181055068e-23" ixz="1.2475676230079e-25" iyz="1.7236183499568e-25" />
+    </inertial>
+    <visual name="visual_guide_inner_14">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_inner_06.obj" />
+      </geometry>
+      <material name="color_guide_inner_14">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_14">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_inner_15">
+    <inertial>
+      <origin xyz="2.775557562e-17 -5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="3.435181055068e-23" ixz="1.2475676230079e-25" iyz="1.7236183499568e-25" />
+    </inertial>
+    <visual name="visual_guide_inner_15">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_inner_07.obj" />
+      </geometry>
+      <material name="color_guide_inner_15">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_15">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="guide_inner_16">
+    <inertial>
+      <origin xyz="2.775557562e-17 -5.58793567e-11 0" />
+      <mass value="0.00027516986133232" />
+      <inertia ixx="4.3740542535734e-09" iyy="7.6015674211646e-09" izz="4.3740542535734e-09" ixy="3.435181055068e-23" ixz="1.2475676230079e-25" iyz="1.7236183499568e-25" />
+    </inertial>
+    <visual name="visual_guide_inner_16">
+      <origin rpy="3.14159265359 0 0" />
+      <geometry>
+        <mesh filename="meshes/guide_inner_08.obj" />
+      </geometry>
+      <material name="color_guide_inner_16">
+        <color rgba=".25 .32 .37 1" />
+      </material>
+    </visual>
+    <collision name="contact_guide_inner_16">
+      <origin xyz="0 0 0" rpy="0 1.570796327 1.570796327" />
+      <geometry>
+        <cylinder radius="0.007000000216" length="0.004999999888" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="guide_middle_09_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_09" />
+    <origin xyz="0.200533078 -0.101 -0.112" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_middle_10_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_10" />
+    <origin xyz="0.200533078 -0.09000000003 -0.112" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_middle_11_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_11" />
+    <origin xyz="0.150533078 -0.101 -0.1185082909" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_middle_12_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_12" />
+    <origin xyz="0.150533078 -0.08999999997 -0.1185082909" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_middle_13_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_13" />
+    <origin xyz="-0.150533078 -0.101 -0.1185082909" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_middle_14_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_14" />
+    <origin xyz="-0.150533078 -0.09000000003 -0.1185082909" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_middle_15_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_15" />
+    <origin xyz="-0.200533078 -0.101 -0.112" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_middle_16_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_middle_16" />
+    <origin xyz="-0.200533078 -0.08999999997 -0.112" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_inner_09_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_09" />
+    <origin xyz="0.04676221886 -0.1015000001 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_inner_10_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_10" />
+    <origin xyz="0.04676221886 -0.09149999994 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_inner_11_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_11" />
+    <origin xyz="0.01976221886 -0.1015000001 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_inner_12_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_12" />
+    <origin xyz="0.01976221886 -0.09149999994 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_inner_13_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_13" />
+    <origin xyz="-0.01975782687 -0.1015000001 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_inner_14_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_14" />
+    <origin xyz="-0.01975782687 -0.09149999994 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_inner_15_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_15" />
+    <origin xyz="-0.04675782687 -0.1014999999 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+  <joint name="guide_inner_16_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="guide_inner_16" />
+    <origin xyz="-0.04675782687 -0.09149999994 -0.1314084336" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.000001" friction="0" />
+  </joint>
+</robot>

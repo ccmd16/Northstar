@@ -1,0 +1,1920 @@
+{
+  "timestamp_utc": "2026-12-12T01:45:08.130986+00:00",
+  "simulation_only": true,
+  "source": "6fcf63aa5d1bffc394fa9adc215456416834396e279d69829a9af07dae36437e",
+  "mujoco": "3.17.0",
+  "controller": "9af63b8abf97d7823f278bba3df7fc1dc7abb413274d601c165b0cfe7a2b4df2",
+  "required": 17,
+  "passed": 17,
+  "geometry": {
+    "fit": [
+      {
+        "pin": "rocker_to_arm217",
+        "body": "left_rocker",
+        "points": 62,
+        "centre_xz_mm": [
+          -116.47006167729984,
+          11.1439940611466
+        ],
+        "radius_mm": 6.999992898305893,
+        "error_mm": 4.393887396515532e-06
+      },
+      {
+        "pin": "rocker_to_arm217",
+        "body": "left_arm217",
+        "points": 19,
+        "centre_xz_mm": [
+          -116.47006366006755,
+          11.14400080240523
+        ],
+        "radius_mm": 8.025006748272084,
+        "error_mm": 1.1405614987769169e-05
+      },
+      {
+        "pin": "bar100_to_rocker",
+        "body": "left_bar100",
+        "points": 62,
+        "centre_xz_mm": [
+          -148.1740666214328,
+          62.083718747625056
+        ],
+        "radius_mm": 7.000005158506789,
+        "error_mm": 3.6032151505442676e-06
+      },
+      {
+        "pin": "bar100_to_rocker",
+        "body": "left_rocker",
+        "points": 24,
+        "centre_xz_mm": [
+          -148.17406230181425,
+          62.083726679739314
+        ],
+        "radius_mm": 4.04999670825485,
+        "error_mm": 1.0192201981092182e-05
+      },
+      {
+        "pin": "spring_rod_to_arm217",
+        "body": "left_spring_rod",
+        "points": 26,
+        "centre_xz_mm": [
+          -3.8489352121916314,
+          -50.185716047993864
+        ],
+        "radius_mm": 2.999996460635767,
+        "error_mm": 6.541046867645094e-06
+      },
+      {
+        "pin": "spring_rod_to_arm217",
+        "body": "left_arm217",
+        "points": 62,
+        "centre_xz_mm": [
+          -3.848925733065245,
+          -50.185719180024996
+        ],
+        "radius_mm": 6.999996701584485,
+        "error_mm": 4.3450076200314385e-06
+      },
+      {
+        "pin": "rocker_to_arm217",
+        "body": "right_rocker",
+        "points": 62,
+        "centre_xz_mm": [
+          -116.47006167729555,
+          11.143994061147055
+        ],
+        "radius_mm": 6.999992898306024,
+        "error_mm": 4.3938861785446795e-06
+      },
+      {
+        "pin": "rocker_to_arm217",
+        "body": "right_arm217",
+        "points": 17,
+        "centre_xz_mm": [
+          -116.4700695911979,
+          11.144001816437822
+        ],
+        "radius_mm": 8.02501371733656,
+        "error_mm": 1.5219043329817462e-05
+      },
+      {
+        "pin": "bar100_to_rocker",
+        "body": "right_bar100",
+        "points": 62,
+        "centre_xz_mm": [
+          -148.1740666214284,
+          62.083718747624914
+        ],
+        "radius_mm": 7.000005158506009,
+        "error_mm": 3.603219303993477e-06
+      },
+      {
+        "pin": "bar100_to_rocker",
+        "body": "right_rocker",
+        "points": 24,
+        "centre_xz_mm": [
+          -148.17406230180922,
+          62.08372667973933
+        ],
+        "radius_mm": 4.049996708251257,
+        "error_mm": 1.0192205790058217e-05
+      },
+      {
+        "pin": "spring_rod_to_arm217",
+        "body": "right_spring_rod",
+        "points": 28,
+        "centre_xz_mm": [
+          -3.8489246286026395,
+          -50.185712715904984
+        ],
+        "radius_mm": 2.9999994227291054,
+        "error_mm": 9.050411585161987e-06
+      },
+      {
+        "pin": "spring_rod_to_arm217",
+        "body": "right_arm217",
+        "points": 62,
+        "centre_xz_mm": [
+          -3.8489257330611846,
+          -50.185719180025146
+        ],
+        "radius_mm": 6.9999967015846805,
+        "error_mm": 4.3450115792227685e-06
+      }
+    ],
+    "ground_models": {
+      "cad": {
+        "total_mass_kg": 18.000000000000227,
+        "leg_mass_kg": [
+          0.816609000447861,
+          0.82086726014754
+        ],
+        "base_kg": 16.302384159324,
+        "equilibrium_leg_deg": 15.840393040508326,
+        "static": {
+          "0": {
+            "max_spectral_radius": 0.9987759696114348,
+            "gravity_residual": 8.821726628931866e-11,
+            "static_200mm_nm": [
+              -13.732209511387135,
+              9.554493279422095,
+              -1.520757747539941e-14,
+              -12.914915375520234,
+              9.011028567128262,
+              1.0293193687333785e-14
+            ],
+            "static_bench_200mm_nm": [
+              1.034523226696821,
+              -0.4369845299269759,
+              0.0,
+              1.0349201633543863,
+              -0.4361726633443154,
+              -7.112366251504909e-17
+            ],
+            "static_peak_nm": 14.852320817919965
+          },
+          "150": {
+            "max_spectral_radius": 0.9987759698100471,
+            "gravity_residual": 4.0859614737681483e-07,
+            "static_200mm_nm": [
+              -8.160959238135781,
+              3.983243090053516,
+              -2.0971503548974043e-10,
+              -7.343665102269009,
+              3.4397783777596556,
+              -2.09704632026933e-10
+            ],
+            "static_bench_200mm_nm": [
+              6.605773500017021,
+              -6.008234719154732,
+              0.0,
+              6.6061704366744864,
+              -6.007422852572053,
+              -7.112366251504909e-17
+            ],
+            "static_peak_nm": 8.33900447693483
+          },
+          "300": {
+            "max_spectral_radius": 0.9987759700513965,
+            "gravity_residual": 8.172805113631263e-07,
+            "static_200mm_nm": [
+              -2.589708964884439,
+              -1.5880070993150626,
+              -4.194135311343759e-10,
+              -1.7724148290177875,
+              -2.131471811608944,
+              -4.1941900213604103e-10
+            ],
+            "static_bench_200mm_nm": [
+              12.177023773337224,
+              -11.579484908382486,
+              0.0,
+              12.177420709994587,
+              -11.578673041799789,
+              -7.112366251504909e-17
+            ],
+            "static_peak_nm": 5.719839402539761
+          }
+        },
+        "passive_drop_mm_100ms": 48.46364085895566,
+        "max_fk_pin_error_mm": 1.3656876121921626e-06,
+        "max_fk_length_error_mm": 4.801714581503802e-12
+      },
+      "single": {
+        "total_mass_kg": 18.000000000000227,
+        "leg_mass_kg": [
+          3.1405,
+          3.1405000000000003
+        ],
+        "base_kg": 11.6588604199194,
+        "equilibrium_leg_deg": 19.926843964323336,
+        "static": {
+          "0": {
+            "max_spectral_radius": 0.9987759135213463,
+            "gravity_residual": 2.8279435022559346e-10,
+            "static_200mm_nm": [
+              -10.741227853931267,
+              7.738882942702421,
+              -6.850430634549381e-14,
+              -10.16085506874633,
+              7.391720617694126,
+              -3.317273283941957e-14
+            ],
+            "static_bench_200mm_nm": [
+              3.9785505568264963,
+              -1.6805471351442567,
+              -6.938893903907228e-18,
+              3.9594303863821727,
+              -1.668723209872713,
+              -2.706168622523819e-16
+            ],
+            "static_peak_nm": 11.83649306138676
+          },
+          "150": {
+            "max_spectral_radius": 0.9987759140167594,
+            "gravity_residual": 4.0840162071115947e-07,
+            "static_200mm_nm": [
+              -5.169977580679912,
+              2.1676327533338453,
+              -2.0976251412234565e-10,
+              -4.589604795495098,
+              1.8204704283255362,
+              -2.0975083650936375e-10
+            ],
+            "static_bench_200mm_nm": [
+              9.549800830146697,
+              -7.2517973243720135,
+              -6.938893903907228e-18,
+              9.530680659702274,
+              -7.2399733991004505,
+              -2.706168622523819e-16
+            ],
+            "static_peak_nm": 5.468720562158528
+          },
+          "300": {
+            "max_spectral_radius": 0.9987759147164241,
+            "gravity_residual": 8.170860349924677e-07,
+            "static_200mm_nm": [
+              0.40127269257144016,
+              -3.4036174360347218,
+              -4.19456844000561e-10,
+              0.9816454777561391,
+              -3.750779761043058,
+              -4.1946919797880294e-10
+            ],
+            "static_bench_200mm_nm": [
+              15.121051103466897,
+              -12.823047513599768,
+              -6.938893903907228e-18,
+              15.101930933022373,
+              -12.811223588328188,
+              -2.706168622523819e-16
+            ],
+            "static_peak_nm": 7.3493471330405375
+          }
+        },
+        "passive_drop_mm_100ms": 49.08707948577237,
+        "max_fk_pin_error_mm": 1.3656876121921626e-06,
+        "max_fk_length_error_mm": 4.801714581503802e-12
+      },
+      "pair": {
+        "total_mass_kg": 18.000000000000224,
+        "leg_mass_kg": [
+          1.57025,
+          1.5702500000000001
+        ],
+        "base_kg": 14.799360419919399,
+        "equilibrium_leg_deg": 17.071151197126134,
+        "static": {
+          "0": {
+            "max_spectral_radius": 0.9987759538406681,
+            "gravity_residual": 1.6131304353541474e-10,
+            "static_200mm_nm": [
+              -12.769110664038912,
+              8.970978868680069,
+              -1.8887682127385555e-14,
+              -12.027308721211837,
+              8.491582276055725,
+              1.0064173211284888e-15
+            ],
+            "static_bench_200mm_nm": [
+              1.9892752784132481,
+              -0.8402735675721282,
+              0.0,
+              1.9797151931910866,
+              -0.8343616049363565,
+              -1.3877787807814457e-16
+            ],
+            "static_peak_nm": 13.883280335388655
+          },
+          "150": {
+            "max_spectral_radius": 0.998775954134503,
+            "gravity_residual": 4.085231164464676e-07,
+            "static_200mm_nm": [
+              -7.197860390787583,
+              3.3997286793115054,
+              -2.0971967837934364e-10,
+              -6.456058447960611,
+              2.920332086687114,
+              -2.097140566305705e-10
+            ],
+            "static_bench_200mm_nm": [
+              7.56052555173345,
+              -6.411523756799884,
+              0.0,
+              7.5509654665111885,
+              -6.405611794164094,
+              -1.3877787807814457e-16
+            ],
+            "static_peak_nm": 7.4113499609518385
+          },
+          "300": {
+            "max_spectral_radius": 0.9987759545141395,
+            "gravity_residual": 8.172075443113445e-07,
+            "static_200mm_nm": [
+              -1.6266101175362573,
+              -2.1715215100570617,
+              -4.1942128546799405e-10,
+              -0.8848081747093882,
+              -2.650918102681498,
+              -4.194283143824345e-10
+            ],
+            "static_bench_200mm_nm": [
+              13.131775825053653,
+              -11.98277394602764,
+              0.0,
+              13.12221573983129,
+              -11.97686198339183,
+              -1.3877787807814457e-16
+            ],
+            "static_peak_nm": 6.24087625697428
+          }
+        },
+        "passive_drop_mm_100ms": 48.70777120789552,
+        "max_fk_pin_error_mm": 1.3656876121921626e-06,
+        "max_fk_length_error_mm": 4.801714581503802e-12
+      }
+    },
+    "full_xml": {
+      "ground": {
+        "nq": 63,
+        "nv": 62,
+        "neq": 6,
+        "nu": 6,
+        "mesh_count": 57,
+        "passive_diff_25ms": 0.0
+      },
+      "bench": {
+        "nq": 56,
+        "nv": 56,
+        "neq": 6,
+        "nu": 6,
+        "mesh_count": 57,
+        "passive_diff_25ms": 0.0
+      }
+    }
+  },
+  "faults": [
+    {
+      "field": "fresh_rc",
+      "flag": 4,
+      "ticks": 1,
+      "first_stop": {
+        "time_s": 0.24000000000000019,
+        "code": 4,
+        "reason": "遥控失联",
+        "voltage_v": 24.0,
+        "pitch_deg": 0.009085419301284318,
+        "previous_torque_nm": [
+          -13.73397159576416,
+          9.57258129119873,
+          -0.005173126235604286,
+          -12.922582626342773,
+          9.032087326049805,
+          -0.004454733803868294
+        ]
+      }
+    },
+    {
+      "field": "fresh_imu",
+      "flag": 8,
+      "ticks": 1,
+      "first_stop": {
+        "time_s": 0.24000000000000019,
+        "code": 8,
+        "reason": "IMU 失联",
+        "voltage_v": 24.0,
+        "pitch_deg": 0.009085419301284318,
+        "previous_torque_nm": [
+          -13.73397159576416,
+          9.57258129119873,
+          -0.005173126235604286,
+          -12.922582626342773,
+          9.032087326049805,
+          -0.004454733803868294
+        ]
+      }
+    },
+    {
+      "field": "feedback_mask",
+      "flag": 16,
+      "ticks": 1,
+      "first_stop": {
+        "time_s": 0.24000000000000019,
+        "code": 16,
+        "reason": "电机反馈",
+        "voltage_v": 24.0,
+        "pitch_deg": 0.009085419301284318,
+        "previous_torque_nm": [
+          -13.73397159576416,
+          9.57258129119873,
+          -0.005173126235604286,
+          -12.922582626342773,
+          9.032087326049805,
+          -0.004454733803868294
+        ]
+      }
+    },
+    {
+      "field": "voltage",
+      "flag": 32,
+      "ticks": 1,
+      "first_stop": {
+        "time_s": 0.24000000000000019,
+        "code": 32,
+        "reason": "欠压",
+        "voltage_v": 21.600000381469727,
+        "pitch_deg": 0.009085419301284318,
+        "previous_torque_nm": [
+          -13.73397159576416,
+          9.57258129119873,
+          -0.005173126235604286,
+          -12.922582626342773,
+          9.032087326049805,
+          -0.004454733803868294
+        ]
+      }
+    },
+    {
+      "field": "peak_temperature",
+      "flag": 2048,
+      "ticks": 1,
+      "first_stop": {
+        "time_s": 0.24000000000000019,
+        "code": 2048,
+        "reason": "过温",
+        "voltage_v": 24.0,
+        "pitch_deg": 0.009085419301284318,
+        "previous_torque_nm": [
+          -13.73397159576416,
+          9.57258129119873,
+          -0.005173126235604286,
+          -12.922582626342773,
+          9.032087326049805,
+          -0.004454733803868294
+        ]
+      }
+    },
+    {
+      "field": "pitch",
+      "flag": 64,
+      "ticks": 1,
+      "first_stop": {
+        "time_s": 0.24000000000000019,
+        "code": 64,
+        "reason": "倾角过大",
+        "voltage_v": 24.0,
+        "pitch_deg": 0.009085419301284318,
+        "previous_torque_nm": [
+          -13.73397159576416,
+          9.57258129119873,
+          -0.005173126235604286,
+          -12.922582626342773,
+          9.032087326049805,
+          -0.004454733803868294
+        ]
+      }
+    },
+    {
+      "field": "supported",
+      "flag": 1024,
+      "ticks": 10,
+      "first_stop": {
+        "time_s": 0.2580000000000002,
+        "code": 1024,
+        "reason": "轮地接触丢失",
+        "voltage_v": 24.0,
+        "pitch_deg": 0.012001975546526857,
+        "previous_torque_nm": [
+          -13.732451438903809,
+          9.571020126342773,
+          -0.004815282300114632,
+          -12.920777320861816,
+          9.03051471710205,
+          -0.0041082692332565784
+        ]
+      }
+    },
+    {
+      "field": "yaw_cmd",
+      "flag": 512,
+      "ticks": 1,
+      "first_stop": {
+        "time_s": 0.24000000000000019,
+        "code": 512,
+        "reason": "无效数值",
+        "voltage_v": 24.0,
+        "pitch_deg": 0.009085419301284318,
+        "previous_torque_nm": [
+          -13.73397159576416,
+          9.57258129119873,
+          -0.005173126235604286,
+          -12.922582626342773,
+          9.032087326049805,
+          -0.004454733803868294
+        ]
+      }
+    }
+  ],
+  "runs": [
+    {
+      "name": "ground_cad_0",
+      "settings": {
+        "profile": "cad",
+        "gas": 0
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        15.289448738098145,
+        11.065049171447754,
+        0.5346782803535461,
+        14.488871574401855,
+        10.489742279052734,
+        0.5027693510055542
+      ],
+      "peak_hip_nm": 15.289448738098145,
+      "peak_wheel_nm": 0.5346782803535461,
+      "peak_pin_mm": 0.06576067918413087,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 2.0,
+      "max_pitch_deg": 1.4234769501580071,
+      "peak_roll_deg": 0.0716758250572353,
+      "max_requested_wheel_nm": 0.5346782803535461,
+      "terminal_pitch_deg": 0.05426712151629788,
+      "terminal_velocity": 0.004584565143897886,
+      "terminal_yaw_rps": 0.0003299976815469563,
+      "peak_speed": 0.30136700924571114,
+      "forward_mps": 0.24640806940711507,
+      "reverse_mps": -0.2590743400773221,
+      "left_rps": 0.7151551710234748,
+      "right_rps": -0.7159320473670959,
+      "return_forward_mm": 6.032454481230798,
+      "return_reverse_mm": 0.0,
+      "max_left_right_mm": 0.6254492388723634,
+      "max_estimator_error_mm": 0.7463738040794397,
+      "max_tracking_error_mm": 4.198703282742002,
+      "settled_upper_mm": 0.42428258216011727,
+      "settled_lower_mm": 0.4016009252716799,
+      "settled_final_mm": 0.4205977570374273,
+      "peak_current_est_a": 1.4992662270863852,
+      "peak_rpm_p19": 59.76071141521357,
+      "wheel_ripple_std_nm": 0.0012432725441782516,
+      "elapsed_host_s": 10.991683800006285,
+      "failed_checks": []
+    },
+    {
+      "name": "ground_cad_150",
+      "settings": {
+        "profile": "cad",
+        "gas": 150
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        9.699731826782227,
+        5.568583965301514,
+        0.4387662708759308,
+        9.031669616699219,
+        4.970117568969727,
+        0.43896180391311646
+      ],
+      "peak_hip_nm": 9.699731826782227,
+      "peak_wheel_nm": 0.43896180391311646,
+      "peak_pin_mm": 0.08241108893738168,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.3970797631197889,
+      "peak_roll_deg": 0.06789711628041831,
+      "max_requested_wheel_nm": 0.43896180391311646,
+      "terminal_pitch_deg": 0.0291144630697116,
+      "terminal_velocity": 0.0045783335098561395,
+      "terminal_yaw_rps": 0.00033619083114899695,
+      "peak_speed": 0.2994724332229825,
+      "forward_mps": 0.25016965624919363,
+      "reverse_mps": -0.2553085570253769,
+      "left_rps": 0.7161251068115234,
+      "right_rps": -0.7178774489296808,
+      "return_forward_mm": 2.3062658339907394,
+      "return_reverse_mm": 0.15171818678477722,
+      "max_left_right_mm": 0.6346081701107096,
+      "max_estimator_error_mm": 0.4583721453342662,
+      "max_tracking_error_mm": 4.284229599508706,
+      "settled_upper_mm": 0.13460544482018122,
+      "settled_lower_mm": 0.23118443337503436,
+      "settled_final_mm": 0.20166438619475002,
+      "peak_current_est_a": 1.4632060130437217,
+      "peak_rpm_p19": 59.47066936171918,
+      "wheel_ripple_std_nm": 0.0005196375662010856,
+      "elapsed_host_s": 10.901425099989865,
+      "failed_checks": []
+    },
+    {
+      "name": "ground_cad_300",
+      "settings": {
+        "profile": "cad",
+        "gas": 300
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        4.461332321166992,
+        5.302343368530273,
+        0.47774335741996765,
+        3.7139170169830322,
+        5.903806209564209,
+        0.46078234910964966
+      ],
+      "peak_hip_nm": 5.903806209564209,
+      "peak_wheel_nm": 0.47774335741996765,
+      "peak_pin_mm": 0.14159264688316636,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.3892151204556364,
+      "peak_roll_deg": 0.06438424460259629,
+      "max_requested_wheel_nm": 0.47774335741996765,
+      "terminal_pitch_deg": 0.0023374667112791426,
+      "terminal_velocity": 0.004579679801865417,
+      "terminal_yaw_rps": 0.00035598507383838296,
+      "peak_speed": 0.30346975876281285,
+      "forward_mps": 0.2540474433698782,
+      "reverse_mps": -0.2512540010568014,
+      "left_rps": 0.7128638823827108,
+      "right_rps": -0.713914159933726,
+      "return_forward_mm": 0.023180779480269642,
+      "return_reverse_mm": 2.284461803264387,
+      "max_left_right_mm": 0.6025531929106194,
+      "max_estimator_error_mm": 0.37330895232798866,
+      "max_tracking_error_mm": 3.861644587668877,
+      "settled_upper_mm": 0.2755023837851809,
+      "settled_lower_mm": 0.04930009690940551,
+      "settled_final_mm": 0.15229337221938977,
+      "peak_current_est_a": 1.5924778580665588,
+      "peak_rpm_p19": 60.226357288786524,
+      "wheel_ripple_std_nm": 0.0002477996235685133,
+      "elapsed_host_s": 5.674249200033955,
+      "failed_checks": []
+    },
+    {
+      "name": "ground_single_0",
+      "settings": {
+        "profile": "single",
+        "gas": 0
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        11.841177940368652,
+        8.979549407958984,
+        0.3787091374397278,
+        11.240296363830566,
+        8.514596939086914,
+        0.370491623878479
+      ],
+      "peak_hip_nm": 11.841177940368652,
+      "peak_wheel_nm": 0.3787091374397278,
+      "peak_pin_mm": 0.015070967759713843,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.2439223759357732,
+      "peak_roll_deg": 0.03749265592213216,
+      "max_requested_wheel_nm": 0.3787091374397278,
+      "terminal_pitch_deg": 0.019971241201736,
+      "terminal_velocity": 0.005445828644167708,
+      "terminal_yaw_rps": 9.540056635159999e-05,
+      "peak_speed": 0.29657445955221445,
+      "forward_mps": 0.2500897196444847,
+      "reverse_mps": -0.25323011657068695,
+      "left_rps": 0.7527946207258437,
+      "right_rps": -0.7473924822277493,
+      "return_forward_mm": 2.7190559032783668,
+      "return_reverse_mm": 0.8461002408117618,
+      "max_left_right_mm": 1.0144608972925653,
+      "max_estimator_error_mm": 0.30211994306577594,
+      "max_tracking_error_mm": 5.668267311103477,
+      "settled_upper_mm": 0.11528279209505854,
+      "settled_lower_mm": 0.026662753100310965,
+      "settled_final_mm": 0.04943650321300197,
+      "peak_current_est_a": 1.1944470802942913,
+      "peak_rpm_p19": 58.82011346688707,
+      "wheel_ripple_std_nm": 0.0003068671884924296,
+      "elapsed_host_s": 5.638161900045816,
+      "failed_checks": []
+    },
+    {
+      "name": "ground_single_150",
+      "settings": {
+        "profile": "single",
+        "gas": 150
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        6.050272464752197,
+        3.419464349746704,
+        0.38157427310943604,
+        5.398094177246094,
+        2.892503499984741,
+        0.37544703483581543
+      ],
+      "peak_hip_nm": 6.050272464752197,
+      "peak_wheel_nm": 0.38157427310943604,
+      "peak_pin_mm": 0.02083768638301854,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.2375159786594185,
+      "peak_roll_deg": 0.035157098081851426,
+      "max_requested_wheel_nm": 0.38157427310943604,
+      "terminal_pitch_deg": 0.013321606556989996,
+      "terminal_velocity": 0.005445653753776752,
+      "terminal_yaw_rps": 0.0001323510514339432,
+      "peak_speed": 0.29777978741078714,
+      "forward_mps": 0.25122830193093737,
+      "reverse_mps": -0.252068844554525,
+      "left_rps": 0.7531957308451335,
+      "right_rps": -0.7459375262260437,
+      "return_forward_mm": 1.748745504473903,
+      "return_reverse_mm": 1.733668339581107,
+      "max_left_right_mm": 1.0339105075748023,
+      "max_estimator_error_mm": 0.22128614041682226,
+      "max_tracking_error_mm": 5.739262010426444,
+      "settled_upper_mm": 0.04552679697053463,
+      "settled_lower_mm": 0.017523338811457734,
+      "settled_final_mm": 0.012747721170086379,
+      "peak_current_est_a": 1.1523195107777915,
+      "peak_rpm_p19": 59.041957058580564,
+      "wheel_ripple_std_nm": 8.61379339966207e-05,
+      "elapsed_host_s": 4.874283300014213,
+      "failed_checks": []
+    },
+    {
+      "name": "ground_single_300",
+      "settings": {
+        "profile": "single",
+        "gas": 300
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        4.164892673492432,
+        7.093288898468018,
+        0.3908085823059082,
+        4.785980224609375,
+        7.486517906188965,
+        0.4001525640487671
+      ],
+      "peak_hip_nm": 7.486517906188965,
+      "peak_wheel_nm": 0.4001525640487671,
+      "peak_pin_mm": 0.04032639624453688,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.263597696335347,
+      "peak_roll_deg": 0.03639817146849051,
+      "max_requested_wheel_nm": 0.4001525640487671,
+      "terminal_pitch_deg": 0.005712719452058036,
+      "terminal_velocity": 0.005461014715983119,
+      "terminal_yaw_rps": 9.142939961748198e-05,
+      "peak_speed": 0.29904665723975843,
+      "forward_mps": 0.2523786482910786,
+      "reverse_mps": -0.25086308062009355,
+      "left_rps": 0.7393976873821683,
+      "right_rps": -0.7301561448309156,
+      "return_forward_mm": 0.8361005456619663,
+      "return_reverse_mm": 2.7490266550767655,
+      "max_left_right_mm": 1.0487362945773668,
+      "max_estimator_error_mm": 0.14189580695889958,
+      "max_tracking_error_mm": 4.91243489485052,
+      "settled_upper_mm": 0.06901154036972912,
+      "settled_lower_mm": 0.0719390514571785,
+      "settled_final_mm": 0.08289383321707078,
+      "peak_current_est_a": 1.228337287902832,
+      "peak_rpm_p19": 59.270621569149725,
+      "wheel_ripple_std_nm": 0.0001395778401937883,
+      "elapsed_host_s": 4.846360599971376,
+      "failed_checks": []
+    },
+    {
+      "name": "ground_pair_0",
+      "settings": {
+        "profile": "pair",
+        "gas": 0
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        13.89069652557373,
+        10.25645637512207,
+        0.3892853260040283,
+        13.1246976852417,
+        9.667937278747559,
+        0.3885622024536133
+      ],
+      "peak_hip_nm": 13.89069652557373,
+      "peak_wheel_nm": 0.3892853260040283,
+      "peak_pin_mm": 0.0330234297303939,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.3545720808202144,
+      "peak_roll_deg": 0.04125501626764476,
+      "max_requested_wheel_nm": 0.3892853260040283,
+      "terminal_pitch_deg": 0.03236497386050397,
+      "terminal_velocity": 0.0049225770686060644,
+      "terminal_yaw_rps": 0.00026041516684927046,
+      "peak_speed": 0.29726729907581395,
+      "forward_mps": 0.24878659314232743,
+      "reverse_mps": -0.2553733557613011,
+      "left_rps": 0.7363130437003241,
+      "right_rps": -0.7115011864238315,
+      "return_forward_mm": 3.6806637131365783,
+      "return_reverse_mm": 0.0,
+      "max_left_right_mm": 0.7461134096452042,
+      "max_estimator_error_mm": 0.463142916469792,
+      "max_tracking_error_mm": 4.7037626936699155,
+      "settled_upper_mm": 0.2198898733445276,
+      "settled_lower_mm": 0.16521054516042,
+      "settled_final_mm": 0.18612802606045875,
+      "peak_current_est_a": 1.2824159860610962,
+      "peak_rpm_p19": 59.01202012033256,
+      "wheel_ripple_std_nm": 0.0006453426158252284,
+      "elapsed_host_s": 3.816341099969577,
+      "failed_checks": []
+    },
+    {
+      "name": "ground_pair_150",
+      "settings": {
+        "profile": "pair",
+        "gas": 150
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        8.360876083374023,
+        4.874886989593506,
+        0.44077593088150024,
+        7.691239833831787,
+        4.296932697296143,
+        0.42065519094467163
+      ],
+      "peak_hip_nm": 8.360876083374023,
+      "peak_wheel_nm": 0.44077593088150024,
+      "peak_pin_mm": 0.042218791012478454,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.340444368130572,
+      "peak_roll_deg": 0.0393091627411849,
+      "max_requested_wheel_nm": 0.44077593088150024,
+      "terminal_pitch_deg": 0.018715799679273455,
+      "terminal_velocity": 0.004852271524551021,
+      "terminal_yaw_rps": 0.0002733409055508673,
+      "peak_speed": 0.29941013402013794,
+      "forward_mps": 0.2508670135533702,
+      "reverse_mps": -0.25325656334135066,
+      "left_rps": 0.7342385742399428,
+      "right_rps": -0.7247194382879469,
+      "return_forward_mm": 1.7855899963770128,
+      "return_reverse_mm": 0.8278155498084583,
+      "max_left_right_mm": 0.6943637613793783,
+      "max_estimator_error_mm": 0.30585473054838985,
+      "max_tracking_error_mm": 4.84047663843387,
+      "settled_upper_mm": 0.06960589435931297,
+      "settled_lower_mm": 0.07371285443082343,
+      "settled_final_mm": 0.07041318312676026,
+      "peak_current_est_a": 1.4692531029383342,
+      "peak_rpm_p19": 59.415010872883634,
+      "wheel_ripple_std_nm": 0.00024192168015436233,
+      "elapsed_host_s": 3.829429099976551,
+      "failed_checks": []
+    },
+    {
+      "name": "ground_pair_300",
+      "settings": {
+        "profile": "pair",
+        "gas": 300
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        3.514090061187744,
+        5.8714070320129395,
+        0.4471733570098877,
+        2.9463062286376953,
+        6.4062113761901855,
+        0.39573585987091064
+      ],
+      "peak_hip_nm": 6.4062113761901855,
+      "peak_wheel_nm": 0.4471733570098877,
+      "peak_pin_mm": 0.0789156537792741,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.351182919609713,
+      "peak_roll_deg": 0.0379759751822432,
+      "max_requested_wheel_nm": 0.4471733570098877,
+      "terminal_pitch_deg": 0.0032281535172451374,
+      "terminal_velocity": 0.004827804505674971,
+      "terminal_yaw_rps": 0.0002888366871047765,
+      "peak_speed": 0.3016154062610117,
+      "forward_mps": 0.25297405505279863,
+      "reverse_mps": -0.25104522324281814,
+      "left_rps": 0.7312472091780768,
+      "right_rps": -0.7146467208862305,
+      "return_forward_mm": 0.18861527258628996,
+      "return_reverse_mm": 2.4433456947026837,
+      "max_left_right_mm": 0.7330448326515011,
+      "max_estimator_error_mm": 0.22088777901819867,
+      "max_tracking_error_mm": 4.220556386089925,
+      "settled_upper_mm": 0.14944233923171168,
+      "settled_lower_mm": 0.06178976750962306,
+      "settled_final_mm": 0.10470383410154227,
+      "peak_current_est_a": 1.2851277987162273,
+      "peak_rpm_p19": 59.82588106925976,
+      "wheel_ripple_std_nm": 0.00017334012694427979,
+      "elapsed_host_s": 9.504445499973372,
+      "failed_checks": []
+    },
+    {
+      "name": "bench_0",
+      "settings": {
+        "bench": true,
+        "gas": 0
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        1.0698432922363281,
+        0.5031635165214539,
+        0.0,
+        1.0701134204864502,
+        0.5022113919258118,
+        0.0
+      ],
+      "peak_hip_nm": 1.0701134204864502,
+      "peak_wheel_nm": 0.0,
+      "peak_pin_mm": 0.0026430107084270374,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 0.0,
+      "max_pitch_deg": 0.0,
+      "peak_roll_deg": 0.0,
+      "max_requested_wheel_nm": 0.0,
+      "terminal_pitch_deg": 0.0,
+      "terminal_velocity": 3.139736814415562e-08,
+      "terminal_yaw_rps": 0.0,
+      "peak_speed": 0.0002902814987559134,
+      "forward_mps": -7.257838217685042e-08,
+      "reverse_mps": 1.4506893623720039e-08,
+      "left_rps": 0.0,
+      "right_rps": 0.0,
+      "return_forward_mm": 0.010695849801262147,
+      "return_reverse_mm": 0.017295456296126388,
+      "max_left_right_mm": 7.882253459001731e-05,
+      "max_estimator_error_mm": 0.15113260281702878,
+      "max_tracking_error_mm": 0.089320917254895,
+      "settled_upper_mm": 0.016896988793064338,
+      "settled_lower_mm": 0.024836397977878732,
+      "settled_final_mm": 0.021619038503473575,
+      "peak_current_est_a": 0.0,
+      "peak_rpm_p19": 0.022921200050740113,
+      "wheel_ripple_std_nm": 0.0,
+      "elapsed_host_s": 5.223656599991955,
+      "failed_checks": []
+    },
+    {
+      "name": "bench_300",
+      "settings": {
+        "bench": true,
+        "gas": 300
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        16.854921340942383,
+        16.289012908935547,
+        0.0,
+        16.855192184448242,
+        16.28805160522461,
+        0.0
+      ],
+      "peak_hip_nm": 16.855192184448242,
+      "peak_wheel_nm": 0.0,
+      "peak_pin_mm": 0.133878636298273,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 0.0,
+      "max_pitch_deg": 0.0,
+      "peak_roll_deg": 0.0,
+      "max_requested_wheel_nm": 0.0,
+      "terminal_pitch_deg": 0.0,
+      "terminal_velocity": 5.3528559650553316e-08,
+      "terminal_yaw_rps": 0.0,
+      "peak_speed": 0.0022871188748919786,
+      "forward_mps": -8.339698693419828e-08,
+      "reverse_mps": 1.9486592414529265e-08,
+      "left_rps": 0.0,
+      "right_rps": 0.0,
+      "return_forward_mm": 0.0,
+      "return_reverse_mm": 0.0024380148274244506,
+      "max_left_right_mm": 0.00011560113097175417,
+      "max_estimator_error_mm": 0.6894319854750961,
+      "max_tracking_error_mm": 0.7776952668376396,
+      "settled_upper_mm": 0.684073213181648,
+      "settled_lower_mm": 0.6981301728124834,
+      "settled_final_mm": 0.7222704921515799,
+      "peak_current_est_a": 0.0,
+      "peak_rpm_p19": 0.022699483671032732,
+      "wheel_ripple_std_nm": 0.0,
+      "elapsed_host_s": 6.933477099984884,
+      "failed_checks": []
+    },
+    {
+      "name": "tilt_4deg",
+      "settings": {
+        "tilt": 4
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        15.289447784423828,
+        11.907852172851562,
+        2.523228883743286,
+        14.488872528076172,
+        11.183716773986816,
+        2.39611554145813
+      ],
+      "peak_hip_nm": 15.289447784423828,
+      "peak_wheel_nm": 2.523228883743286,
+      "peak_pin_mm": 0.06958105980451998,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 2.0,
+      "max_pitch_deg": 3.999999969014533,
+      "peak_roll_deg": 0.07167584506755513,
+      "max_requested_wheel_nm": 2.523228883743286,
+      "terminal_pitch_deg": 0.054267127840003856,
+      "terminal_velocity": 0.004584567294814036,
+      "terminal_yaw_rps": 0.00032999934046529233,
+      "peak_speed": 0.30136721306974223,
+      "forward_mps": 0.24640678165016858,
+      "reverse_mps": -0.2590745402292117,
+      "left_rps": 0.7151551710234748,
+      "right_rps": -0.7159320513407389,
+      "return_forward_mm": 6.032846678160397,
+      "return_reverse_mm": 0.0,
+      "max_left_right_mm": 0.6254513324125242,
+      "max_estimator_error_mm": 0.7463664684320293,
+      "max_tracking_error_mm": 4.198733904850229,
+      "settled_upper_mm": 0.4243287297750271,
+      "settled_lower_mm": 0.4016047588793299,
+      "settled_final_mm": 0.4205976131447926,
+      "peak_current_est_a": 1.4992659290631614,
+      "peak_rpm_p19": 59.7611219301667,
+      "wheel_ripple_std_nm": 0.018729156911418177,
+      "elapsed_host_s": 8.699326100002509,
+      "failed_checks": []
+    },
+    {
+      "name": "tilt_minus_4deg",
+      "settings": {
+        "tilt": -4
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        15.289448738098145,
+        11.065049171447754,
+        2.113755702972412,
+        14.488871574401855,
+        10.48974323272705,
+        2.0155532360076904
+      ],
+      "peak_hip_nm": 15.289448738098145,
+      "peak_wheel_nm": 2.113755702972412,
+      "peak_pin_mm": 0.06576067938980766,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 2.0,
+      "max_pitch_deg": 3.999999969014533,
+      "peak_roll_deg": 0.07167583172734192,
+      "max_requested_wheel_nm": 2.113755702972412,
+      "terminal_pitch_deg": 0.05426712708008376,
+      "terminal_velocity": 0.004584568980070418,
+      "terminal_yaw_rps": 0.0003299970703665167,
+      "peak_speed": 0.30136685692609116,
+      "forward_mps": 0.24640939760996047,
+      "reverse_mps": -0.2590741273588778,
+      "left_rps": 0.7151551710234748,
+      "right_rps": -0.7159320500161913,
+      "return_forward_mm": 6.032040017617257,
+      "return_reverse_mm": 0.0,
+      "max_left_right_mm": 0.6254475521548386,
+      "max_estimator_error_mm": 0.746379539285897,
+      "max_tracking_error_mm": 4.19867140418819,
+      "settled_upper_mm": 0.4242340715696855,
+      "settled_lower_mm": 0.40159685670423073,
+      "settled_final_mm": 0.420597477251448,
+      "peak_current_est_a": 2.393478552500407,
+      "peak_rpm_p19": 59.760291213925015,
+      "wheel_ripple_std_nm": 0.016747639695862668,
+      "elapsed_host_s": 8.22176370001398,
+      "failed_checks": []
+    },
+    {
+      "name": "surface_mu045",
+      "settings": {
+        "friction": 0.45
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        14.861778259277344,
+        10.859539031982422,
+        0.5346782803535461,
+        13.987730979919434,
+        10.1760892868042,
+        0.5027693510055542
+      ],
+      "peak_hip_nm": 14.861778259277344,
+      "peak_wheel_nm": 0.5346782803535461,
+      "peak_pin_mm": 0.06270903363457353,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 0.0,
+      "max_pitch_deg": 1.4234769501580071,
+      "peak_roll_deg": 0.06842373453759687,
+      "max_requested_wheel_nm": 0.5346782803535461,
+      "terminal_pitch_deg": 0.05421349558194826,
+      "terminal_velocity": 0.004586190411336589,
+      "terminal_yaw_rps": 4.0303595596924424e-05,
+      "peak_speed": 0.3013670291588776,
+      "forward_mps": 0.24640806879703356,
+      "reverse_mps": -0.2590743404070429,
+      "left_rps": 0.7516952912012737,
+      "right_rps": -0.7524061176511977,
+      "return_forward_mm": 6.032453507193392,
+      "return_reverse_mm": 0.0,
+      "max_left_right_mm": 0.37086446109904614,
+      "max_estimator_error_mm": 0.7463739691683031,
+      "max_tracking_error_mm": 4.198703094194116,
+      "settled_upper_mm": 0.4242825892622477,
+      "settled_lower_mm": 0.40160099070678257,
+      "settled_final_mm": 0.4208002440819598,
+      "peak_current_est_a": 0.7849796613057455,
+      "peak_rpm_p19": 59.760712111490726,
+      "wheel_ripple_std_nm": 0.0012432719687714066,
+      "elapsed_host_s": 6.315529500017874,
+      "failed_checks": []
+    },
+    {
+      "name": "half_step",
+      "settings": {
+        "step": 0.0005
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        14.861873626708984,
+        10.85955810546875,
+        0.5378301739692688,
+        13.987812042236328,
+        10.176121711730957,
+        0.505712628364563
+      ],
+      "peak_hip_nm": 14.861873626708984,
+      "peak_wheel_nm": 0.5378301739692688,
+      "peak_pin_mm": 0.064569320755397,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.4238820657531535,
+      "peak_roll_deg": 0.07319494183796812,
+      "max_requested_wheel_nm": 0.5378301739692688,
+      "terminal_pitch_deg": 0.054398593081841994,
+      "terminal_velocity": 0.004647295924582225,
+      "terminal_yaw_rps": 0.00031979926279745996,
+      "peak_speed": 0.3014199946736317,
+      "forward_mps": 0.2464075111202842,
+      "reverse_mps": -0.2590735292940616,
+      "left_rps": 0.7169624103440179,
+      "right_rps": -0.7161707944340177,
+      "return_forward_mm": 5.9999011041242944,
+      "return_reverse_mm": 0.0,
+      "max_left_right_mm": 0.6090333795383174,
+      "max_estimator_error_mm": 0.7463644682629251,
+      "max_tracking_error_mm": 4.196724977595238,
+      "settled_upper_mm": 0.42427935290021423,
+      "settled_lower_mm": 0.4016218732598702,
+      "settled_final_mm": 0.42033095229425044,
+      "peak_current_est_a": 1.0413301984469097,
+      "peak_rpm_p19": 59.770682989709094,
+      "wheel_ripple_std_nm": 0.0012391503418773104,
+      "elapsed_host_s": 7.735939599981066,
+      "failed_checks": []
+    },
+    {
+      "name": "sensor_noise",
+      "settings": {
+        "noise": true
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        15.18258285522461,
+        10.93916130065918,
+        0.5272899866104126,
+        14.297224998474121,
+        10.491077423095703,
+        0.4935919940471649
+      ],
+      "peak_hip_nm": 15.18258285522461,
+      "peak_wheel_nm": 0.5272899866104126,
+      "peak_pin_mm": 0.06543046100658009,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.4475259395039162,
+      "peak_roll_deg": 0.07802441251958943,
+      "max_requested_wheel_nm": 0.5272899866104126,
+      "terminal_pitch_deg": 0.06138745226335031,
+      "terminal_velocity": 0.00773996962734037,
+      "terminal_yaw_rps": 0.007826380431652069,
+      "peak_speed": 0.3007040285256333,
+      "forward_mps": 0.24658916976363573,
+      "reverse_mps": -0.25914355490157165,
+      "left_rps": 0.7203803579012553,
+      "right_rps": -0.7156058629353841,
+      "return_forward_mm": 6.0934036415968285,
+      "return_reverse_mm": 0.0,
+      "max_left_right_mm": 0.6369375754266571,
+      "max_estimator_error_mm": 0.745289193316296,
+      "max_tracking_error_mm": 4.198013941046582,
+      "settled_upper_mm": 0.4421470929525526,
+      "settled_lower_mm": 0.4092840155034594,
+      "settled_final_mm": 0.42916732411330827,
+      "peak_current_est_a": 1.256643533706665,
+      "peak_rpm_p19": 59.65469955607946,
+      "wheel_ripple_std_nm": 0.01340607621922903,
+      "elapsed_host_s": 5.90990349999629,
+      "failed_checks": []
+    },
+    {
+      "name": "latency_2ms",
+      "settings": {
+        "delay_ticks": 1
+      },
+      "required": true,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        15.247992515563965,
+        11.289749145507812,
+        0.6380729675292969,
+        14.560220718383789,
+        10.716943740844727,
+        0.600411593914032
+      ],
+      "peak_hip_nm": 15.247992515563965,
+      "peak_wheel_nm": 0.6380729675292969,
+      "peak_pin_mm": 0.06621689651053443,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.42487308351304,
+      "peak_roll_deg": 0.07189853324688135,
+      "max_requested_wheel_nm": 0.6380729675292969,
+      "terminal_pitch_deg": 0.05421372353857257,
+      "terminal_velocity": 0.004566835922025029,
+      "terminal_yaw_rps": 0.00031206931453198195,
+      "peak_speed": 0.30150518246563707,
+      "forward_mps": 0.24640733359815775,
+      "reverse_mps": -0.25907301667787974,
+      "left_rps": 0.713205013010237,
+      "right_rps": -0.7092765741878085,
+      "return_forward_mm": 6.000726843694459,
+      "return_reverse_mm": 0.0,
+      "max_left_right_mm": 0.7656312009621615,
+      "max_estimator_error_mm": 0.7463707676050433,
+      "max_tracking_error_mm": 4.185234486902317,
+      "settled_upper_mm": 0.4242750951315202,
+      "settled_lower_mm": 0.4016416431057621,
+      "settled_final_mm": 0.42068638114878354,
+      "peak_current_est_a": 1.626044511795044,
+      "peak_rpm_p19": 59.783659110546665,
+      "wheel_ripple_std_nm": 0.0012378702606685476,
+      "elapsed_host_s": 5.541649100021459,
+      "failed_checks": []
+    },
+    {
+      "name": "gas_150_as_0",
+      "settings": {
+        "gas": 150,
+        "controller_gas": 0
+      },
+      "required": false,
+      "seconds": 1.258,
+      "first_fault": {
+        "time_s": 1.2559999999999725,
+        "code": 256,
+        "reason": "机构范围",
+        "voltage_v": 24.0,
+        "pitch_deg": -1.656426022327275,
+        "previous_torque_nm": [
+          -6.518733978271484,
+          1.5381916761398315,
+          0.14634406566619873,
+          -5.538649559020996,
+          1.0357574224472046,
+          0.1541435569524765
+        ]
+      },
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        13.732209205627441,
+        9.554492950439453,
+        0.5513582229614258,
+        12.914915084838867,
+        9.011028289794922,
+        0.5210633873939514
+      ],
+      "peak_hip_nm": 13.732209205627441,
+      "peak_wheel_nm": 0.5513582229614258,
+      "peak_pin_mm": 0.07268324698518719,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 0.0,
+      "max_pitch_deg": 2.5299266145650527,
+      "peak_roll_deg": 0.023948647597101413,
+      "max_requested_wheel_nm": 0.5513582229614258,
+      "terminal_pitch_deg": 2.529906362912399,
+      "terminal_velocity": 0.054197572615526504,
+      "terminal_yaw_rps": 0.0015720950905233622,
+      "peak_speed": 0.054197572615526504,
+      "forward_mps": null,
+      "reverse_mps": null,
+      "left_rps": null,
+      "right_rps": null,
+      "return_forward_mm": null,
+      "return_reverse_mm": null,
+      "max_left_right_mm": 0.22211765977897358,
+      "max_estimator_error_mm": 298.11839835143854,
+      "max_tracking_error_mm": 92.52603427863886,
+      "settled_upper_mm": null,
+      "settled_lower_mm": null,
+      "settled_final_mm": null,
+      "peak_current_est_a": 0.4823448757330577,
+      "peak_rpm_p19": 13.503408379180373,
+      "wheel_ripple_std_nm": 0.007522955594225479,
+      "elapsed_host_s": 0.43285790004301816,
+      "failed_checks": [
+        "no_stop",
+        "rest",
+        "height"
+      ]
+    },
+    {
+      "name": "gas_300_as_0",
+      "settings": {
+        "gas": 300,
+        "controller_gas": 0
+      },
+      "required": false,
+      "seconds": 0.242,
+      "first_fault": {
+        "time_s": 0.24000000000000019,
+        "code": 256,
+        "reason": "机构范围",
+        "voltage_v": 24.0,
+        "pitch_deg": -2.9295959412566233,
+        "previous_torque_nm": [
+          3.157710552215576,
+          -7.737961769104004,
+          0.06793047487735748,
+          3.8744492530822754,
+          -8.171331405639648,
+          0.07903315871953964
+        ]
+      },
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        13.732209205627441,
+        9.554492950439453,
+        0.5679663419723511,
+        12.914915084838867,
+        9.011028289794922,
+        0.539291501045227
+      ],
+      "peak_hip_nm": 13.732209205627441,
+      "peak_wheel_nm": 0.5679663419723511,
+      "peak_pin_mm": 0.13083810153654218,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 0.0,
+      "max_pitch_deg": 2.9295959876219952,
+      "peak_roll_deg": 0.05130884128249197,
+      "max_requested_wheel_nm": 0.5679663419723511,
+      "terminal_pitch_deg": 2.9295959412566233,
+      "terminal_velocity": 0.11607221582854446,
+      "terminal_yaw_rps": 0.0022188376169651747,
+      "peak_speed": 0.11607221582854446,
+      "forward_mps": null,
+      "reverse_mps": null,
+      "left_rps": null,
+      "right_rps": null,
+      "return_forward_mm": null,
+      "return_reverse_mm": null,
+      "max_left_right_mm": 0.48387881034750535,
+      "max_estimator_error_mm": 299.44589049530487,
+      "max_tracking_error_mm": 99.44588751507263,
+      "settled_upper_mm": null,
+      "settled_lower_mm": null,
+      "settled_final_mm": null,
+      "peak_current_est_a": 0.4273545742034912,
+      "peak_rpm_p19": 17.543272746054193,
+      "wheel_ripple_std_nm": null,
+      "elapsed_host_s": 0.11410160001832992,
+      "failed_checks": [
+        "no_stop",
+        "rest",
+        "height"
+      ]
+    },
+    {
+      "name": "single_as_cad",
+      "settings": {
+        "profile": "single",
+        "controller_profile": "cad"
+      },
+      "required": false,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        15.662782669067383,
+        10.216282844543457,
+        1.0282191038131714,
+        14.816986083984375,
+        9.634211540222168,
+        0.9855572581291199
+      ],
+      "peak_hip_nm": 15.662782669067383,
+      "peak_wheel_nm": 1.0282191038131714,
+      "peak_pin_mm": 0.017136940095898806,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 2.478383232323786,
+      "peak_roll_deg": 0.03818297527081955,
+      "max_requested_wheel_nm": 1.0282191038131714,
+      "terminal_pitch_deg": 1.022063881565861,
+      "terminal_velocity": 0.1707131111503351,
+      "terminal_yaw_rps": 0.0002055250806733966,
+      "peak_speed": 0.475277256528186,
+      "forward_mps": 0.1048033857048992,
+      "reverse_mps": -0.42891046931071336,
+      "left_rps": 0.7549084451463487,
+      "right_rps": -0.7242329054408603,
+      "return_forward_mm": 213.59421044977088,
+      "return_reverse_mm": 0.0,
+      "max_left_right_mm": 1.1262638564816143,
+      "max_estimator_error_mm": 0.26254742745723547,
+      "max_tracking_error_mm": 28.43229655006428,
+      "settled_upper_mm": 24.840324550081732,
+      "settled_lower_mm": 21.93863330477646,
+      "settled_final_mm": 24.674777407019832,
+      "peak_current_est_a": 1.22859259446462,
+      "peak_rpm_p19": 93.13189898526431,
+      "wheel_ripple_std_nm": 0.05286280735472483,
+      "elapsed_host_s": 6.94343739998294,
+      "failed_checks": [
+        "rest",
+        "height"
+      ]
+    },
+    {
+      "name": "latency_4ms",
+      "settings": {
+        "delay_ticks": 2
+      },
+      "required": false,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        15.396888732910156,
+        11.401148796081543,
+        0.6380729675292969,
+        14.496150970458984,
+        10.898147583007812,
+        0.600411593914032
+      ],
+      "peak_hip_nm": 15.396888732910156,
+      "peak_wheel_nm": 0.6380729675292969,
+      "peak_pin_mm": 0.06715156354776,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.4261957923344952,
+      "peak_roll_deg": 0.0718527429649945,
+      "max_requested_wheel_nm": 0.6380729675292969,
+      "terminal_pitch_deg": 0.05423768665653759,
+      "terminal_velocity": 0.0045808836121083284,
+      "terminal_yaw_rps": 0.00032772941631264985,
+      "peak_speed": 0.30163965251034863,
+      "forward_mps": 0.2464065909857416,
+      "reverse_mps": -0.2590716828535781,
+      "left_rps": 0.7181649777624343,
+      "right_rps": -0.7142601291338603,
+      "return_forward_mm": 5.994564419659731,
+      "return_reverse_mm": 0.0,
+      "max_left_right_mm": 0.7602189652766924,
+      "max_estimator_error_mm": 0.7463904297531201,
+      "max_tracking_error_mm": 4.171604277621697,
+      "settled_upper_mm": 0.4242673314583385,
+      "settled_lower_mm": 0.40168365387685867,
+      "settled_final_mm": 0.4206128226644523,
+      "peak_current_est_a": 1.6224624713261924,
+      "peak_rpm_p19": 59.805486379442506,
+      "wheel_ripple_std_nm": 0.0012322957678798918,
+      "elapsed_host_s": 6.631996299955063,
+      "failed_checks": []
+    },
+    {
+      "name": "latency_6ms",
+      "settings": {
+        "delay_ticks": 3
+      },
+      "required": false,
+      "seconds": 23.0,
+      "first_fault": null,
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        15.62703800201416,
+        11.62799072265625,
+        0.6380729675292969,
+        14.750324249267578,
+        11.227083206176758,
+        0.600411593914032
+      ],
+      "peak_hip_nm": 15.62703800201416,
+      "peak_wheel_nm": 0.6380729675292969,
+      "peak_pin_mm": 0.07021315171561765,
+      "clip_ticks": 0,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 4.0,
+      "max_pitch_deg": 1.426989908547215,
+      "peak_roll_deg": 0.072049477759496,
+      "max_requested_wheel_nm": 0.6380729675292969,
+      "terminal_pitch_deg": 0.05422846389403074,
+      "terminal_velocity": 0.004583084565084073,
+      "terminal_yaw_rps": 0.0003084290074184537,
+      "peak_speed": 0.30229601719057186,
+      "forward_mps": 0.24640585376245222,
+      "reverse_mps": -0.2590704448910668,
+      "left_rps": 0.7151123139593336,
+      "right_rps": -0.7135320782661438,
+      "return_forward_mm": 5.9687109891704,
+      "return_reverse_mm": 0.0,
+      "max_left_right_mm": 0.720317681791272,
+      "max_estimator_error_mm": 0.7466115421125892,
+      "max_tracking_error_mm": 4.157422351747243,
+      "settled_upper_mm": 0.42426036126369127,
+      "settled_lower_mm": 0.4017247208203969,
+      "settled_final_mm": 0.42061743048816425,
+      "peak_current_est_a": 1.8204470475514731,
+      "peak_rpm_p19": 60.06988538204197,
+      "wheel_ripple_std_nm": 0.015058464618934895,
+      "elapsed_host_s": 4.67422240000451,
+      "failed_checks": []
+    },
+    {
+      "name": "latency_8ms",
+      "settings": {
+        "delay_ticks": 4
+      },
+      "required": false,
+      "seconds": 0.432,
+      "first_fault": {
+        "time_s": 0.4300000000000003,
+        "code": 8192,
+        "reason": "持续饱和",
+        "voltage_v": 24.0,
+        "pitch_deg": 1.2103348878373588,
+        "previous_torque_nm": [
+          -20.0,
+          -8.001336097717285,
+          3.0,
+          -20.0,
+          -7.505768299102783,
+          3.0
+        ]
+      },
+      "numerical_warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_axis_nm": [
+        20.0,
+        20.0,
+        3.0,
+        20.0,
+        20.0,
+        3.0
+      ],
+      "peak_hip_nm": 20.0,
+      "peak_wheel_nm": 3.0,
+      "peak_pin_mm": 0.1048366533889877,
+      "clip_ticks": 127,
+      "non_wheel_contacts": [],
+      "longest_contact_gap_ms": 6.0,
+      "max_pitch_deg": 1.7023259330478304,
+      "peak_roll_deg": 0.01673296295053954,
+      "max_requested_wheel_nm": 6.127041816711426,
+      "terminal_pitch_deg": 1.5987045219658111,
+      "terminal_velocity": 0.9206097438228743,
+      "terminal_yaw_rps": 0.1401621699333191,
+      "peak_speed": 0.9206097438228743,
+      "forward_mps": null,
+      "reverse_mps": null,
+      "left_rps": null,
+      "right_rps": null,
+      "return_forward_mm": null,
+      "return_reverse_mm": null,
+      "max_left_right_mm": 0.8166591649575139,
+      "max_estimator_error_mm": 173.91019589578582,
+      "max_tracking_error_mm": 26.906466249403934,
+      "settled_upper_mm": null,
+      "settled_lower_mm": null,
+      "settled_final_mm": null,
+      "peak_current_est_a": 10.0,
+      "peak_rpm_p19": 240.44097982521788,
+      "wheel_ripple_std_nm": 2.507658097025325,
+      "elapsed_host_s": 0.13970749999862164,
+      "failed_checks": [
+        "no_stop",
+        "rest",
+        "height",
+        "no_clipping"
+      ]
+    }
+  ]
+}

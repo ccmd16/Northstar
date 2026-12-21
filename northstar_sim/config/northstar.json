@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "vehicle": "Northstar",
+  "source": "source/northstar.urdf",
+  "observations": "../measurements.json",
+  "confirmed": {
+    "wheel_motor": "M3508",
+    "joint_motor": "8009P",
+    "board": null, "esc": null, "wheel_gearbox": null,
+    "chain_drives": null, "driver_teeth": null, "driven_teeth": null,
+    "hip_units_per_side": null, "single_leg_scope": null, "gas_force_n_per_side": null,
+    "mass_ready_kg": null, "battery": null, "imu_axes": null,
+    "motor_ids": null, "motor_directions": null, "joint_zeros": null,
+    "mechanical_limits": null
+  },
+  "reference": {
+    "M3508_P19_C620": {
+      "voltage_v": 24, "rated_output_nm": 3.0, "continuous_rpm": 469, "no_load_rpm": 482,
+      "rotor_to_output": [3591, 187], "output_nm_per_a": 0.3,
+      "esc_command_20a": 16384, "mass_kg": 0.365
+    },
+    "DM_J8009P_2EC": {"rated_nm": 20.0, "peak_nm": 40.0, "mit_limits": null}
+  },
+  "geometry": {
+    "description": "URDF 装配零位，绕 +Y 旋转，孔心由两侧网格拟合，单位 m",
+    "pins_xz": {
+      "rocker_to_arm217": [-0.11647006, 0.01114399],
+      "bar100_to_rocker": [-0.14817407, 0.06208372],
+      "spring_rod_to_arm217": [-0.00384893, -0.05018572]
+    }
+  },
+  "simulation": {
+    "description": "仿真假设。未确认的型号版本、齿比和力矩均不可写入实机标定。",
+    "mass_profile": "cad", "gas_force_n": 0.0,
+    "approximated_hip_units_per_side": 2,
+    "wheel_extra_reduction": 1.0, "wheel_efficiency": 1.0,
+    "wheel_output_limit_nm": 3.0, "joint_output_limit_nm": 20.0,
+    "wheel_armature_kgm2": 0.0012, "hip_armature_kgm2": 0.004,
+    "friction": 0.95, "timestep_s": 0.001, "control_period_s": 0.002,
+    "default_length_m": 0.200, "height_grid_mm": [170, 185, 200, 215, 230, 245, 260],
+    "speed_limit_mps": 0.5, "yaw_limit_rps": 1.5, "height_rate_mps": 0.035,
+    "axial_vmc": {"stiffness_npm": 1400, "damping_ns_per_m": 32, "force_limit_n": 6},
+    "turn_transfer": {"fraction": 0.8, "limit_n": 10},
+    "wheel_contact": {"stiff_s": 0.004, "compliant_s": 0.018},
+    "diagnostic_limits": {
+      "source": "仿真故障注入用，21.6 / 22.2 V 沿用小车 6S 示例，实车电池未确认",
+      "stop_v": 21.6, "start_v": 22.2, "tilt_rad": 0.35, "temperature_c": 65,
+      "joint_rate_radps": 12, "wheel_rate_radps": 52,
+      "tracking_error_m": 0.015, "tracking_timeout_s": 0.05
+    }
+  }
+}

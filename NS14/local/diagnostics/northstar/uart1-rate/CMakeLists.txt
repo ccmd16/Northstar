@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20.0)
+get_filename_component(ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../.." ABSOLUTE)
+list(APPEND BOARD_ROOT "${ROOT_DIR}")
+list(APPEND DTS_ROOT "${ROOT_DIR}")
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(northstar_uart_rate C)
+target_sources(app PRIVATE main.c)

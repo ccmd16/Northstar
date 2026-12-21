@@ -1,0 +1,15 @@
+{
+  "source": "用户本轮称重；单位 g，未分配到 URDF 刚体，未求和",
+  "records": [
+    {"name": "电调", "mass_g": 36.9, "count": null},
+    {"name": "腿", "mass_g": 3140.5, "includes_user_text": "带电机 电调 气弹簧", "one_side_or_both": null},
+    {"name": "链条", "mass_g": 112, "count": null},
+    {"name": "后链轮", "mass_g": 54.7, "count": null},
+    {"name": "前链轮", "mass_g": 31.7, "count": null},
+    {"name": "髋关节", "mass_g": 524, "count": null},
+    {"name": "8009p", "mass_g": 943, "count": null, "full_motor_model": null},
+    {"name": "待确认组件", "mass_g": 3650, "count": null}
+  ],
+  "applied_to_simulation": false,
+  "reason": "包含范围及数量未确认，防止重复累计；整车实测总质量未知"
+}

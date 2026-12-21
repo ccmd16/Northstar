@@ -1,0 +1,3 @@
+src/ns_log.c:20:6:ns_journal_init	0	static
+src/ns_log.c:24:5:ns_log_push	184	static
+src/ns_log.c:54:5:ns_log_pop	16	static

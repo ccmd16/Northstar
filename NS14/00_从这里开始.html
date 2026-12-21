@@ -1,0 +1,846 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>北极星 14 kg 底盘调试手册</title><style>
+*{box-sizing:border-box}
+html{scroll-padding-top:24px;background:#eef3f4;color:#17344a;font:16px/1.82 'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+body{margin:0}
+main{max-width:1390px;padding:28px 32px 70px;margin:auto;display:grid;grid-template-columns:246px minmax(0,1fr);gap:30px}
+aside{align-self:start;position:sticky;top:17px;max-height:95vh;overflow:auto;padding:4px 0 18px}
+aside b{display:block;font-size:21px;color:#123a50;letter-spacing:1px}
+aside a{display:block;font-size:14px;padding:6px 8px;border-left:3px solid transparent;line-height:1.55;text-decoration:none;color:#2c4d62}
+aside a:hover,aside a.now{background:#dcece9;border-color:#18837e;color:#086761}
+section{min-width:0;background:#fff;border:1px solid #d8e1e6;border-radius:10px;padding:28px 42px;overflow-wrap:anywhere}
+h1,h2,h3{color:#123a50;line-height:1.45;break-after:avoid}
+h1{font-size:30px;margin:10px 0 18px}
+h2{font-size:23px;margin:46px 0 19px;padding-top:18px;border-top:2px solid #177a75}
+h3{font-size:18px;margin-top:26px}
+p{margin:10px 0 16px}li{padding-left:3px;margin-bottom:9px}ol,ul{padding-left:1.5em}
+blockquote{margin:18px 0;padding:4px 19px;border-left:4px solid #c97b28;background:#fff5e4;color:#643e1d}
+a{color:#056d74;text-underline-offset:3px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0 24px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #d6e3e7}th{background:#183f56;color:white}
+tbody tr:nth-child(even){background:#f1f7f7}
+tr{break-inside:avoid}td:first-child{min-width:6.4em;font-weight:600}
+pre{background:#162f42;color:#f0fcff;border-radius:6px;line-height:1.6;font-size:14px;white-space:pre-wrap;padding:16px;overflow-wrap:anywhere}
+code{font-family:Consolas,'Microsoft YaHei',monospace;font-size:.93em}p code,td code,li code{background:#e8f3f3;color:#105653;padding:2px 4px;border-radius:3px}pre code{background:none!important;color:inherit!important;padding:0}
+.topline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:13px;color:#146b67;font-weight:700}
+button{background:white;border:1px solid #90b4b2;color:#12504e;border-radius:5px;cursor:pointer;padding:7px 10px;font:inherit}
+.small{color:#546f80;font-size:13px;padding-bottom:9px}
+@media(max-width:900px){main{display:block;padding:12px}aside{position:static;max-height:none}aside a{display:inline-block;font-size:13px}section{padding:16px}h1{font-size:24px}h2{font-size:20px}table{display:block;overflow-x:auto}td{min-width:8em}}
+@media print{@page{size:A4;margin:15mm 14mm}html{font-size:10.5pt;line-height:1.55;background:white}main{display:block;padding:0}aside,button{display:none}section{padding:0;border:0}h2{font-size:16pt;margin:22px 0 10px}h1{font-size:20pt}th,td{padding:5px;font-size:9pt}th{color:#183f56;background:#dfefec}tr,blockquote,pre{break-inside:avoid}pre{background:#eaf0f4;color:#153244}a{color:#09585b}p,li{orphans:3;widows:3}}
+</style></head>
+<body><main><aside><b>北极星 / MC02</b><div class="small">交接版　2026.12.21<br>先做 01、02，实物从 03 继续</div><a href="#s0">00　先认车、认状态</a><a href="#s1">01　接手电脑与离线自检</a><a href="#s2">02　静态检查与现场布置</a><a href="#s3">03　恢复 Horco 与 MC02</a><a href="#s4">04　轮端只监听复查</a><a href="#s5">05　四个关节单轮只读查询</a><a href="#s6">06　把地址与实物一一对应</a><a href="#s7">07　确定机械基准、方向和零位</a><a href="#s8">08　实车控制版的台架评审</a><a href="#s9">09　逐轴台架确认</a><a href="#s10">10　受约束的双轮平衡</a><a href="#s11">11　低速场地与持续运行</a><a href="#s12">12　停机、人工复位与最终签收</a><a href="#s13">附录 A　设计取舍与仿真复现</a><a href="#s14">附录 B　副板和串口</a><a href="#s15">附录 C　文件索引与复编</a><a href="#s16">V1　接手实车工程，从哪一步开始</a><a href="#s17">V2　接线、采样和开机状态</a><a href="#s18">V3　把现场读数换成参数</a><a href="#s19">V4　按阶段编译、安装与回退</a><a href="#s20">V5　平衡、时序和保护参数</a><a href="#s21">V6　每轮试验怎么执行</a><a href="#s22">V7　看日志和查故障</a><a href="#s23">V8　实车版必须补完的验证</a></aside>
+<section><div class="topline">14 kg　/　无气弹簧　/　人工扶正 <button onclick="window.print()">打印或保存为 PDF</button></div><h1>北极星 14 kg 底盘交接与整车调试手册</h1>
+<p><strong>交接日期 2026-12-21，北京时间。当前停在第 03 步。</strong> 先离线核对资料，再恢复 Horco 调试器连接。接线已由现场纠正，具体是哪一对线尚未留图。改线后尚无成功采样。请先补这份证据，别拿改线前的零应答判断现在的电机。</p>
+<blockquote>
+<p><strong>本次已附实车控制工程。</strong> 第 03 至 06 步仍用 v4 诊断。第 07 步起按文末 V1 至 V8 进入采样、只算、单轴、四髋承力和双轮平衡。本车用 ELRS / CRSF 遥控。随包实车预编译镜像只采样。运动版须用已复核的本车参数构建，未做实车验收。交接不授予动作、写参、设零或烧录权限。</p>
+</blockquote>
+<p><a href="%E5%8C%97%E6%9E%81%E6%98%9F%E8%B0%83%E8%AF%95%E4%B8%8E%E9%AA%8C%E6%94%B6.xlsx">填写调试与验收工作簿</a>　<a href="local/diagnostics/northstar/bench/%E5%8C%97%E6%9E%81%E6%98%9F%E6%9D%BF%E5%87%B3%E4%BB%BF%E7%9C%9F.mp4">看板凳演示视频</a>　<a href="local/diagnostics/northstar/can1-20261217/CAN1-20261221-200313.txt">查改线前最后日志</a>　<a href="%E8%B5%84%E6%96%99/%E5%8C%97%E6%9E%81%E6%98%9F%E5%8E%9F%E5%A7%8B%E8%AE%B0%E5%BD%95/README.md">查项目原始记录</a></p>
+<h2 id="s0">00　先认车、认状态</h2>
+<p><strong>目标</strong>　缺件状态约 14 kg，不装气弹簧，四髋保持规定姿态。轮端用 LQR，即根据位移、速度、俯仰和俯仰角速度计算平衡力矩。不运行 VMC，即腿端虚拟力控制。不做自动起身。摔倒锁停，隔离动力、支撑车架后人工扶正，必须重新明确解锁才能启动。先验这个范围，不扩到跳跃、攀台、自动恢复或上装运行。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>本车已知条件</th>
+<th>接手时须确认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主控</td>
+<td>达妙 MC02，STM32H723，V2 副板。最近成功连接的是 Horco <code>be784c3e</code>，COM15</td>
+<td>读板身份和实物铭牌。COM 口可变，换探头不能沿用脚本中的旧序列号</td>
+</tr>
+<tr>
+<td>轮端</td>
+<td>两台 M3508，项目记录为 C620。新箱替换原装箱，转子到轮总比 268∶17，约 15.7647</td>
+<td>确认电调、齿轮装配、负载半径、左右支路。禁止再叠乘原厂箱比例</td>
+</tr>
+<tr>
+<td>关节</td>
+<td>现场称 8009P，项目档案是 DM-J8009-2EC。四台预期 MIT 模式，参数值 1</td>
+<td>逐台拍铭牌、固件号、实物编号、输出轴和链轮相位。型号不符先核对对应手册</td>
+</tr>
+<tr>
+<td>总线</td>
+<td>最近接法是六台经分电板共用 CAN1，经典标准帧，1 Mbit/s</td>
+<td>原先的轮 CAN1、关节 CAN2 只是规划。v4 没开 CAN2/3。若实际分线，先修订接线表和诊断方案</td>
+</tr>
+<tr>
+<td>5V 与串口</td>
+<td>PC15 是外部 5V 使能，默认高。UART1 的 PA9 对接烧录器 RX，共地</td>
+<td>脚高只证明使能逻辑，不能证明负载端电压和复位全程连续。TX 对 RX，核对电平，勿并接两路供电</td>
+</tr>
+<tr>
+<td>机械</td>
+<td>无气弹簧。失能时腿可能下坠，轮可滚动</td>
+<td>用独立承力架承担整车，限位并防夹，支撑不依赖电机或软件。未核实前不拆传动</td>
+</tr>
+</tbody>
+</table>
+<h3>目标地址与标签</h3>
+<p>以机器人自身左右为准，先在车架贴车头箭头。从车尾看向车头，左手边是车左。编号贴在电机、支路两端和分电板端口，未核实的加“待核”。指令栏只用于抓包辨识，不是测试命令。</p>
+<table>
+<thead>
+<tr>
+<th>标签</th>
+<th>设备</th>
+<th>项目设备号</th>
+<th>预期反馈</th>
+<th>模式或指令位置</th>
+<th>目前的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1 左轮</td>
+<td>M3508</td>
+<td>C620 号 1</td>
+<td>0x201</td>
+<td>0x200 第 1 槽</td>
+<td>改线前可见，未独立确认左侧</td>
+</tr>
+<tr>
+<td>W2 右轮</td>
+<td>M3508</td>
+<td>C620 号 2</td>
+<td>0x202</td>
+<td>0x200 第 2 槽</td>
+<td>改线前可见，未独立确认右侧</td>
+</tr>
+<tr>
+<td>J3 左前</td>
+<td>8009</td>
+<td>0x003</td>
+<td>0x013</td>
+<td>MIT，6415 / 006</td>
+<td>项目单机记录</td>
+</tr>
+<tr>
+<td>J4 左后</td>
+<td>8009</td>
+<td>0x004</td>
+<td>0x014</td>
+<td>MIT，7318 / 009</td>
+<td>项目单机记录</td>
+</tr>
+<tr>
+<td>J5 右前</td>
+<td>8009</td>
+<td>0x005</td>
+<td>0x015</td>
+<td>MIT，6415 / 006</td>
+<td>项目单机记录</td>
+</tr>
+<tr>
+<td>J6 右后</td>
+<td>8009</td>
+<td>0x006</td>
+<td>0x016</td>
+<td>MIT，7318 / 009</td>
+<td>空载重标后冷启动有记录，复装相位待验</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最近的时间线</strong></p>
+<ul>
+<li>12 月 16 日副板台架通过按键、蜂鸣器、SD 低速读和装电池后校时。12 月 17 日原主控程序在三路 CAN 有排队的非零电流指令。右轮曾在上电时突转，未记录到突转瞬间波形，不能把原因锁定成某一次烧录。</li>
+<li>12 月 18 日项目里四关节改址前均是 <code>0x001 / 0x000</code>。右后 6 号曾有五项辨识值变零。12 月 20 日独立空载标定后五项恢复非零，冷启动串口能复核其中三项。保留标定，不覆盖，不在连着传动的状态下重做。见<a href="%E8%B5%84%E6%96%99/%E5%8C%97%E6%9E%81%E6%98%9F%E5%8E%9F%E5%A7%8B%E8%AE%B0%E5%BD%95/docs/hardware/2026-12-20-rr6-calibration/parameters.csv">分阶段参数对照</a>和<a href="%E8%B5%84%E6%96%99/%E5%8C%97%E6%9E%81%E6%98%9F%E5%8E%9F%E5%A7%8B%E8%AE%B0%E5%BD%95/docs/hardware/2026-12-20-rr6-calibration/evidence/rr6-cold-boot.txt">冷启动记录</a>。</li>
+<li>12 月 21 日 19:32 的旧表只见 0x202。当时的同一旧帧曾被读作 54°C，不能作为现在温度。19:52 两轮均有更新，分别约 16°C 和 17°C。v4 重启后两轮均为 0 rpm、17°C，各约每秒 1000 帧。</li>
+<li>20:03 左右唯一一次只读查询发完 12 条，匹配 0 条。自启动累计 83,158 帧只登记了两种轮端 ID。主控已回只监听，PC15 高。之后现场反馈线接反并已纠正。最近电脑仍能识别 USB 设备，调试器两种接口均报告 <code>CMD_INFO failed</code>，COM15 多次 0 字节。接线、更换固件和电机故障的因果关系均未证实。</li>
+</ul>
+<h2 id="s1">01　接手电脑与离线自检</h2>
+<ol>
+<li>Windows x64 上将完整 ZIP 解压到短路径，例如 <code>D:\NS14</code>。确认该目录内直接有 <code>runtime</code>、<code>NS.py</code> 和本手册。放在可写本地磁盘，别在压缩软件内运行，别覆盖现有 ARBATOS。以下命令均在这个目录的 PowerShell 窗口运行。只做诊断无需联网、安装 Python、打开 CLion 或重新烧录。</li>
+<li>首次解压双击 <code>01_首次校验.cmd</code>，检查所有原始文件的 SHA-256。改过记录模板后再校验会报告变动，所以先把工作簿另存到 <code>现场记录</code> 下，保留干净母版。包内含主控备份和项目内资料，只发给获准接手的人。</li>
+<li>不接硬件双击 <code>02_离线自检.cmd</code>。应有 14 行模拟下载 PASS、板凳各工况和最后的“离线自检通过”，退出码 0。此处的 BOOT OK 由模拟寄存器产生。对照<a href="%E8%B5%84%E6%96%99/%E4%BA%A4%E6%8E%A5%E5%89%8D%E7%A6%BB%E7%BA%BF%E8%87%AA%E6%A3%80.txt">交接前离线输出</a>。失败先看最后一条错误，缺文件回到校验，不能用实车代替离线测试。</li>
+<li>双击 <code>03_板凳演示.cmd</code>。W 前进、S 后退、C 停车但保持平衡、P 轻推、F 推倒、X 停机、R 模拟人工扶正并从初始状态重开。只在仿真窗口用这些键。显卡窗口打不开时用第 2 项离线测试和随包录像，记录未测交互显示。</li>
+<li>打开工作簿副本。调试进度的“通过”还需复核人和证据号。六机核对里只在下半部填新数据。方向与零位的测量符号和控制符号分开。试验记录每次工况一行，先填判据再测试。</li>
+</ol>
+<pre><code class="language-powershell">Set-Location -LiteralPath 'D:\NS14'
+.\runtime\python.exe -I -B -X utf8 .\NS.py verify
+.\runtime\python.exe -I -B -X utf8 .\NS.py offline
+.\runtime\python.exe -I -B -X utf8 .\NS.py demo
+</code></pre>
+<h2 id="s2">02　静态检查与现场布置</h2>
+<ol>
+<li>指定操作员、独立急停监护人和记录人。明确谁可以批准只读查询，谁负责后续运动测试。急停须能独立切断执行器动力，不能只靠电脑、遥控或主控软件。先在不具备运动条件的情况下实测断动力和防自动恢复，留照片或视频。</li>
+<li>核实电池、分电、线束、接插件、保险及驱动的额定值和极性。电源值以实物及相应说明书为准。静态接线或改线前隔离相关电源，等储能释放，确认无残压。不要带电换线、量电阻或把 USB 当作安全隔离手段。</li>
+<li>整车上承力架，确认轮、连杆、链条和机身全行程都不会碰人或损伤线束。检查左右紧固、机械限位、轮胎、链条张力、防松标记、6 号输出轴相位。拍正面、两侧、主控和分电板两端近照，标记纠正了哪一段线和前后针序。</li>
+<li>按接口丝印逐段查 CAN_H 对 H、CAN_L 对 L，检查参考地和供电针位，不凭线色推断。核实分电板的实际并联关系、终端开关。总线完全断电后检查 H/L 间电阻。两端各 120 Ω 的常见高速 CAN 总线约为 60 Ω，约 120 Ω 或明显偏低时检查缺失或重复端接，先查板载终端再处理。阻值不能证明 H/L 极性正确。<a href="https://www.ni.com/en/support/documentation/supplemental/09/can-physical-layer-and-termination-guide.html">NI 总线端接说明</a></li>
+<li>先让主板独立运行，核实探头 SWD 时钟、数据、地和电平参考，UART1 的发送线接调试器接收口。不要仅凭接口相邻判定 UART1。关闭占用串口或 SWD 的串口助手、IDE 调试和其他主控。现场控制来源只能有一个。</li>
+</ol>
+<p><strong>停止条件</strong>　未知固件、未知供电、缺失支撑、急停无法实测、接线不清、动力回路未受控时，不进入带动力阶段。正常轮端接收无需反复给主板断电。接线变更、未知镜像恢复和排除机械故障须单独隔离危险能量。</p>
+<h2 id="s3">03　恢复 Horco 与 MC02</h2>
+<ol>
+<li>主板供电和车架状态可控后，先重插<strong>电脑端</strong> Horco USB。设备管理器确认 Horco CMSIS-DAP v2 和它的串口。上次标识为 <code>be784c3e</code>，USB 设备号 <code>FAED:4874</code>。先用直连数据线排除扩展坞、线材和占用。脚本会随同一探头识别 COM 号。</li>
+<li>双击 <code>04_只收串口.cmd</code>，等约 5 秒。只接收，115200、8 位、无校验、1 个停止位、无流控。先看连续两组 <code>CAN1 LISTEN ms=... init=0</code> 板时递增。动力隔离时 DELTA 全零可以正常。新日志在 <code>现场记录</code>。</li>
+<li>双击 <code>05_检查监听.cmd</code>。先比对运行程序，后回读两次内存。要同时看到 <code>UNCHANGED</code>、PC15 high True、<code>CCCR 0x20</code>、PD0/PD1 模式 0x2、无待发、末尾 PASS。脚本正常退出并不证明电机状态。仅确认这块板和当前程序在只监听。</li>
+<li>双击 <code>06_读上次结果.cmd</code> 只读缓存。若是先前失败轮次，可能输出 NO REPLY 及非零退出码。它不发新请求。板子重启后 rounds 归零，不能用它找回已丢的历史记录。</li>
+<li>在此前提下，监护人确认支撑和动力急停就绪，再按现场通电流程给待测电调和关节供电。立刻观察有无突然转动、锁力、沉降、发热或错误灯。有异常立即独立切断动力，保留证据并回到第 02 步。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先做什么</th>
+<th>何时可以继续</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电脑看不到 Horco</td>
+<td>检查 USB 数据线、主机接口、驱动和调试器自身供电，换已知好的接口交叉检查</td>
+<td>设备枚举稳定</td>
+</tr>
+<tr>
+<td>设备存在但 CMD_INFO failed</td>
+<td>这是电脑与探头基本通信阶段。关闭其他客户端，重插探头 USB，先单独确认探头应答，再查目标电压和 SWD。不要靠重复烧录排查</td>
+<td>能稳定读取芯片和程序版本</td>
+</tr>
+<tr>
+<td>串口 0 字节但 SWD 正常</td>
+<td>确认主板实际运行、端口归属、共地、PA9 对 RX、115200 和串口没有被占用。再看板时及 PA9 波形</td>
+<td>连续完整统计出现</td>
+</tr>
+<tr>
+<td>串口有数据、主控读不到</td>
+<td>查 SWDIO、SWCLK、参考电平和探头占用。换型号或序列号时逐处重新核定身份绑定，禁止直接删校验</td>
+<td>主控和程序均核对成功</td>
+</tr>
+<tr>
+<td>5V 灯不亮</td>
+<td>核对主板运行、PC15 使能和负载端实际电压，再排查短路、过载及供电。不要强写寄存器顶住异常</td>
+<td>使能和实测电压都正常</td>
+</tr>
+<tr>
+<td>版本不符或有待发</td>
+<td>不查询、不解锁。隔离动力、保留镜像、核对源码与芯片身份</td>
+<td>经复核恢复已知安全版本，再从本节重测</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s4">04　轮端只监听复查</h2>
+<ol>
+<li>运行 <code>04_只收串口.cmd</code>，再运行 <code>05_检查监听.cmd</code>，保存两份新文件。串口每秒一组。读取前先让上一轮读参结束，并等其他报文安静至少 1 秒。运行时不要让不同程序抢同一探头。</li>
+<li>查 <code>DELTA</code> 和 <code>RX</code>。前者一直列六个预期编号，只有新增量大于零且 <code>last_ms</code> 在更新才算本段有新数据。后者显示最近一帧。累计数量或固定出现的文本不能证明在线。对照两次读取，确认板时、两轮计数都增加且无持续新增错误、溢出和丢帧。</li>
+<li><code>0x201</code>、<code>0x202</code> 理应各有独立来源。先以两路均持续更新为目标。原来各约 1000 帧/秒，仅作参考。速度为零、温度接近环境只在静置且为相应电调真帧时才有意义。断言左右之前还要做第 06 步。</li>
+<li>若只有一种 ID，先看遗漏分支、重复编号、分电板和电调状态。两台同 ID 也可能只见一个编号。若都没有，先排查主控接收、工作电压、总线速率、终端和极性。不要通过发电流或试转来认轮。</li>
+</ol>
+<p><strong>如何手算</strong>　按<a href="%E8%B5%84%E6%96%99/C620%E7%94%B5%E8%B0%83%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf">大疆 C620 说明书</a>解析标准 8 字节反馈，字节从 0 开始。0–1 是大端转子角码，2–3 是大端有符号转子转速 rpm，4–5 是大端有符号电流反馈原始值，6 是温度字节。例 <code>0F 67 00 00 FF F6 11 00</code> 的角码为 3943，转速为 0，反馈原始数为 −10，温度为 17°C。改线后以新帧为准。</p>
+<p>轮转速 = 转子 rpm × 17 / 268。线速度 = 方向系数 × 轮转速 × 2π × 有效滚动半径 / 60。若先用模型半径 0.050 m 举例，转子 1000 rpm 对应约 63.43 轮 rpm、0.332 m/s。实车测量负载下多圈滚动距离再反算半径。用角码算位移要处理 8192 回绕、采样断档和转子多圈，单帧角码不能直接当车轮绝对零位。</p>
+<h2 id="s5">05　四个关节单轮只读查询</h2>
+<p><strong>主动通信边界</strong>　监听不会获得完整的达妙寄存器内容。查询会临时接通发送脚。接手后须就该轮取得现场同意，确认四台已上电、控制源唯一、人员远离、车架有独立支撑、急停人员就位。不要在任何一台型号或协议尚不能确认时发帧。没有现场许可就只读历史缓存。</p>
+<ol>
+<li>
+<p>已通过第 03、04 步后，保持 v4，无需重新烧录。关闭其他串口和调试客户端。先看 <code>06_读上次结果.cmd</code> 的旧 rounds，记录当前启动时间及轮次。以下命令从 NS14 根目录执行，<strong>每次只运行一次</strong>。</p>
+<pre><code class="language-powershell">.\runtime\python.exe -I -B -X utf8 .\NS.py query-once
+</code></pre>
+</li>
+<li>
+<p>程序先做被动核对。只在本次现场条件全部满足时输入 <code>READ-ONCE</code> 并回车。其余输入取消。若预检拦住，读错误行，不绕开检查。即使中途断线也先按可能已发过处理，核实缓存和物理状态，不能立即重发。</p>
+</li>
+<li>
+<p>主控只读 3、4、5、6 号，每台顺序读 <code>ESC_ID</code> 电机编号、<code>MST_ID</code> 主站接收编号、<code>CTRL_MODE</code> 控制模式。标准帧 <code>0x7FF</code>、8 字节，数据依次为设备号低字节、高字节、<code>0x33</code>、参数号、四个零。参数号依次是 <code>08、07、0A</code>。回复前四字节回显，后四字节小端数。参考<a href="%E8%B5%84%E6%96%99/%E8%BE%BE%E5%A6%99%E5%AE%98%E6%96%B9%E5%8D%8F%E8%AE%AE%E7%A4%BA%E4%BE%8B_%E4%BB%85%E4%BE%9B%E6%9F%A5%E9%98%85.py.txt">达妙例程</a>和<a href="%E8%B5%84%E6%96%99/DM-J8009-2EC-V1.1.pdf">型号手册</a>。不写入、不保存、不设零、不使能，也不发所谓的零力矩运动帧。</p>
+</li>
+<li>
+<p>查 <code>Restored PC15 high</code>、<code>pending=0</code>、<code>rounds</code> 增加一次、<code>rc 0 sent 12 reply 0xfff duplicate 0x0</code>，以及 12 行均为 OK。最后应再次通过只监听检查。<strong>仅 sent=12 或脚本退出码 0 不够。</strong> 有任何 CHECK、DUPLICATE、NO REPLY 或异常都保留原始日志并停止升级测试。</p>
+</li>
+<li>
+<p>回到 <code>05_检查监听.cmd</code> 或 <code>06_读上次结果.cmd</code> 可再看，不会发第二轮。将本轮输出、实际反馈编号、地址和模式写入新表。读参不提供角度、温度、转矩、故障状态或已失能证明。</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>ESC_ID 十进制</th>
+<th>MST_ID 十进制</th>
+<th>三个回复的帧编号</th>
+<th>CTRL_MODE</th>
+<th>对应掩码位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>19</td>
+<td>0x013</td>
+<td>1</td>
+<td>0–2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>20</td>
+<td>0x014</td>
+<td>1</td>
+<td>3–5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5</td>
+<td>21</td>
+<td>0x015</td>
+<td>1</td>
+<td>6–8</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6</td>
+<td>22</td>
+<td>0x016</td>
+<td>1</td>
+<td>9–11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分支判断</strong></p>
+<ul>
+<li><code>sent=12 reply=0x0</code> 且主控原始表只有轮端编号。主控完成发送不代表目标设备收到，其他 CAN 节点也可能确认总线帧。先核实关节公共支路、H/L、供电、速率及实际接入总线。必要时用独立分析仪只监听，分清请求是否到达每个支路、线上是否有回复。仅靠主控发送缓存无法证明物理线上波形。</li>
+<li>有其他 ID 却没有匹配。保存原始帧、数据长度、帧型、时间和回显字段，核对型号固件。程序排除扩展帧、非 8 字节、0x7FF、两轮 ID 及不匹配回显。发送完成后每项等待约 25 ms，超出窗口也可能缺失。不要自行放宽过滤或把未读项填 0。</li>
+<li>只有部分回复。按位定位哪台、哪项。比如低 3 位表示 3 号的三项。比较实读主站号和真正的回包帧号。重复、同号或反馈撞轮端时，转第 06 步分支隔离。仅查询 3–6，发现不了所有改回默认地址的设备。</li>
+<li><code>rc</code> 非零、少于 12、无法恢复只监听、发送队列非空、接到运动帧或机械有动作。先保障支撑并通过独立急停切断动力，保留日志。查驱动、调试器、接线和其他控制源。不要循环发、扫全地址或用广播控制探测。</li>
+</ul>
+<h2 id="s6">06　把地址与实物一一对应</h2>
+<ol>
+<li>以一机一行拍照登记铭牌、序号、接插件、支路和线两端颜色。核对<a href="%E8%B5%84%E6%96%99/%E5%8C%97%E6%9E%81%E6%98%9F%E5%8E%9F%E5%A7%8B%E8%AE%B0%E5%BD%95/docs/hardware/2026-12-18-motor-ids/parameters.csv">改址前后表</a>与<a href="%E8%B5%84%E6%96%99/%E5%8C%97%E6%9E%81%E6%98%9F%E5%8E%9F%E5%A7%8B%E8%AE%B0%E5%BD%95/docs/hardware/2026-12-18-motor-ids/evidence/joints-after-uart.csv">四机关节串口记录</a>。原来的 COM21 等是单机调试串口，不是 MC02 的 COM15。</li>
+<li>不能光看反馈编号判断实物位置。在断电、支撑到位并保持正确端接后，每次仅改变一个支路。记录哪条线被隔离，以及恢复供电后哪些增量消失和恢复。独立总线仅有发送端和静默监听器时可能没有确认节点，不能据此判坏。保留其他已知能确认的正常节点，或使用适配的独立台架。</li>
+<li>两轮通过支路与新鲜帧建立对应。关节优先用独立台架和厂商工具的只读参数页或冷启动打印逐只核对，避免依赖四机同时查询来辨认物理位置。工具具有写入和使能功能，先核实连接行为，保持其他控制源隔离。严禁带电改插头、带载做辨识或在不知道模式的情况下试发指令。</li>
+<li>每台复核设备 ID、反馈 ID、模式、速率、型号、固件，保存截图和原始文本。发现不一致时先备份，单独申请参数变更。改号或固件切换须另按对应型号说明执行，断电重启后复读。当前诊断程序不提供写入功能。六台重新合并后从第 03 步复测，新的主动查询须再获现场许可。</li>
+<li>只有独立证据和合并结果相互吻合，才能把“待核”标签改成正式标签。右后 6 号额外核对<a href="%E8%B5%84%E6%96%99/%E5%8C%97%E6%9E%81%E6%98%9F%E5%8E%9F%E5%A7%8B%E8%AE%B0%E5%BD%95/docs/hardware/2026-12-20-rr6-calibration/README.md">空载标定记录</a>，保留原始五项数值与冷启动通信截图，不可用其他电机参数覆盖。</li>
+</ol>
+<h2 id="s7">07　确定机械基准、方向和零位</h2>
+<blockquote>
+<p><strong>当前可做静态记录。</strong> v4 只读三个配置项，没有关节角采集功能。关节主动运动、带电试转、通电辨识及写零均不在本次许可内。需要状态采集或机械移动的部分，等现场主管批准相应测试、按 V1 至 V4 准备 observe 采样版并隔离动力风险后再做。</p>
+</blockquote>
+<ol>
+<li>固定车体坐标与标记。车前为 +X，左为 +Y，上为 +Z。记录观察方向和车头箭头，规定“推动整车前进”为两轮共同正向。给每个髋在侧视图画出规定的正向箭头，并标注连杆和主动轴。不要仅写“顺时针”或把左右镜像当成已知符号。</li>
+<li>先拍右后 6 号输出轴、链轮、链条和连杆的齿位及装配标记，再比对两侧无干涉范围。电气辨识正常不等于机械相位正确。机械师确认基准姿态、治具定位、轮轴相对车架尺寸和允许误差。资料中没有实车基准角与公差，不得用仿真站姿填入。</li>
+<li>具备条件后，轮端通过受控的无驱动正向滚动观察转子转速符号。关节在可靠承力、驱动失能、没有夹点风险且获准改变机械姿态后，用独立量角基准与厂商只读角度同时观测一小段正向变化，再回原位。不能安全手动移动就不强扳减速器，交由机械台架处理。角度有回绕时先展开，保留原始值和时间。</li>
+<li>物理正向变化时原始读数增大记测量符号 +1，减小记 −1。回到治具基准，独立重复至少三次，填输出角原始值和极差。软件换算可写为 <code>q = q_ref + s × (q_raw_unwrapped − q0_raw)</code>。q_ref 是治具对应的机械角，q0_raw 是同一基准下的原始代表值，s 是测量符号。确认传感器位于转子侧还是输出侧、单位和额外传动比，避免重复换算。</li>
+<li>先保留可回退的软件偏置。冷启动再进治具，复核重复性、全程余量、左右镜像和链条相位。没有达标则查松动、齿隙、回绕和姿态。测量方向与输出方向分别签字。实车控制方向只能在第 09 步独立验证，不能从表里预填。暂不写设备零点。</li>
+<li>同时复核惯性测量单元 IMU 的安装轴、静态零偏、时间戳和俯仰符号。拿确定角度的参考治具验证正负小角及角速度方向，复测回零，记录单位 rad、rad/s 与显示角度的换算。接收机方向、失联状态、急停输入、供电监测、日志时间基准均需独立验证。v4 不提供这些功能。</li>
+</ol>
+<h2 id="s8">08　实车控制版的台架评审</h2>
+<p><strong>按 V1 至 V8 使用随包工程，先跑 preview 无输出版本，再分阶段验收。</strong> 不能把 v4 当成能驱车的版本。仓库现有 MINI、其他车型和备份中的程序也不能代用。先在无执行器的主机回放或假负载台架验证，再由负责人评审与批准。下列每项都要有文件或试验记录。</p>
+<h3>开发输入与输出</h3>
+<ol>
+<li>固化“本车参数表”。至少写明质量及载荷、实测轮半径、总减速比、齿轮效率或标定关系、轮端电流到转矩映射、关节反馈量程、机械传动关系、四个零偏及正负号、轮距、IMU 安装姿态、允许姿态和有效关节行程。每个值标来源、单位、日期、负责人。仿真的符号、反馈增益、关节预载和限幅均不可直接上车。</li>
+<li>先做<strong>只计算不输出</strong>的控制版本。读取带时间戳的两轮、四关节、IMU、遥控、急停和电源。每周期记录数据年龄、上次合法值、错误计数和循环实耗。先关掉输出通路，回放正常和错误日志，检查轮速符号、弧度和角度、毫秒和秒、转子和轮端、转矩和电流的换算。</li>
+<li>板凳模式采用固定髋角目标、四髋受限保持和双轮平衡。没有气弹簧，确认静态负担、持续电流、温升和热降额。若达不到连续支撑要求，先调整机械支撑或构型，不能通过提高限幅硬撑。重新测俯仰平衡点和负载惯量。四髋不跑腿端虚拟力控制，关节失能时依赖机械支撑。若改用机械锁腿，应重测整车参数并另验模型。</li>
+<li>平衡控制的状态定义、速度目标斜坡、位移参考重置和俯仰基准必须一致。记录请求值、限幅值和实际反馈。参考点不能在暂停或失能中继续累加。校验控制周期、抖动、总线负荷和数据时延，把收发最坏情况纳入稳定性评估。v4 的 25 ms 逐项查询和每秒串口统计不适合作为实时控制源。</li>
+<li>明确状态转换。上电和复位先静默，验证反馈、姿态、遥控中位、急停释放、故障清除和参数有效后进入待命。必须出现新的人工解锁动作才能进入受限运行。异常时切断输出并锁定，恢复通信、重新插线、重启调试器、松开急停、扶正车身都不能单独触发重启。上次运行状态不得跨复位继承。</li>
+<li>用独立抓包和外部仪表核实安全状态。命令丢失后驱动是保持、滑行还是制动需要逐台测，不能把“主控不发帧”等同于已停止或失能。建立硬件动力切断和独立机械防坠。自启动风险未闭环前，禁止对运动程序带动力下载。原诊断工具仅接受两份诊断镜像，控制版换版与回退见 V4。</li>
+</ol>
+<h3>先把验收值填全</h3>
+<table>
+<thead>
+<tr>
+<th>事前确认</th>
+<th>判据如何取得</th>
+<th>需要留下的数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电流、力矩、温度、电压、功率</td>
+<td>对应铭牌和固件手册、驱动和线束连续额定、机械与热试验，取最严格限制并保留裕量</td>
+<td>每轴连续与短时上限、持续时间、降额点、停机点及恢复条件</td>
+</tr>
+<tr>
+<td>姿态和行程</td>
+<td>实测治具、干涉边界、机械限位、地面与保护架净空</td>
+<td>关节上下限、回差、允许俯仰与横滚、停止距离、最大速度</td>
+</tr>
+<tr>
+<td>时序和信号</td>
+<td>台架记录每个有效来源的实际间隔、抖动、丢包与陈旧数据测试</td>
+<td>各源超时、控制周期分布、连续异常与立即停机条件</td>
+</tr>
+<tr>
+<td>急停与故障响应</td>
+<td>独立记录触发时刻、输出消失、动力切断和机构停止时刻</td>
+<td>允许最大延迟、实际最差值、残余运动、锁定及复位证据</td>
+</tr>
+<tr>
+<td>运行性能</td>
+<td>负责人事前批准试验目标、负载、地面、时长与允许偏差</td>
+<td>原地漂移、俯仰峰值、停车距离、温升速率、稳定温度及重复次数</td>
+</tr>
+</tbody>
+</table>
+<p><strong>每项限值先写入“试验记录”，注明依据。</strong> 未指定的实车阈值不填零，不从演示抄数。只要一项保护无法说明由谁执行、最大允许值多少、触发后如何停下，就退回台架。</p>
+<h3>无动力故障注入矩阵</h3>
+<p>在主机回放、虚拟节点或隔离假负载上逐项制造故障，不在运行的车上拔线或推倒。每条都跑正常、触发、解除、再解锁四个阶段。统一要求是能定位具体原因、在批准时限内进入安全状态、恢复信号后仍锁定。</p>
+<table>
+<thead>
+<tr>
+<th>注入项</th>
+<th>至少检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冷启动、掉电恢复、主控复位、下载前后、调试暂停</td>
+<td>上电无非零驱动和自动使能，待发队列无残留，驱动自身超时与独立急停有效</td>
+</tr>
+<tr>
+<td>轮或关节任一路丢失、冻结、错 ID、乱序、越界、总线关闭</td>
+<td>识别失真和失联，不继续使用旧数据，不自动重新接管</td>
+</tr>
+<tr>
+<td>IMU 无效、计时异常、循环超期、遥控丢失</td>
+<td>故障有原因码，目标归于安全状态，关闭输出权限</td>
+</tr>
+<tr>
+<td>电压或温度越界、持续饱和、关节接近限位</td>
+<td>依照事前定义降额或锁停，保护不会被下一周期覆盖</td>
+</tr>
+<tr>
+<td>倾倒角超限、急停、急停释放、重新扶正</td>
+<td>停机锁定，不自行起身，解除故障后仍需新的人工解锁</td>
+</tr>
+<tr>
+<td>日志堵塞、SD 不在位、串口断开、上位机退出</td>
+<td>记录故障不能阻塞控制和急停，必要记录缺失则中止验收</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s9">09　逐轴台架确认</h2>
+<p><strong>仅在第 08 步签字、取得本阶段动作许可并有合格人员现场监护后执行。</strong> 先凭独立急停和支撑完成无动力演练。没有审批值就不通动力试转。实车电流、角度和增益须在本车测定并签字。</p>
+<ol>
+<li>每轮测试只留一个被测执行器具备运动条件，其余轴由机械支撑与动力隔离保证安全。入场前拍照、确认活动范围、装好防护罩，先验证无输出版本。记录轴号、固件哈希、配置、限值、停止方法和监护人。</li>
+<li>建议顺序为左轮、右轮、左前、左后、右前、右后。轮子在隔离台架上逐台核对指令正向、实际正向、速度反馈和转子换算。关节用有物理限位的单轴工装核对目标与实测角、初始目标衔接、正反方向、静态偏差和温升。每次试验先正常停止，再核对急停。载荷与行程由评审后的工装方案限定。</li>
+<li>确认哪一路动作、哪一路反馈随之变化、其余轴没有误动。测量符号和控制符号分别填表，方向异常就停止，离线改一处、回放后重做本轴，绝不在运动中试换符号。</li>
+<li>6 号最后核对。先确认辨识数据、冷启动、相位、链条和行程，再做同样的隔离验收。复装后按第 07 步复核基准，不拿电气辨识当机械设零。</li>
+<li>单轴全部签字后才能做受约束的四髋承力试验。车架有独立防坠，轮端动力隔离。核实保持姿态、各关节电流、误差、温升和断动力时支撑能力。达到限值、持续饱和、明显振动、异响、爬行、热失控或任何未预期运动立即中止。</li>
+</ol>
+<h2 id="s10">10　受约束的双轮平衡</h2>
+<ol>
+<li>先做无输出跟随。以正常传感器数据和有符号的小角度治具记录做回放，核实前倾时计算出的车轮纠偏方向能把轮轴移向倾倒一侧。核实两轮统一车体正向，不会误变成原地旋转。确认角速度反馈提供阻尼。错误时退回信号和坐标检查。</li>
+<li>轮子悬空只能检查方向，不能验证平衡。选择有足够牵引、能限制行程并独立承接整车的试验设施。设施不得把俯仰锁死或引入未建模的持续托举。确认操作区无人，急停监护在运动范围外，电池线路和限位不被拉扯。</li>
+<li>经批准后从规定起始姿态、零速度目标和受限工况开始。先观察是否能在不依赖保护架承重或撞限位的情况下稳定，记录漂移、俯仰偏差、轮速、关节误差、峰值和持续电流、输出占限比、循环时延。完全依赖工装撑住不能判平衡通过。</li>
+<li>初次出现自激、持续单向加速、轮速或电流顶限、偏航、髋角下沉或反馈丢失，立即按预案停机。先查方向、零偏、时延和饱和，再查负载模型与增益。每次只改一个可追踪参数，先回放、再仿真、后复测。没有合格基线不做扰动和行走测试。</li>
+<li>仅在受约束设施内按批准工况验证微小扰动恢复。用可量化工装，不靠人手推车。保留触发前后的同步数据。无持续震荡、未依赖防护架且所有指标在限内，再签字进入场地。</li>
+</ol>
+<h2 id="s11">11　低速场地与持续运行</h2>
+<ul>
+<li><strong>场地</strong>　封闭、平整、干燥、防滑，预留经审批的制动和防护距离。无旁人，独立急停在有效范围内，按本车质量布置防撞和防摔。确认动力电量、温度、机械紧固、起始姿态与台架验收状态一致。</li>
+<li><strong>工况顺序</strong>　静止平衡、低速直行、正常停车、低速倒行、停车、反向切换、重复启动停车。若当前控制版没有转向功能，不在此阶段加入转向。每段先记录起点、约束、目标与判据，结束后记录实走距离、停车距离、偏航、峰值俯仰、恢复时间和报警。</li>
+<li><strong>保持与热验证</strong>　按事先约定的时长与载荷记录环境温度、各电机及驱动温度、母线电压电流、髋角误差和持续饱和时间。无气弹簧时尤其关注静态关节热负担。到测试截止时间温度仍在上升只能报告该时长内的结果，不外推持续能力。</li>
+<li><strong>中止与复测</strong>　超限或有意外动作按预案切断动力并依靠工装防坠。保留失败数据、配置差异及修复版本。换轮径、换箱、加气弹簧、装上装、改接总线或换质量分布后，回到相应测量、建模与保护步骤。14 kg 结论不自动适用于完整车。</li>
+</ul>
+<h2 id="s12">12　停机、人工复位与最终签收</h2>
+<ol>
+<li>先用无动力故障注入复核倾倒锁停，再在经批准且能承接整车的专用工装上验证安全链。禁止为验收在场地故意摔车。故障发生后确认输入被拒绝，所有驱动进入评审确定的安全状态，原因和时间可追溯。不能仅凭一行“停机”文字判断实际输出。</li>
+<li>发生实际倾倒，先独立切断执行器动力并防止重新接通，确认无残余运动和坠落风险。用合适支撑和搬运工具扶正，检查链条相位、结构、线束、轮胎、编码器和电源。重新走静态和传感器检查。仅解除急停或恢复竖直都不能自动启动，必须重新授权并人工解锁。</li>
+<li>建议将冷启动、正常关机再开、故障解除后再开分别独立复测，轮数由现场验收方案事先签定。检查配置不丢、编号与方向不变、原点不漂、上电无输出。用独立分析仪和电流记录覆盖复位窗口，主控自身在复位期间不能给自己作证。</li>
+<li>逐项勾对 12 个阶段。每条都要有判据、实测、结论、复核人和证据号。说明未覆盖工况与使用边界。未通过项不能以“暂缓”代替完成。控制软件或关键机械改动后重做受影响项目。</li>
+<li>按“日期_车号_固件短哈希_工况_轮次”建目录，保留原始总线、传感器与电流日志、视频、照片、参数快照、失败记录、回退版本、二进制和源码、编译依赖、签字表。交付前由另一人从干净目录复核校验、重跑仿真、复现一条现场结论。只签收实际验证过的范围。</li>
+</ol>
+<p><strong>当前结论</strong>　板凳仿真可复现。六机改线后通信、实物对应、方向、零位、实车控制版台架验证、带载平衡与最终验收仍开放。接手人第一项实物任务是恢复主控连接，绝不能把这份规程当作整车已经通过的记录。</p>
+<h2 id="s13">附录 A　设计取舍与仿真复现</h2>
+<p><strong>控制范围</strong>　<a href="tools/mujoco/northstar/NorthstarBench.py">板凳源程序</a>读取<a href="tools/mujoco/northstar/arbatos_vehicle.json">车型参数</a>和<a href="tools/mujoco/northstar/northstar_scene.xml">场景</a>，使用 <code>tools/mujoco/reference</code> 下的装配逻辑。车辆配置还含 18 kg 整车和其他模式，板凳入口明确选择 14 kg 缺件底盘。只用 <code>NorthstarBench.py</code> 复现本方案。目录内其他驾驶、起身和强化学习程序是模型研究材料，可能需要原仓库额外依赖，不在本次板凳验收范围。</p>
+<ul>
+<li>拆掉两侧气弹簧的实体与闭链约束，不只把推力调为零，防止空滑杆限制行程。按 14 kg 总称重把模型差额并回车架、近似缩放惯量。实际重心和惯量需重新辨识。</li>
+<li>六个执行器在模型中的顺序为左侧两髋、左轮、右侧两髋、右轮。四髋使用索引 0、1、3、4，车轮为 2、5。模型轴符号为左侧 −1、右侧 +1。索引与实物前后关系要用装配图和现场读数确定。这些值不是现场标定结果。</li>
+<li>仿真初始时求一次静力平衡，后续用固定角度误差与速度阻尼保持髋角。仿真髋预载约为 10.21、−7.13、−10.22、7.13 N·m，角误差系数 280、速度阻尼 4、限幅 ±20 N·m。轮端才用 LQR。固定腿姿仍有髋输出，无气弹簧时尤其要看持续支撑能力。</li>
+<li>控制周期 3 ms。轮端状态依次为相对目标位移、速度误差、相对平衡点俯仰、俯仰角速度。按轮轴平移与俯仰投影惯量，离散化后取 Q 对角 2000、1000、3000、100，R 为 1。轮端增益约为 −33.09、−37.90、−107.73、−18.24，代码另有负反馈符号。转子力矩按总比换算，仿真未建立实车电池、损耗和热降额模型。</li>
+<li>仿真前后速度目标 ±0.35 m/s，斜坡 1 m/s²。机身竖直轴倾斜超过 40° 或相对俯仰超过 32° 触发停机锁定。F 用扰动力矩推倒，R 重置仿真状态。真实车辆的跌倒边界需结合防护和机构另定，绝不要为了复现实验在车上推倒。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>离线项目</th>
+<th>源码判定</th>
+<th>本次交接复测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原地 10 秒</td>
+<td>位移不超过 0.03 m、俯仰偏差不超过 1°，不触发停机</td>
+<td>0.009 m、0.19°</td>
+</tr>
+<tr>
+<td>前行与倒行各 2 秒、各停车 4 秒</td>
+<td>对应方向净位移至少 0.5 m，停车末速绝对值不超过 0.04 m/s</td>
+<td>行驶段 0.616 / 0.614 m，停车末速约 ±0.002 m/s</td>
+</tr>
+<tr>
+<td>轻推恢复 4 秒</td>
+<td>俯仰峰值在 1° 与 8° 之间，位移不超过 0.12 m，末态偏差不超过 0.5°</td>
+<td>2.62°、0.044 m</td>
+</tr>
+<tr>
+<td>倾倒、保持、人工复位、停机</td>
+<td>跌倒锁停，再给 W 仍为停机，R 后恢复，X 再停机</td>
+<td>通过。只代表软件仿真</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s14">附录 B　副板和串口</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>已测</th>
+<th>交接后的边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V2 两键</td>
+<td>PD14、PD15 各独立按下松开，约 156 ms，消抖 25 ms</td>
+<td>未绑定为整车急停。不要据此宣称有硬件急停</td>
+</tr>
+<tr>
+<td>蜂鸣器</td>
+<td>PB15 两段电平，现场听到两声</td>
+<td>警示音不能替代保护</td>
+</tr>
+<tr>
+<td>SD</td>
+<td>PC10、PC11、PC12、PE14 低速模拟通信，容量报告 62,531,305,472 字节，0 扇区两次读一致且校验通过</td>
+<td>没有测试高速 SPI3、文件系统、写入或掉电恢复。另取可写测试卡做日志验证，不能覆盖现有数据</td>
+</tr>
+<tr>
+<td>PCF8563</td>
+<td>PB8/PB9，7 位地址 0x51。装电池后应答，校准至北京时间，复读低压标志为 0，分钟正常进位</td>
+<td>未验证长时间断电保持。先记录断电前后时间、偏差与低压标志，不要自动校时覆盖现场证据</td>
+</tr>
+<tr>
+<td>UART1</td>
+<td>PA9 经 Horco 到电脑，115200 足够每秒统计。460800 曾连续 10 轮每次约 3 秒全部正确，有效约 46.15 kB/s</td>
+<td>500000 及更高出现丢字节。轻载能收到不代表可持续传输。仅测板到电脑，改速需两端匹配</td>
+</tr>
+</tbody>
+</table>
+<p><a href="local/diagnostics/v2-20261216-1700/%E5%89%AF%E6%9D%BF%E5%AE%9E%E6%B5%8B%E8%AE%B0%E5%BD%95.md">副板原测记录</a>　<a href="local/diagnostics/northstar/uart1-rate/%E4%B8%B2%E5%8F%A3%E6%B5%8B%E9%80%9F%E8%AE%B0%E5%BD%95.md">串口逐档记录</a>　<a href="local/diagnostics/northstar/can1-20261217/%E4%B8%8A%E8%BD%A6%E6%A3%80%E6%9F%A5%E8%AE%B0%E5%BD%95.md">主板全部记录</a></p>
+<p>副板历史脚本会临时改引脚和外设，测速程序会改变串口配置。它们依赖当时的台架条件，不在日常流程里。本车上不要直接重跑。v4 串口每秒只保留一组末帧与增量，不能替代实时全帧总线分析仪。</p>
+<h2 id="s15">附录 C　文件索引与复编</h2>
+<p><strong>常用入口</strong>　<code>NS.py</code> 只提供校验、离线仿真、串口接收、检查监听、读上次结果和单次查询。不带刷写选项。日志使用电脑本地时间写进 <code>现场记录</code>，同时保留板上毫秒时间。双击入口与下列参数一一对应。</p>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>NS.py 参数</th>
+<th>会接触什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 首次校验</td>
+<td>verify</td>
+<td>只读包内文件并记录结果，换电脑或怀疑文件变动时执行</td>
+</tr>
+<tr>
+<td>02 离线自检</td>
+<td>offline</td>
+<td>在电脑上运行模拟下载和板凳测试</td>
+</tr>
+<tr>
+<td>03 板凳演示</td>
+<td>demo</td>
+<td>打开本地仿真窗口，无硬件</td>
+</tr>
+<tr>
+<td>04 只收串口</td>
+<td>uart</td>
+<td>打开匹配探头的串口 5 秒，不发串口指令</td>
+</tr>
+<tr>
+<td>05 检查监听</td>
+<td>passive</td>
+<td>只检查镜像和运行状态，借助调试口，不要求下载</td>
+</tr>
+<tr>
+<td>06 读上次结果</td>
+<td>last</td>
+<td>只读 v4 结果缓存，不发 CAN</td>
+</tr>
+<tr>
+<td>仅命令行</td>
+<td>query-once</td>
+<td>见第 05 步，额外人工确认后才触发一轮</td>
+</tr>
+</tbody>
+</table>
+<p><strong>目录</strong>　下面以 <code>D</code> 代表相对目录 <code>local/diagnostics/northstar/can1-20261217</code>，不是磁盘名。</p>
+<ul>
+<li><a href="local/diagnostics/northstar/can1-20261217/main.c">诊断主程序</a>、<a href="local/diagnostics/northstar/can1-20261217/JointRead.h">固定报文表</a>、<code>app.overlay</code>、<code>prj.conf</code>、<code>Kconfig</code> 和 <code>CMakeLists.txt</code> 是同一个工程。接收端 PD0，发送端 PD1 常态上拉输入，查询期间临时切到 AF9，禁止硬件自动重发，退出先断开发送脚。参数请求白名单只覆盖四台的三项。<code>ReadMonitor.py</code> 读原始表，<code>ReadJoints.py</code> 读缓存或显式触发。当前读参版本的 JointWatch 为 <code>0x240003A8</code>、CanWatch 为 <code>0x24000428</code>。版本变化必须重新查符号与结构，不能直接沿用这些地址。</li>
+<li><code>boards/DmMc02H7</code> 保存主控板级定义。<code>local/build/northstar-can1-monitor/zephyr</code> 中是原始 v4 的 bin、hex、elf、map、设备树及配置，只作基线。<code>历史/构建参数</code> 的原始路径属于开发机。<code>资料/运行库版本.txt</code> 记录随包环境，<code>资料/Zephyr本机驱动差异.patch</code> 记录本机定制。</li>
+<li><code>资料/北极星原始记录</code> 来自 <a href="https://github.com/magixx259/Northstar/tree/34469b0ee4f154c23e40135de820f568cb717e04">Northstar 指定版本</a>。<code>资料/达妙8009</code> 有旧版手册、图纸及性能曲线。<code>资料/北极星URDF模型包.zip</code> 保留建模源包。<code>历史/早期表格</code> 仅用于追溯旧阶段。原表、历史脚本及旧文档中的地址、结论和相对链接只对当时的目录和硬件状态有效。</li>
+<li><code>历史/危险旧程序_仅供追溯_禁止上车.zip</code> 单独封存完整 1 MiB 原始镜像及校验记录，内层已改扩展名防误选。原程序曾有 <code>0x200</code> 和 <code>0x1FF</code> 非零指令排队。禁止用它回退。停用脚本和旧镜像带 <code>.archive</code> 后缀。测速构建也已隔离，不要当成 CAN 诊断版。</li>
+<li>ARBATOS 工作目录的 HEAD 是 <code>12394aa494e42aad1d301067377f0a2bf20998e3</code>。交接以本包文件为准，部分本地诊断材料不在 Git 里。归档覆盖本阶段工程、板凳演示和原始证据，未打入其他车型、仓库凭据、无关构建缓存、表格依赖目录或其他项目工作区。</li>
+</ul>
+<h3>复编与测试</h3>
+<p>从 NS14 根目录运行以下命令。第一次解压约 4 万个编译文件，建议预留 4 GB 可写空间，使用本地短路径。编译只生成 <code>rebuild/zephyr/zephyr.bin</code> 等新产物，不会替换原始版本或连接板子。</p>
+<pre><code class="language-powershell">.\runtime\python.exe -I -B -X utf8 .\Build.py
+</code></pre>
+<p>Zephyr 4.4.0，SDK 1.0.1，ARM GCC 14.3.0，CMake 4.3.3，Ninja，目标 <code>dm_mc02_h7 / stm32h723xx</code>，并行度 2。随包 <code>资料/仅复编时解压.zip</code> 是该目标用的裁剪环境，含 Zephyr、CMSIS、CMSIS 6、STM32H7、FatFs 和工具。<code>Build.py</code> 自动展开到 kit。不要手动把编译包解到运行目录根部。若路径超长或之前配置引用旧位置，把原始包解到新的短目录再试。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>用途</th>
+<th>字节数</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v3</td>
+<td>单纯监听和串口</td>
+<td>41,404</td>
+<td><code>cf4fc265a59310a428d3f6d0bef716d72833f4262ddf64d8fbf8183782aff57c</code></td>
+</tr>
+<tr>
+<td>v4</td>
+<td>现有诊断版，开机监听，允许一次读参</td>
+<td>42,780</td>
+<td><code>305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>交接时复编通过。</strong> 在本机使用包内环境重编，产物与 v4 存档逐字节一致。构建记录含可选 Dtc 未找到及串口控制台、PRINTK、断言的配置提示。以最终二进制比对结论为准。体积相同仍须核对摘要。换工具、库版本或源代码后，若不一致就停止安装，重新确认程序行为、符号和保护逻辑。</p>
+<p>有 Visual Studio C++ Build Tools 的电脑，可在 x64 Native Tools 终端另跑 <code>runtime\python.exe -I -B -X utf8 TestPackets.py</code>。它从本包 main.c 取真实读参逻辑，以假驱动覆盖开机静默、错误请求字、固定 12 帧、错误或重复回包、超时和监听恢复。这个选测需要本机 MSVC。交接包不装 Visual Studio。</p>
+<h3>下载与恢复边界</h3>
+<p><a href="local/diagnostics/northstar/can1-20261217/FlashMonitor.py">下载脚本</a>只认识本机探头和指定主板，v3、v4 使用固定文件摘要。现有主控如果就是 v4，查询和复查均无需烧录。只检查时从根目录执行下列命令。无 <code>--install</code> 不会下载。第一次换版验证在无执行器动力的台架完成，另用外部设备观察复位窗口及 5V。后续能否在动力在线时换版应按实测和现场风险评估决定。</p>
+<pre><code class="language-powershell">$diag = '.\local\diagnostics\northstar\can1-20261217'
+.\runtime\python.exe -I -B -X utf8 &quot;$diag\FlashMonitor.py&quot; --test
+.\runtime\python.exe -I -B -X utf8 &quot;$diag\FlashMonitor.py&quot;
+</code></pre>
+<ul>
+<li>仅在维护负责人批准变更、版本和防护均已确认后使用安装参数。默认目标是随包原始 v4，切回纯监听版时目标文件为 <code>$diag\monitor-v3-uart1.bin</code>，通过 <code>--image</code> 指定。先无安装参数预检，确认结果和目标，再由负责人在同一条命令末尾显式加 <code>--install</code>。禁止对普通控制固件、未知镜像或其他车辆套用。</li>
+<li>相同版本直接返回 UNCHANGED。换版时检查主控身份、镜像、轮速、其他活跃 ID、待发请求、5V 和发送脚，暂停内核后再复查，擦写第一个 128 KiB 扇区，校验通过才复位一次。若暂停后失败，不自动恢复运行。受控断动力，保留故障输出，交给维护人员通过独立恢复台架处理。不要盲目复位或恢复旧程序。</li>
+<li>最近一次 v4 实际安装使用此前的下载过程，擦除 859 ms，写入 848 ms，校验 76 ms。后续单次复位脚本已做模拟验证，未用实车换版验证。只监听和脚本检查不能保证硬件复位期间没有线路瞬态，PC15 在最后复位时仍可能短断。<a href="https://openocd.org/doc/html/General-Commands.html">OpenOCD 的复位与暂停说明</a>与<a href="https://www.st.com/resource/en/reference_manual/dm00603761.pdf">STM32H723 参考手册</a>可供核对。</li>
+</ul>
+<h2 id="s16">V1　接手实车工程，从哪一步开始</h2>
+<p><strong>已有可编译的 MC02 控制程序。</strong> 主手册第 03 至 06 步继续用 v4。第 07 步换成本工程的采样版。第 08 至 12 步使用同一份程序、不同参数文件。现在没有任何一份已经过实车验收的运动参数。不要把仿真数值写进实车模板。</p>
+<table>
+<thead>
+<tr>
+<th>主手册阶段</th>
+<th>构建模式</th>
+<th>能做什么，以及何时继续</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03 至 06</td>
+<td>v4 诊断</td>
+<td>确认改线后两轮和四髋所有 ID、控制模式、量程和一一对应。当前实物停在这里</td>
+</tr>
+<tr>
+<td>07</td>
+<td>0 observe 采样</td>
+<td>读取两轮、惯性传感器和遥控。按键确认后轮询关节状态，不会使能或发控制帧。完成方向、角度、供电和输入检查</td>
+</tr>
+<tr>
+<td>08</td>
+<td>3 preview 只算</td>
+<td>按实车输入走解锁和计算，物理总线上至多有关节状态请求。检查输出符号与单位。完成独立故障试验</td>
+</tr>
+<tr>
+<td>09</td>
+<td>1 axis 单轴</td>
+<td>单轮电流或单髋力矩斜坡，限时后锁停。六个独立版本逐轴验证，修改输出符号后重做只算检查</td>
+</tr>
+<tr>
+<td>09</td>
+<td>2 support 承力</td>
+<td>只给四髋定角保持，轮端不发控制，测静载和温升。机械可靠锁腿路线跳过本项</td>
+</tr>
+<tr>
+<td>10 至 12</td>
+<td>4 balance 平衡</td>
+<td>从原地开始，先把允许速度、转向和转向增益设为零。通过后另建低速版本。按主手册验收与留档</td>
+</tr>
+</tbody>
+</table>
+<h3>先在电脑上核对</h3>
+<ol>
+<li>在可写短目录解压。完成 01、02 后双击 <code>07_离线实车控制测试.cmd</code>。应看到 36 组控制测试、5 组无效参数拒绝、4 个动力学工况通过。查看<a href="%E8%B5%84%E6%96%99/%E5%AE%9E%E8%BD%A6%E7%89%88%E7%A6%BB%E7%BA%BF%E7%BB%93%E6%9E%9C.txt">实车版离线结果</a>和<a href="%E8%B5%84%E6%96%99/%E5%AE%9E%E8%BD%A6%E7%89%88%E7%BC%96%E8%AF%91%E7%BB%93%E6%9E%9C.txt">实车版编译结果</a>。</li>
+<li><code>08_编译只读采样版.cmd</code> 会使用包内工具。无参数总是构建 observe，不下载。第一次会解压工具链。预编译采样镜像在 <code>firmware/observe/zephyr/zephyr.bin</code>。切换目录后不要沿用旧目录里的编译缓存，可使用 V4 的独立工作目录选项。</li>
+<li><a href="projects/NORTHSTAR-M/main.c">入口</a>负责 3 ms 循环和日志，<a href="projects/NORTHSTAR-M/Ports.c">板级驱动</a>负责按键、通信、姿态和看门狗，<a href="projects/NORTHSTAR-M/Control.c">控制和报文</a>负责许可、保持、平衡和停机，<a href="projects/NORTHSTAR-M/Profile.py">参数规则</a>负责构建前检查。仿真测试加载同源 C 算法，测试库不链接到主控。</li>
+</ol>
+<h2 id="s17">V2　接线、采样和开机状态</h2>
+<ol>
+<li>仍按主手册隔离、固定、拍照、核对线序。六机都走 CAN1，1 Mbit/s 经典标准帧。PD0 接收、PD1 发送。CAN2 与 CAN3 关闭。两轮固定 1、2，四髋固定 3 至 6，按左前、左后、右前、右后排列。C620 同组 3、4 号槽始终写零，不接其他电调。不能混接第二控制源。换线、分总线或换 ID 要重做工程适配。</li>
+<li>PC15 在程序初始化时置高。主板启动和下载期间仍可能短断，独立测量外供 5V。检查默认 TX 电平和收发器使能，核实动力重启、暂停与主控断电时的行为。PA9 到 Horco RX，共地，115200、8N1。UART1 没有控制入口。</li>
+<li>ELRS 接收机选择标准非反相 CRSF 串口输出，TX 接 MC02 的 UART5 RX（PD2），共地。核对接收机供电和接口电平、板载反相电路，确保 PD2 收到 420000、8N1 正常极性信号。本版单向接收，无回传。失联选停止通道输出，禁止保持上次值。须同时看到 0x16 通道与 0x14 链路统计。按<a href="https://www.expresslrs.org/quick-start/receivers/wiring-up/">接收机接线说明</a>和<a href="https://github.com/tbs-fpv/tbs-crsf-spec/blob/main/crsf.md">CRSF 帧格式</a>核对。</li>
+<li><strong>运动版额外要求</strong>　P11 的 PA0 配成上拉输入，不再输出舵机信号。设计为独立急停及电源保护系统的无源许可触点，全部正常才把 PA0 与板地接通，开路为禁止。由电气负责人核对板次、引脚、电平、隔离和断线行为。不可给 PA0 加外部电压或用固定短接代替保护。急停须另有直接切断危险动力的回路。这里仅读取许可，未测主电池电压或功率，越界保护和记录需要外部装置。</li>
+<li>按 V4 换采样版。静置约 3 秒，运行 <code>09_只收实车串口.cmd</code>。确认标识、mode=0、state=0、bus=1、imu=1。独立监听总线确认开机无发送，5V 符合预期。若只有 INIT FAILED，检查供电、两颗传感器片选、SPI2、UART5、CAN1 与看门狗配置，禁止继续解锁。</li>
+<li>获准读状态后，用主板 PA15 键，先松开、按满一秒再松开。进入 state=1，主动髋配置每 3 ms 轮询一台，四台约 12 ms 一轮。请求为 0x7FF 的 0xCC 状态读取。只在核准本型号支持后使用。再按键停止并锁定。不是副板的两颗按键。机械锁腿配置不查询髋。采样期间也要独立确认四髋未使能。</li>
+</ol>
+<h2 id="s18">V3　把现场读数换成参数</h2>
+<p><strong>另存<a href="%E5%AE%9E%E8%BD%A6%E5%8F%82%E6%95%B0%E6%A8%A1%E6%9D%BF.json">实车参数模板</a>，保留字段名。</strong> 空值是 null，不用零顶替。数组顺序遵循 V2。每个版本用一份 JSON、复核人 review、证据索引 evidence。数值用十进制，角度用 rad，时间用秒，带 Ms 后缀的用毫秒。构建检查只能排除部分输入错误，不能确定机械和电气安全值。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>物理意义</th>
+<th>测量或填写方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>radio、map</td>
+<td>固定 CRSF，传感器到车体的右手坐标变换</td>
+<td>map 按车体前、左、上填写来自传感器的带符号轴编号。1、2、3 为 X、Y、Z。默认仅供辨认。逐轴验证重力、前倾和转动符号，不把支架歪斜当零偏</td>
+</tr>
+<tr>
+<td>activeHips</td>
+<td>本车设 true，四髋主动定角</td>
+<td>false 仅供隔离单轮或另行验证的机械锁腿配置，禁止本车用它直接做平衡。主动路线须复核四台 MIT 量程为 12.5、45、54</td>
+</tr>
+<tr>
+<td>motor 的 feedback、output</td>
+<td>各自为 +1 或 −1</td>
+<td>正向无动力移动时观测原始读数方向。另按台架审查确定初始指令方向，用 V6 单轴结果最终确认。两轮车体正向均向前</td>
+</tr>
+<tr>
+<td>limit、measuredMax</td>
+<td>指令绝对上限、反馈停机值</td>
+<td>两轮用 A，髋用电机输出轴 N·m。限值须考虑持续额定、热、驱动和结构裕量。轮反馈按 16384 对应 20 A 换算，先用独立测量复核本批次反馈比例。54 是协议满量程</td>
+</tr>
+<tr>
+<td>speedMax、temperature</td>
+<td>速度绝对值与温度停机值</td>
+<td>轮用车轮 rad/s，髋用电机输出轴 rad/s。温度用摄氏度。髋取两个温度中较高者。当前采用硬停阈值，保守限幅应已考虑热降额</td>
+</tr>
+<tr>
+<td>hip 的 zero、scale</td>
+<td>电机原始零偏，关节角变化与电机输出轴角变化之比的绝对值</td>
+<td>q = feedback × scale × (raw − zero)。在已知 q_ref 治具读 raw_ref，zero = raw_ref − q_ref / (feedback × scale)。减速箱之后若还存在链传动须实测 scale</td>
+</tr>
+<tr>
+<td>min、max、hold、tolerance</td>
+<td>关节坐标的两端安全边界、保持角和最大允许偏差</td>
+<td>从硬限位向内留足停止裕量。hold 在两端之间，起始姿态已接近 hold。仅支持工作行程不跨编码回绕，链条相位不明先处理机械装配</td>
+</tr>
+<tr>
+<td>bias、kp、kd</td>
+<td>关节侧静态补偿、角误差系数、速度阻尼</td>
+<td>单位依次为 N·m、N·m/rad、N·m·s/rad。由独立承力和受限台架测定。保持时按 scale 折算回电机轴，最终乘 output。力矩控制存在量化和损耗，保留裕量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s19">V4　按阶段编译、安装与回退</h2>
+<p><strong>从 NS14 根目录打开 PowerShell。</strong> 以下先生成第一份现场副本。后续各轴、每种模式、每次改参都用新编号。系统盘短路径可减小工具链路径过长的概率。</p>
+<pre><code class="language-powershell">$py = '.\runtime\python.exe'
+$job = '.\现场记录\试验01'
+New-Item -ItemType Directory -Path $job -ErrorAction Stop
+Copy-Item -LiteralPath '.\实车参数模板.json' -Destination &quot;$job\car.json&quot;
+</code></pre>
+<ol>
+<li>在副本里按 V3、V5、V6 填写参数。默认 observe，仅核准 radio、map 和 activeHips。执行下列命令。失败即停，按报错核查。新目录第一次解压工具，后面增量构建。若工程换过路径，另建短目录，同时给 BuildVehicle.py 加 <code>--work D:\NSwork</code>，下方 vehicleBuild 路径随之改到 D:\NSwork。</li>
+</ol>
+<pre><code class="language-powershell">&amp; $py -I -B -X utf8 .\BuildVehicle.py --profile &quot;$job\car.json&quot;
+if ($LASTEXITCODE) { throw '构建失败' }
+New-Item -ItemType Directory -Path &quot;$job\zephyr&quot; -ErrorAction Stop
+Copy-Item .\vehicleBuild\release.json,.\vehicleBuild\VehicleProfile.h $job
+Copy-Item .\vehicleBuild\zephyr\zephyr.bin,.\vehicleBuild\zephyr\zephyr.elf &quot;$job\zephyr&quot;
+</code></pre>
+<ol start="2">
+<li>保留每次归档，逐项审核 release.json、源代码版本和 SHA256 文件摘要。首次由 v4 换到随包采样版时按下列方式检查。若采用自编版，把目标改成 <code>$job</code>。以后 current 改为当前板上镜像的归档目录，target 用新目录。回退则用当前归档作为 current，target 写 v4。只做文件检查时不连板。</li>
+</ol>
+<pre><code class="language-powershell">$from = 'v4'
+$to = '.\firmware\observe'
+&amp; $py -I -B -X utf8 .\InstallVehicle.py --current $from --target $to
+</code></pre>
+<ol start="3">
+<li><strong>下列步骤会重启并擦写，限现场维护人员完成安全确认后使用。</strong> 车架独立承力，切断全部执行器动力并验证、主控独立供电，停掉调试和串口工具，确认主板与探头编号。保持隔离直到复核完成。对照已批准版本手动输入目标行末的 64 位摘要，按提示二次确认。不要使用旧诊断下载器给控制版换版。</li>
+</ol>
+<pre><code class="language-powershell">$sig = Read-Host '核对后输入目标 SHA256'
+&amp; $py -I -B -X utf8 .\InstallVehicle.py --current $from --target $to --install $sig --isolated
+</code></pre>
+<ol start="4">
+<li>专用安装器固定原 Horco 和板号，先复位暂停并核对原镜像，再擦写首扇区，写后比对成功才复位运行。首次上板另用分析仪检查静默、复位、5V 与日志标签。失败不接通动力，不盲目复位，保留错误交由恢复台架处理。此工具仅完成离线文件测试，未经实物换版验证。</li>
+</ol>
+<h2 id="s20">V5　平衡、时序和保护参数</h2>
+<ol>
+<li>共同项包括 <code>duration</code> 运行截止时间、<code>ramp</code> 初始斜坡时长、<code>saturation</code> 连续顶限停机时间。duration 从启动斜坡算起，须大于 ramp。到期直接锁停，试验架须能承担失能后的车身重量。按可承受的最短时长确定热和承力边界。单轴另受 1 秒软件上限约束，这不是建议持续时间。</li>
+<li>用标定治具确定 <code>trim</code> 静态平衡俯仰，正方向为车头向下。<code>maxPitch</code> 是相对 trim 的停机界，<code>maxRoll</code> 是相对零横滚的停机界，<code>armTilt</code> 是更小的准入偏差。<code>rcMs、wheelMs、hipMs</code> 是最近有效帧最大年龄。先测原始分布和最长间隔，再按安全停止预算设定。闭环周期 3 ms，运动配置周期超出 2 至 4 ms 触发锁停。100 ms 硬件看门狗只覆盖部分死机故障。</li>
+<li><code>radius</code> 填带载有效轮半径，单位 m，可测滚行多圈的总距离再除以圈数和 2π。总减速比固定 268/17，转子 rpm 乘 2π/60 再除以总比。<code>wheelNmPerAmp</code> 填两侧独立测得的每安培轮端力矩，单位 N·m/A。用标定力臂、测力计和实际电流交叉核对，同一传动比不可乘第二遍。</li>
+<li><code>gain</code> 为四项有符号反馈增益。位移误差对实际车速减斜坡目标积分，车速取半径乘两侧同向轮速均值加俯仰角速度之和。其后为速度误差、俯仰偏差、俯仰角速度。每轮力矩等于这四项与增益内积取负。斜坡期间先保持髋，进入 Run 才开始平衡，不能指望车在斜坡期间自稳。</li>
+<li><code>forward、turn</code> 为遥控通道的正负号。<code>maxSpeed</code> 用 m/s，<code>accel</code> 用 m/s²，<code>maxYaw</code> 用 rad/s，<code>yawGain</code> 用 N·m·s/rad。正偏航命令右轮增加、左轮减少。<code>maxError</code> 为允许的位置跟踪误差 m。不能代替场地边界。初期 maxSpeed、maxYaw、yawGain 均为 0，只有另行验证过才使用相应功能。</li>
+<li><a href="WheelGain.py">增益计算工具</a>只打印候选值。运行 <code>.\runtime\python.exe -I -B .\WheelGain.py --help</code>。mass 是含轮总质量 kg，height 是整车重心到轮轴竖直高度 m。mxx、mxt、mtt 为投影到轮轴位移与俯仰的对称等效惯量矩阵三个独立元素，单位 kg、kg·m、kg·m²。按附录 A 和仿真 wheel_gain 投影已修正质量、转子惯量和姿态的模型。q 填四项正权重，r 填输入正权重。仅检查 3 ms 线性模型极点，需另验延迟、间隙、饱和与实测回放。</li>
+</ol>
+<h2 id="s21">V6　每轮试验怎么执行</h2>
+<h3>准备各模式的独立配置</h3>
+<ul>
+<li>observe 只读。主动髋版核对四个关节状态和温度。机械锁腿版保持髋动力隔离。不接受公式换算前从零读数推断已经对正。按第 07 步三次回治具验收。</li>
+<li>preview 和 balance 均填 V5 全部字段、实际使用的 motor 与 hip。除 axis 外 <code>axis、pulse</code> 留 null。preview 没有电机输出，但要按完整控制条件测试。假负载输入先验证正负角、轮速、停机和解锁。若为主动髋，预览时驱动保持失能，不能依靠预览承重。</li>
+<li>axis 的 <code>axis</code> 按 1 至 6 选一台。轮子 activeHips=false，仅填对应 motor。关节用 true，填该 motor 和对应 hip 的 zero、scale、min、max。<code>pulse</code> 是带符号的逻辑电流 A 或力矩 N·m，绝对值必须小于 limit。输出乘 output，从零爬升到 pulse，保持至停机。其余执行器动力独立隔离。单轮仍发 0x200 整组帧，其他槽为零。只隔离机械负载不能代替电气隔离。</li>
+<li>support 使用 activeHips=true，填四髋的 motor 和 hip，轮端动力隔离。驱动保持前要在已测目标附近。从捕获角过渡到 hold，偏置随斜坡加入。髋指令采用 MIT 纯力矩，驱动内部位置、速度增益为零。主控计算静态偏置加角误差纠正、减速度阻尼。有掉电塌腿风险，试验架全程承接。</li>
+</ul>
+<h3>确认版本，再由现场负责人执行</h3>
+<ol>
+<li>串口核对模式、参数标识，独立急停、动力许可和外部电压保护先在无动力台架逐项验证。遥控 CH1 转向、CH2 前后，均须回中。A 为 CH5/AUX1，B 为 CH6/AUX2，用两个独立开关，低位约 1000 μs，高位约 2000 μs。参考 <a href="https://www.expresslrs.org/software/switch-config/">ELRS 开关配置</a>。用日志认清 A/B 实际位置，1 高档、2 低档、3 中档。禁止凭左右外观猜。</li>
+<li>两开关都放到 2，摇杆中立。按 V2 本机按键确认，人员撤出危险区。确认许可、静止、驱动状态和数据新鲜。持续满足约 1 秒进入 state=2。8 秒内在中立下先把 A 到 1，确认 state=3，再把 B 到 1。<strong>最后一步会使运动版进入输出流程。</strong> 操作前必须具备 V1 对应阶段许可。开机即双高不能解锁。</li>
+<li>主动髋确认已使能后才进入斜坡。双高须保持。斜坡中摇杆须中立。单轴、承力全程须中立。平衡须等 state=6 且试验架确保能承接。超时不抢救，回到隔离和复核流程。</li>
+<li>正常停车先使行驶目标回零，确认停止并由工装承接，任一开关离开 1 即锁停。紧急情况直接使用独立急停。倾倒、异常、停机后一律先隔离动力再人工扶正。没有软件复位解锁指令。排故后重新上电并从本机确认开始。按第 10 至 12 步留证、复验、签字。</li>
+</ol>
+<h2 id="s22">V7　看日志和查故障</h2>
+<p><code>09_只收实车串口.cmd</code> 默认收 30 秒。或在包根目录执行 <code>.\runtime\python.exe -I -B -X utf8 .\VehicleLog.py --seconds 120</code>。使用其他适配器可加 <code>--port COM号</code>。输出在现场记录的新目录。用 <code>--replay 原始文件路径</code> 可重新解析已保存的 UART 文本。04、05、06 是 v4 专用，不能拿它们判本版故障。</p>
+<ul>
+<li>NS14 后为配置摘要前 12 位。<code>t</code> 是开机毫秒。<code>state</code> 依次为 0 静默、1 前置检查或采样、2 等 A、3 等 B、4 等髋使能回报、5 斜坡、6 运行或预览、7 锁停。检查阶段的 fault 是当前不满足的条件，锁停后保留首个原因。</li>
+<li><code>key、permit、bus、imu</code> 为按下、外部许可、总线正常、姿态有效。pitch、roll 单位毫弧度，rate、yaw 为毫弧度每秒。rc 依次为有效帧标记、A、B、前后及转向千分值、通道帧龄 ms、上行链路质量百分比、链路统计年龄 ms。通道帧的有效标记不保证新鲜。</li>
+<li><code>dt、worst</code> 为本次周期间隔和开机以来循环主要计算及收发最大耗时，单位微秒。lost 为日志快照丢失数。串口约 10 Hz，不能证明每个 3 ms 周期都合格。保留独立总线抓包、示波器、功率和热测量。</li>
+<li>M1 至 M6 依次为有效、帧龄 ms、驱动状态、位置、速度、反馈负载、温度、转子温度、请求量、限幅值。后两项是计算值，预览版也会显示。轮位置除 1000 得转子码，髋位置除 1000 得原始 rad。速度除 1000 得轮端或关节电机轴 rad/s。负载和指令除 1000 得 A 或 N·m。轮的状态、转子温度栏不用。髋状态 0 失能、1 使能，其他值按对应手册核对。valid=0 一律视为未知。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>原因码</th>
+<th>先查哪里</th>
+<th>恢复条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 / 2 / 3</td>
+<td>按键或开关退出、遥控失效、PA0 许可断开</td>
+<td>关机演练失联，检查 420000 波特率、两路开关和独立保护触点</td>
+</tr>
+<tr>
+<td>4 / 5 / 6</td>
+<td>总线异常、周期违规、姿态无效</td>
+<td>保留抓包，查冲突、时序、传感器和上电静置。禁止靠放宽阈值通过</td>
+</tr>
+<tr>
+<td>7 / 8 / 9</td>
+<td>反馈过期、驱动状态异常、温度越界</td>
+<td>逐机核对 ID 与状态，核查承力、散热及采样周期</td>
+</tr>
+<tr>
+<td>10 / 11 / 12</td>
+<td>姿态、关节行程或跟踪误差、轴速度超限</td>
+<td>回到治具核符号、相位、静态平衡点、单位与轮端增益</td>
+</tr>
+<tr>
+<td>13 / 14 / 15 / 16</td>
+<td>负载或饱和、试验到期、数据无效、发送失败</td>
+<td>确认动力已切断。查驱动反馈、限值、原始波形和待发队列。锁定后不能靠信号恢复重启</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s23">V8　实车版必须补完的验证</h2>
+<h3>第一次动作之前</h3>
+<ol>
+<li>对照板号、参数文件和编译摘要。先用假负载或总线节点模拟器，逐条验证主手册第 08 步矩阵。启动不接通 PD1，PA15 确认前不发请求。观察版、预览版只允许状态查询。实物按键、串口电平、CAN 负荷、惯性传感器数据就绪、时基和外部动力切断均未在本轮实测。</li>
+<li>发射机开关依次低低、高低、高高。检查顺序颠倒不能启动，开机保持高也不能启动。通道采用 0xC8 地址、0x16 的 16 路打包帧，控制通道范围 172 至 1811，中位约 992。链路质量为零、统计超过 500 ms、控制帧超过 rcMs、坏校验或串口溢出都应阻断运行。分别验证发射机关机、接收机断电和急停。保持旧有效帧或伪造新帧不能靠接收时间可靠识别，必须验证真实失效行为。</li>
+<li>使能前须确认髋驱动失能、位置接近已审核姿态。CAN 抓包应可见选中髋一次使能，30 ms 内等待状态 1。无使能确认不进入力矩输出。正常锁停尝试三轮轮端零电流与选中髋失能。发帧超时会断开发送脚并取消排队，断线时不保证停机命令送达。要独立验证驱动命令看门狗、危险动力切断和防坠。</li>
+<li>机械验证必须覆盖真实额载、关节连续支撑电流和热平衡。承力依赖外部支撑、过温、抖动、状态反馈不稳定时都不得进入轮端平衡。关节模式、反馈范围、控制符号未经逐台验证前禁止直接试跑。</li>
+</ol>
+<h3>已验证的范围</h3>
+<ul>
+<li>同源主机测试使用<a href="TestVehicle.py">测试入口</a>和<a href="projects/NORTHSTAR-M/tests/VehicleTest.c">测试适配代码</a>。仿真按当前 14 kg 无气弹簧模型，在已进入运行状态后调用 C 控制器。模拟原地、前进停车、受推、倾倒与人工复位姿态。它不包含真实无线链路、电流环、原始传感器噪声或启动承力转换。不能把虚拟关节系数作为实测参数。</li>
+<li>姿态算法以 BMI088 加速度与陀螺仪互补融合，开机需要连续 700 组静止样本。按<a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi088-ds001.pdf">传感器资料</a>核对芯片、量程和安装。未实现完整六面标定、器件自检或温漂补偿。长时间偏置和大加速度误差要在台架量化。</li>
+<li>只在 V1 至 V8 和第 12 步都有证据后封版。交付归档必须带实车的 release.json、原参数、bin、elf、全套原始日志、故障复测记录、验收表和回退镜像。当前交接不等于现场签字。</li>
+</ul>
+</section></main>
+<script>const hs=[...document.querySelectorAll('h2')],nav=[...document.querySelectorAll('aside a')];function select(){let i=hs.reduce((n,h,j)=>h.getBoundingClientRect().top<110?j:n,0);nav.forEach((e,k)=>e.classList.toggle('now',k===i))}window.addEventListener('scroll',select,{passive:true});select()</script></body></html>

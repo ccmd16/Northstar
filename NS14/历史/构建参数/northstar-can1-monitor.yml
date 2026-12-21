@@ -1,0 +1,51 @@
+cmake:
+  application:
+    configuration-dir: 'D:/ARBATOS/local/diagnostics/northstar/can1-20261217'
+    source-dir: 'D:/ARBATOS/local/diagnostics/northstar/can1-20261217'
+  board:
+    name: 'dm_mc02_h7'
+    path:
+     - 'D:/ARBATOS/boards/DmMc02H7/zephyr'
+    qualifiers: 'stm32h723xx'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/bindings'
+    files:
+     - 'D:/ARBATOS/boards/DmMc02H7/zephyr/dm_mc02_h7.dts'
+     - 'D:/ARBATOS/local/diagnostics/northstar/can1-20261217/app.overlay'
+    include-dirs:
+     - 'D:/ARBATOS/local/cache/zephyrproject/modules/hal/stm32/dts'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/include'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/include/zephyr'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/common'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/vendor'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/rx'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/x86'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/xtensa'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/sparc'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/riscv'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/posix'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/arm64'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/arm'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/arc'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts'
+    user-files:
+     - 'D:/ARBATOS/local/diagnostics/northstar/can1-20261217/app.overlay'
+  kconfig:
+    files:
+     - 'D:/ARBATOS/boards/DmMc02H7/zephyr/dm_mc02_h7_defconfig'
+     - 'D:/ARBATOS/local/diagnostics/northstar/can1-20261217/prj.conf'
+    user-files:
+     - 'D:/ARBATOS/local/diagnostics/northstar/can1-20261217/prj.conf'
+  toolchain:
+    name: 'zephyr'
+    path: 'D:/ARBATOS/local/cache/zephyr-sdk'
+  zephyr:
+    version: '4.4.0'
+    zephyr-base: 'D:/ARBATOS/local/cache/zephyrproject/zephyr'
+version: '0.1.0'
+west:
+  command: 'D:\ARBATOS\local\cache\zephyrproject\.venv\Lib\site-packages\west\__main__.py build -s local/diagnostics/northstar/can1-20261217 -d local/build/northstar-can1-monitor -b dm_mc02_h7 -p never -- -DDTC_OVERLAY_FILE=D:/ARBATOS/local/diagnostics/northstar/can1-20261217/app.overlay -DZephyr-sdk_DIR=D:/ARBATOS/local/cache/zephyr-sdk/cmake -DCMAKE_MAKE_PROGRAM=D:/ARBATOS/local/cache/zephyrproject/.venv/Scripts/ninja.exe'
+  topdir: 'D:\ARBATOS\local\cache\zephyrproject'
+  version: '1.5.0'

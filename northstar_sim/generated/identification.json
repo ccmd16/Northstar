@@ -1,0 +1,48 @@
+{
+  "fit": {
+    "reader": {
+      "valid": 300,
+      "skipped_bytes": 0,
+      "crc_errors": 0,
+      "missing": 0,
+      "trailing": 0
+    },
+    "windows": 1,
+    "target_mm": [
+      200
+    ]
+  },
+  "holdout": {
+    "reader": {
+      "valid": 300,
+      "skipped_bytes": 0,
+      "crc_errors": 0,
+      "missing": 0,
+      "trailing": 0
+    },
+    "windows": 1,
+    "target_mm": [
+      215
+    ]
+  },
+  "equivalent_left_right_n": [
+    285.1622916729965,
+    315.1852396912032
+  ],
+  "holdout_nominal_rmse_nm": [
+    0.6068937917727316,
+    0.6430637463325359
+  ],
+  "holdout_fitted_rmse_nm": [
+    0.0013939157388001247,
+    0.0016588733890236672
+  ],
+  "interpretation": "Command-equivalent force only. Unmodelled friction, external loads and torque scale can bias it.",
+  "physical_parameters_updated": false,
+  "simulated_data_only": true,
+  "truth_left_right_n": [
+    285,
+    315
+  ],
+  "crc_gap_test": true
+}

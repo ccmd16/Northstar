@@ -1,0 +1,5 @@
+北极星 URDF 模型包
+
+将 northstar.urdf 和 meshes 文件夹放在同一目录中，再用支持 URDF 的程序打开 northstar.urdf。
+
+本包包含 northstar.urdf 直接引用的所有 OBJ 网格。该 URDF 的网格路径采用相对路径 meshes/文件名。

@@ -1,0 +1,4 @@
+src/ns_can.c:10:5:ns_map_valid	20	static
+src/ns_can.c:44:5:ns_receive	32	static
+src/ns_can.c:78:10:ns_feedback_input	32	static
+src/ns_can.c:103:5:ns_pack	160	static

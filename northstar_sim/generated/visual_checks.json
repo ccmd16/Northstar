@@ -1,0 +1,45 @@
+{
+  "source_unmatched": [
+    "guide_middle_09",
+    "guide_middle_10",
+    "guide_middle_11",
+    "guide_middle_12",
+    "guide_middle_13",
+    "guide_middle_14",
+    "guide_middle_15",
+    "guide_middle_16",
+    "guide_inner_09",
+    "guide_inner_10",
+    "guide_inner_11",
+    "guide_inner_12",
+    "guide_inner_13",
+    "guide_inner_14",
+    "guide_inner_15",
+    "guide_inner_16"
+  ],
+  "guide_count": 38,
+  "mirrored_plates": 3,
+  "schematic_axles": 20,
+  "schematic_case_spacers": 2,
+  "poses": [
+    {
+      "length_mm": 170.0,
+      "pitch_rad": -0.16,
+      "missing": [],
+      "max_axis_offset_mm": 0.0004018578219364662
+    },
+    {
+      "length_mm": 200.0,
+      "pitch_rad": 0.0,
+      "missing": [],
+      "max_axis_offset_mm": 0.00040185782187498055
+    },
+    {
+      "length_mm": 260.0,
+      "pitch_rad": 0.16,
+      "missing": [],
+      "max_axis_offset_mm": 0.00040185782193907305
+    }
+  ],
+  "physics_unchanged": true
+}

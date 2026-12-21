@@ -1,0 +1,4 @@
+/* 串口测试期间不启用任何一路 CAN，PD1 保持上拉输入。 */
+&fdcan1 { status = "disabled"; };
+&fdcan2 { status = "disabled"; };
+&fdcan3 { status = "disabled"; };

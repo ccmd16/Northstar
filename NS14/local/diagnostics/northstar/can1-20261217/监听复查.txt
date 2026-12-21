@@ -1,0 +1,8 @@
+time 2026-12-17T01:22:39.580242 probe 486655686421
+DP 0x6ba02477
+DBG 0x10016483 CPUID 0x411fc272 DHCSR 0x1010001
+CCCR 0x20 PD0/PD1 mode,pull,af 0x2 0x5 0x9 TX pending/sent [(0, 0), (0, 0), (0, 0)] other CCCR [1, 1] IR 0x0
+status 0x4e533031 init 0 ready 1 uptime 115915 count 0 ids 0 overflow,rxErr,overrun [0, 0, 0]
+CCCR 0x20 PD0/PD1 mode,pull,af 0x2 0x5 0x9 TX pending/sent [(0, 0), (0, 0), (0, 0)] other CCCR [1, 1] IR 0x0
+status 0x4e533031 init 0 ready 1 uptime 117617 count 0 ids 0 overflow,rxErr,overrun [0, 0, 0]
+PASS

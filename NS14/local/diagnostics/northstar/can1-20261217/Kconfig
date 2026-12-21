@@ -1,0 +1,6 @@
+mainmenu "MC02 CAN1 receive only"
+config OBSERVE_AWAKE
+    bool
+    default y
+    select ARM_ON_ENTER_CPU_IDLE_HOOK
+source "Kconfig.zephyr"

@@ -1,0 +1,8 @@
+{
+  "chip_hash": "7cecee2373c5a90e8dcfe223ac0ef0c7804d5e2f24585c83f7554d266de0dae0",
+  "backup_sha256": "7135c332fab1f14f53b310d8ca8249c1f71b2d6a8454de676ec60a88dbdd8ec5",
+  "firmware_sha256": "d3f213b6bce289ff5b5a66ae85f7e7067c7beda061a37e0aefacc9403214997b",
+  "bytes": 40616,
+  "first_sector_verified": true,
+  "calibration_unchanged": true
+}

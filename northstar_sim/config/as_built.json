@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-13",
+  "scope": "Northstar. Simulation and identification only. No bus addresses or actuation permission.",
+  "reported": {
+    "board": "MC02", "wheel_esc": "DJI C620", "wheel_motor": "M3508",
+    "wheel_reducer": "non-stock", "hip_motor": "8009P", "hips_per_side": 2,
+    "gas_rated_n": 300,
+    "moving_g_per_side": 3140.5,
+    "with_connectors_g_per_side": 3650,
+    "moving_includes": "单侧腿转动部分，先前说明含电机、电调、气弹簧。具体活动件分配未逐一称量。",
+    "other_readings_g": {"esc":36.9,"chain":112,"rear_sprocket":54.7,"front_sprocket":31.7,"hip":524,"8009P":943}
+  },
+  "cad_inference": {
+    "source": "generated/transmission.json",
+    "positive_x_hip": {"arm":"arm117","driver":17,"driven":17},
+    "negative_x_hip": {"arm":"arm217","driver":21,"driven":21},
+    "wheel": {"input":17,"cluster_large":40,"cluster_small":10,"internal":67,
+      "ratio_abs":[268,17],"topology":"fixed intermediate axes, ring output (inferred)"},
+    "confirmed_on_robot": false
+  },
+  "unmeasured": {
+    "total_mass_kg":null,"ready_com_mm":null,"connectors_moving_fraction":null,
+    "gearbox_sign":null,"wheel_nm_per_a":null,"efficiency":null,"wheel_inertia":null,
+    "gas_force_curve":null,"supply":null,"hip_variant":null,"joint_limits":null,
+    "mounting_and_zeros":null,"end_to_end_delay":null
+  },
+  "simulation": {
+    "profile":"single","controller_gas_n_per_side":300,
+    "nominal_mass_kg":18.0, "spring_reference_mm":170.4345074613566,
+    "profile_note":"单侧活动质量按原 CAD 活动件比例分配。每侧连接件差额 509.5 g 暂放在基座原有质量内，不重复加重。每侧暂按一根 300 N 常力气弹簧。",
+    "wheel_note":"数齿推定转速换算。仅对照组假设同效率、电机每安转矩不变。3 N·m 为旧软件上界，不代表新减速箱额定能力。",
+    "real_io":false
+  }
+}

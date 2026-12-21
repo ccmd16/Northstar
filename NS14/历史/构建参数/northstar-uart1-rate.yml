@@ -1,0 +1,47 @@
+cmake:
+  application:
+    configuration-dir: 'D:/ARBATOS/local/diagnostics/northstar/uart1-rate'
+    source-dir: 'D:/ARBATOS/local/diagnostics/northstar/uart1-rate'
+  board:
+    name: 'dm_mc02_h7'
+    path:
+     - 'D:/ARBATOS/boards/DmMc02H7/zephyr'
+    qualifiers: 'stm32h723xx'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/bindings'
+    files:
+     - 'D:/ARBATOS/boards/DmMc02H7/zephyr/dm_mc02_h7.dts'
+     - 'D:/ARBATOS/local/diagnostics/northstar/uart1-rate/app.overlay'
+    include-dirs:
+     - 'D:/ARBATOS/local/cache/zephyrproject/modules/hal/stm32/dts'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/include'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/include/zephyr'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/common'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/vendor'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/rx'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/x86'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/xtensa'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/sparc'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/riscv'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/posix'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/arm64'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/arm'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts/arc'
+     - 'D:/ARBATOS/local/cache/zephyrproject/zephyr/dts'
+    user-files:
+     - 'D:/ARBATOS/local/diagnostics/northstar/uart1-rate/app.overlay'
+  kconfig:
+    files:
+     - 'D:/ARBATOS/boards/DmMc02H7/zephyr/dm_mc02_h7_defconfig'
+     - 'D:/ARBATOS/local/diagnostics/northstar/uart1-rate/prj.conf'
+    user-files:
+     - 'D:/ARBATOS/local/diagnostics/northstar/uart1-rate/prj.conf'
+  toolchain:
+    name: 'zephyr'
+    path: 'D:/ARBATOS/local/cache/zephyr-sdk'
+  zephyr:
+    version: '4.4.0'
+    zephyr-base: 'D:/ARBATOS/local/cache/zephyrproject/zephyr'
+version: '0.1.0'

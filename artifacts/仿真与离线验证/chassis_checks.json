@@ -1,0 +1,58 @@
+{
+  "host": {
+    "compiler": "gcc.EXE (Rev3, Built by MSYS2 project) 16.2.0",
+    "tests": "517 assertions passed, 64 feedback masks, 8 gate sequences, 12 injected faults",
+    "log_records": 33,
+    "damaged_file_recovery": {
+      "valid": 31,
+      "skipped_bytes": 196,
+      "crc_errors": 1,
+      "missing": 1,
+      "trailing": 175
+    }
+  },
+  "m4f": {
+    "compiler": "arm-none-eabi-gcc.EXE (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 13.3.1 20240614",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-fno-fast-math",
+      "-Iinclude",
+      "-mcpu=cortex-m4",
+      "-mfpu=fpv4-sp-d16",
+      "-mthumb",
+      "-mfloat-abi=hard",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fstack-usage"
+    ],
+    "archive": "../build/m4f/libnorthstar.a",
+    "sizes": "text\t   data\t    bss\t    dec\t    hex\tfilename\n   5268\t      0\t      0\t   5268\t   1494\tns_chassis.o (ex ../build/m4f/libnorthstar.a)\n   2576\t      0\t      0\t   2576\t    a10\tns_can.o (ex ../build/m4f/libnorthstar.a)\n   1256\t      0\t      0\t   1256\t    4e8\tns_runtime.o (ex ../build/m4f/libnorthstar.a)\n    637\t      0\t      0\t    637\t    27d\tns_log.o (ex ../build/m4f/libnorthstar.a)\n   1292\t      0\t      0\t   1292\t    50c\tns_sensors.o (ex ../build/m4f/libnorthstar.a)\n    936\t      0\t      0\t    936\t    3a8\tns_vmc.o (ex ../build/m4f/libnorthstar.a)\n    736\t      0\t      0\t    736\t    2e0\tns_observe.o (ex ../build/m4f/libnorthstar.a)"
+  },
+  "m7f": {
+    "compiler": "arm-none-eabi-gcc.EXE (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 13.3.1 20240614",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-fno-fast-math",
+      "-Iinclude",
+      "-mcpu=cortex-m7",
+      "-mfpu=fpv5-sp-d16",
+      "-mthumb",
+      "-mfloat-abi=hard",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fstack-usage"
+    ],
+    "archive": "../build/m7f/libnorthstar.a",
+    "sizes": "text\t   data\t    bss\t    dec\t    hex\tfilename\n   5080\t      0\t      0\t   5080\t   13d8\tns_chassis.o (ex ../build/m7f/libnorthstar.a)\n   2532\t      0\t      0\t   2532\t    9e4\tns_can.o (ex ../build/m7f/libnorthstar.a)\n   1244\t      0\t      0\t   1244\t    4dc\tns_runtime.o (ex ../build/m7f/libnorthstar.a)\n    633\t      0\t      0\t    633\t    279\tns_log.o (ex ../build/m7f/libnorthstar.a)\n   1288\t      0\t      0\t   1288\t    508\tns_sensors.o (ex ../build/m7f/libnorthstar.a)\n    932\t      0\t      0\t    932\t    3a4\tns_vmc.o (ex ../build/m7f/libnorthstar.a)\n    696\t      0\t      0\t    696\t    2b8\tns_observe.o (ex ../build/m7f/libnorthstar.a)"
+  }
+}

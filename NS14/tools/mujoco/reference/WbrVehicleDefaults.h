@@ -1,0 +1,38 @@
+/* Simulator vehicle geometry; defaults preserve the pinned reference. */
+#pragma once
+#ifndef WBR_VEHICLE_L1
+#define WBR_VEHICLE_L1 0.214999936171f
+#endif
+#ifndef WBR_VEHICLE_L2
+#define WBR_VEHICLE_L2 0.254000234356f
+#endif
+#ifndef WBR_VEHICLE_L3
+#define WBR_VEHICLE_L3 0.254000234356f
+#endif
+#ifndef WBR_VEHICLE_L4
+#define WBR_VEHICLE_L4 0.214999936171f
+#endif
+#ifndef WBR_VEHICLE_FRONT
+#define WBR_VEHICLE_FRONT 1.804837140117f
+#endif
+#ifndef WBR_VEHICLE_BACK
+#define WBR_VEHICLE_BACK (-1.486361593218f)
+#endif
+#ifndef WBR_VEHICLE_TRACK
+#define WBR_VEHICLE_TRACK 0.4491f
+#endif
+#ifndef WBR_VEHICLE_MOUNT_UPPER
+#define WBR_VEHICLE_MOUNT_UPPER 0.03f
+#endif
+#ifndef WBR_VEHICLE_MOUNT_LOWER
+#define WBR_VEHICLE_MOUNT_LOWER 0.05f
+#endif
+#ifndef WBR_VEHICLE_MOUNT_ANGLE
+#define WBR_VEHICLE_MOUNT_ANGLE 0.2164f
+#endif
+#ifndef WBR_VEHICLE_WHEEL_DAMPING
+#define WBR_VEHICLE_WHEEL_DAMPING 0.0f
+#endif
+#ifndef WBR_VEHICLE_WHEEL_FRICTION
+#define WBR_VEHICLE_WHEEL_FRICTION 0.0f
+#endif

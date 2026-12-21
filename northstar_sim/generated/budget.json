@@ -1,0 +1,67 @@
+{
+  "mass_scope": {
+    "hypotheses_only": true,
+    "four_hips_g": 3772,
+    "both_leg_measurement_minus_four_joint_motors_g": -631.5,
+    "chain_and_sprockets_g": 198.4,
+    "one_leg_after_two_joints_esc_stock_wheel_motor_and_chain_g": 654.2,
+    "one_leg_after_also_including_hip_g": 130.2,
+    "unidentified_g": 3650
+  },
+  "classic_11bit_8byte": {
+    "one_bus": {
+      "joints": 4,
+      "wheels": 2,
+      "commands": 2500,
+      "feedback": 4000,
+      "frames_s": 6500,
+      "min_pct": 72.15,
+      "stuffed_max_pct": 87.75
+    },
+    "two_buses_each_side": {
+      "joints": 2,
+      "wheels": 1,
+      "commands": 1500,
+      "feedback": 2000,
+      "frames_s": 3500,
+      "min_pct": 38.85,
+      "stuffed_max_pct": 47.25
+    },
+    "joint_only_bus": {
+      "joints": 4,
+      "wheels": 0,
+      "commands": 2000,
+      "feedback": 2000,
+      "frames_s": 4000,
+      "min_pct": 44.4,
+      "stuffed_max_pct": 54.0
+    },
+    "wheel_only_bus": {
+      "joints": 0,
+      "wheels": 2,
+      "commands": 500,
+      "feedback": 2000,
+      "frames_s": 2500,
+      "min_pct": 27.75,
+      "stuffed_max_pct": 33.75
+    },
+    "left_or_right_joint_bus": {
+      "joints": 2,
+      "wheels": 0,
+      "commands": 1000,
+      "feedback": 1000,
+      "frames_s": 2000,
+      "min_pct": 22.2,
+      "stuffed_max_pct": 27.0
+    },
+    "one_bus_more_feedback": {
+      "joints": 4,
+      "wheels": 2,
+      "commands": 2500,
+      "feedback": 6000,
+      "frames_s": 8500,
+      "min_pct": 94.35,
+      "stuffed_max_pct": 114.75
+    }
+  }
+}

@@ -1,0 +1,40 @@
+北极星 14 kg | 四髋保持力矩（牛米） [ 10.21  -7.13 -10.22   7.13] 轮端增益 [ -33.09  -37.9  -107.73  -18.24]
+R  10 秒，最大位移 0.009 m，峰值俯仰偏差 0.19°，结束速度 +0.005 m/s，停机 False
+W  2 秒，最大位移 0.616 m，峰值俯仰偏差 5.69°，结束速度 +0.388 m/s，停机 False
+C  4 秒，最大位移 0.175 m，峰值俯仰偏差 5.76°，结束速度 -0.002 m/s，停机 False
+S  2 秒，最大位移 0.614 m，峰值俯仰偏差 5.58°，结束速度 -0.388 m/s，停机 False
+C  4 秒，最大位移 0.175 m，峰值俯仰偏差 5.89°，结束速度 +0.002 m/s，停机 False
+P  4 秒，最大位移 0.044 m，峰值俯仰偏差 2.62°，结束速度 -0.001 m/s，停机 False
+F  2 秒，最大位移 0.052 m，峰值俯仰偏差 179.54°，结束速度 -0.000 m/s，停机 True
+W  3 秒，最大位移 0.000 m，峰值俯仰偏差 108.16°，结束速度 -0.000 m/s，停机 True
+R  2 秒，最大位移 0.008 m，峰值俯仰偏差 0.11°，结束速度 -0.002 m/s，停机 False
+X  1 秒，最大位移 0.038 m，峰值俯仰偏差 9.39°，结束速度 -0.003 m/s，停机 True
+Open On-Chip Debugger 0.12.0-g91bd278 (2026-03-25-02:08)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+UNCHANGED: no halt, erase or reset
+PASS v4 v4 same |  | 
+CHECK ONLY: different approved monitor, no changes
+PASS v3 v4 check |  | 
+PASS v4 v3 board |  | Unexpected state at 0x1ff1e800
+PASS v4 v3 image |  | Unapproved running firmware
+PASS v4 v3 power |  | 5V enable low
+PASS v4 v3 moving |  | Wheel speed nonzero
+PASS v4 v3 tx |  | CAN TX connected
+PASS v4 v3 control |  | Other active CAN traffic
+PASS v4 v3 query |  | Unexpected state at 0x240003b0
+PASS v4 v3 pending |  | Unexpected state at 0x4000a0cc
+PASS v4 v3 race | halt | Unexpected state at 0x4000a0cc
+PASS v4 v3 verify | halt probe erase_sector write_image verify | bad image
+BOOT OK: 5V enable high, listen only, CAN TX disconnected
+PASS v3 v4 upgrade | halt probe erase_sector write_image verify reset-run | 
+BOOT OK: 5V enable high, listen only, CAN TX disconnected
+PASS v4 v3 rollback | halt probe erase_sector write_image verify reset-run | 
+shutdown command invoked
+imports OK
+wcwidth==0.8.2
+websockets==17.1
+west==1.5.0
+wrapt==1.17.3
+zipp==4.1.0

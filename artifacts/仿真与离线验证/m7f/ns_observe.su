@@ -1,0 +1,4 @@
+src/ns_observe.c:4:6:ns_observe_init	0	static
+src/ns_observe.c:7:5:ns_observe_frame	32	static
+src/ns_observe.c:35:5:ns_observe_dbus	8	static
+src/ns_observe.c:41:6:ns_observe_snapshot	40	static

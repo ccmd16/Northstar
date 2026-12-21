@@ -1,0 +1,4 @@
+src/ns_sensors.c:30:14:axis	0	static
+src/ns_sensors.c:5:5:ns_dbus_read	20	static
+src/ns_sensors.c:36:6:ns_rc_input	40	static
+src/ns_sensors.c:59:5:ns_attitude_input	64	static

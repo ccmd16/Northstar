@@ -1,0 +1,6 @@
+# Keep the original bytes of acquisition logs and versioned project snapshots on all platforms.
+/docs/hardware/** -text
+/NS14/** -text
+/artifacts/** -text
+/northstar_sim/** -text
+/北极星_带气弹簧联调/** -text

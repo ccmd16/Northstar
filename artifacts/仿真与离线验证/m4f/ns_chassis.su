@@ -1,0 +1,5 @@
+src/ns_chassis.c:56:13:stop	24	static
+src/ns_chassis.c:17:10:ns_sizeof	32	static
+src/ns_chassis.c:22:5:ns_check_config	112	static
+src/ns_chassis.c:50:6:ns_reset	16	static
+src/ns_chassis.c:125:6:ns_step	240	static

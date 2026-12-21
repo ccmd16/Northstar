@@ -1,0 +1,19 @@
+{
+  "scope": "Northstar data intake only. All physical outputs unavailable.",
+  "board": {"name":null,"mcu":null,"revision":null,"imu":null,"body_x_y_z_from_sensor":null,"rc":null,"rc_port":null},
+  "power": {"battery_type":null,"cells":null,"usable_ah":null,"bus_v":null,"stop_v":null,"rearm_v":null,"min_cell_v":null,"hardware_cutoff":null},
+  "motor": {"joint_family":"8009P","joint_variant":null,"wheel_family":"M3508","esc":null,"wheels_per_side":null,"joints_per_side":null,"joint_mode":null,"pmax":null,"vmax":null,"tmax":null},
+  "transmission": {"chain_drives":null,"driver_teeth":null,"driven_teeth":null,"gearbox_ratio":null,"gearbox_nm_per_a":null,"wheel_efficiency":null},
+  "geometry": {"tire_loaded_radius_mm":null,"track_mm":null,"leg_min_mm":null,"leg_max_mm":null,"left_spring_n":null,"right_spring_n":null,"spring_force_length_table":null},
+  "mass": {"ready_kg":null,"included_assemblies":[],"weighed_leg_3140_5_g_scope":null,"weighed_3650_g_name":null,"measured_com_relative_to_hip_mm":null},
+  "buses": [],
+  "axes": [
+    {"axis":"L217","bus":null,"id":null,"rx":null,"sign":null,"zero_rad":null,"ratio":null,"min_rad":null,"max_rad":null},
+    {"axis":"L117","bus":null,"id":null,"rx":null,"sign":null,"zero_rad":null,"ratio":null,"min_rad":null,"max_rad":null},
+    {"axis":"Lwheel","bus":null,"id":null,"sign":null},
+    {"axis":"R217","bus":null,"id":null,"rx":null,"sign":null,"zero_rad":null,"ratio":null,"min_rad":null,"max_rad":null},
+    {"axis":"R117","bus":null,"id":null,"rx":null,"sign":null,"zero_rad":null,"ratio":null,"min_rad":null,"max_rad":null},
+    {"axis":"Rwheel","bus":null,"id":null,"sign":null}
+  ],
+  "evidence": {"assembly_id":null,"firmware_sha256":null,"mass_sheet":null,"calibration_log":null,"checked_by":null}
+}

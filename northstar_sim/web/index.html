@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1118">
+<title>北极星 · 轮腿底盘仿真台</title>
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/ui.css">
+<script src="/ui.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="i-max" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 1.3 8"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+<symbol id="i-scope" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+<symbol id="i-force" viewBox="0 0 24 24"><path d="m4 17 9-9m-6 0h6v6M3 10l5-5m7 14 5-5m-4-9h4v4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5m-9 5L3 7m9 5v10"/></symbol>
+</svg>
+<header>
+ <div class="brand"><img src="/icon.svg" alt=""><div><h1>北极星</h1><span>NORTHSTAR</span></div><i></i><b>轮腿底盘仿真台</b></div>
+ <div class="headtools"><div class="online" id="online"><em></em><span id="net">连接中</span></div><a class="btn" aria-label="调试手册" title="调试手册" href="/guide" target="_blank" rel="noopener"><svg><use href="#i-info"/></svg>调试手册</a><a class="btn export" aria-label="导出 CSV" title="导出 CSV" href="/trace.csv" download><svg><use href="#i-download"/></svg>导出 CSV</a></div>
+</header>
+<main>
+ <section class="stage" aria-label="仿真画面及反馈">
+  <div id="viewport" class="viewport">
+    <img id="scene" alt="北极星 MuJoCo 实时仿真画面" draggable="false">
+    <div id="loading">正在加载三维模型…</div>
+    <div class="hud top">
+      <div class="scene-label"><em></em><span id="phase">初始化</span></div>
+      <div class="viewtools"><div class="switch" id="views">
+        <button data-view="follow" class="chosen">跟随</button><button data-view="side">侧视</button><button data-view="front">正视</button><button data-view="linkage">连杆</button>
+        <button id="guideView" data-view="guides" hidden>导轮</button>
+      </div><button class="square" id="full" title="全屏画面" aria-label="全屏画面"><svg><use href="#i-max"/></svg></button></div>
+    </div>
+    <button id="compareMounts" hidden title="仅切换显示。右侧支架来自左侧镜像，轴及电脑盒支撑为示意件">查看原始外观</button>
+    <div class="hud bottom">
+      <div class="overlaySpeed"><div><b id="speed">—</b> m/s</div><span id="speedLabel">前进速度</span></div>
+      <div class="clock"><span id="clock">00:00.00</span><span id="rtf">— ×</span><span id="fps">— FPS</span></div>
+      <button id="pause" title="暂停或继续仿真" class="square" aria-label="暂停仿真"><svg><use id="pauseIcon" href="#i-pause"/></svg></button>
+    </div>
+    <div id="notice" role="status" hidden></div>
+  </div>
+  <div class="metrics panel">
+    <div><label>俯仰角</label><strong id="pitch">—</strong><small>°</small></div>
+    <div><label>横滚角</label><strong id="roll">—</strong><small>°</small></div>
+    <div><label>转向角速度</label><strong id="yaw">—</strong><small>°/s</small></div>
+    <div><label>左腿长</label><strong id="left">—</strong><small>mm</small></div>
+    <div><label>右腿长</label><strong id="right">—</strong><small>mm</small></div>
+  </div>
+  <div class="scope panel">
+   <div class="sectionTitle"><h2><svg><use href="#i-scope"/></svg>实时曲线</h2><div class="legend"><span id="legend1"></span><span id="legend2"></span><span id="legend3"></span></div>
+    <select id="plotType" aria-label="曲线类型"><option value="v">行驶速度</option><option value="w">转向角速度</option><option value="pos">姿态</option><option value="len">腿长</option><option value="diff">腿长误差</option><option value="wheel">轮端力矩</option><option value="rpm">轮端转速</option><option value="current">轮电流估计</option><option value="xy">轮轴位移</option><option value="hip">217 轴力矩</option><option value="hip2">117 轴力矩</option><option value="axial">虚拟伸腿力</option><option value="swing">虚拟摆腿力矩</option></select>
+   </div>
+   <canvas id="plot" role="img" aria-label="最近十秒仿真响应"></canvas>
+  </div>
+ </section>
+ <aside>
+  <section class="panel controls">
+   <div class="sectionTitle"><h2><svg><use href="#i-sliders"/></svg>运动控制</h2><span class="tag" id="run">RUN 01</span></div>
+   <div class="switch modes" id="modes"><button class="chosen" data-mode="balance">接地平衡</button><button data-mode="bench">架空抱姿</button></div>
+   <div class="command">
+    <div class="keys" aria-label="长按方向控制">
+     <button data-key="w" aria-label="前进"><svg><use href="#i-arrow"/></svg>W</button>
+     <button data-key="a" aria-label="左转"><svg><use href="#i-arrow"/></svg>A</button>
+     <button data-key="s" aria-label="后退"><svg><use href="#i-arrow"/></svg>S</button>
+     <button data-key="d" aria-label="右转"><svg><use href="#i-arrow"/></svg>D</button>
+    </div>
+    <div class="cmdread"><span>速度指令</span><b id="vref">0.00 <small>m/s</small></b><span>转向指令</span><b id="wref">0.0 <small>°/s</small></b></div>
+   </div>
+   <div class="sliders">
+    <div class="slider"><label for="velocity">行驶速度</label><output id="vout" for="velocity"></output><input id="velocity" type="range" min="0.1" max="0.5" value="0.25" step="0.01"></div>
+    <div class="slider"><label for="turn">转向速度</label><output id="wout" for="turn"></output><input id="turn" type="range" min="10" max="85" value="45" step="1"></div>
+    <div class="slider"><label for="height">目标腿长</label><span class="qe"><button data-key="q" title="收腿，按住 Q">Q −</button><button data-key="e" title="伸腿，按住 E">E +</button></span><output id="hout" for="height"></output><input id="height" type="range" min="170" max="260" value="200" step="1"></div>
+    <div class="smallrow"><span>170 mm</span><span>平滑目标 <b id="href">200</b> mm</span><span>260 mm</span></div>
+   </div>
+   <div class="actions">
+    <button id="brake">停车 <kbd>Space</kbd></button>
+    <button id="push" title="仿真中沿车身前向施加 8 N，持续 0.1 秒"><svg><use href="#i-force"/></svg>扰动 8 N</button>
+    <button id="stop"><svg><use href="#i-stop"/></svg>电机撤力 <kbd>X</kbd></button>
+    <button id="reset"><svg><use href="#i-reset"/></svg>复位 <kbd>T</kbd></button>
+   </div>
+   <p class="hint" id="hint">长按方向键行驶，松开停车并保持平衡。</p>
+  </section>
+  <section class="panel params">
+   <div class="sectionTitle"><h2><svg><use href="#i-cube"/></svg>模型与工况</h2><a href="/results" target="_blank" rel="noopener">试验结果 ↗</a><a href="/model" target="_blank" rel="noopener">参数来源 ↗</a></div>
+   <div class="param"><label for="control">接地控制</label><select id="control"><option value="lqr">LQR · 基准</option><option value="vmc">LQR + 轴向 VMC</option><option value="transfer">LQR + VMC + 转弯补偿</option></select></div>
+   <div class="param"><label for="tire">轮地接触</label><select id="tire"><option value="native">MuJoCo 默认参数</option><option value="stiff">偏硬 · 4 ms 假设</option><option value="soft">偏软 · 18 ms 假设</option></select></div>
+   <div class="param"><label for="mass">质量分配</label><select id="mass"><option value="cad">CAD 原始分配</option><option value="split">单侧含双髋电机</option><option value="single">3.1405 kg 单侧活动件</option><option value="pair">3.1405 kg 双侧活动件</option></select></div>
+   <div class="param"><label for="gas">每侧气弹簧</label><select id="gas"><option value="0">0 N · 未计入</option><option value="150">150 N · 假设</option><option value="300">300 N · 假设</option></select></div>
+   <div class="param"><label for="env">试验条件</label><select id="env"><option value="clean">标称平地</option><option value="noisy">传感噪声与量化</option><option value="delay">附加 2 ms 驱动延迟</option><option value="slip">低摩擦地面 μ = 0.45</option><option value="com">机身重心前移 10 mm</option><option value="bias">俯仰测量偏差 +0.5°</option><option value="lag8">故障试验 · 延迟 8 ms</option></select></div>
+   <p class="caution">整车暂按 18 kg 估算。切换参数会复位。</p>
+   <div class="trials">
+    <div class="aux"><label for="trial">自动试验</label><span id="trialState">按当前配置复位后运行</span></div>
+    <div class="trialbuttons">
+     <select id="trial" aria-label="自动轨迹"><option value="regular">常规运动 · 23 s</option><option value="combo">转弯升降 · 34 s</option></select>
+     <button id="trialGo" title="重置本轮，按预设指令运行，到时自动暂停">运行对照</button>
+    </div>
+    <progress id="progress" max="23" value="0" hidden aria-label="自动试验进度"></progress>
+    <div id="trialData" hidden>
+     <div><span>峰值</span><span>跟踪差</span><span>两腿差</span><span>单髋</span></div>
+     <div id="trialCurrent"></div>
+     <div id="trialCompare" hidden></div>
+    </div>
+   </div>
+   <div class="aux"><span id="priorText">本轮已记录 0 条</span><a id="prior" href="/prior.csv" download hidden>下载上一轮 ↓</a></div>
+  </section>
+ </aside>
+ <section class="panel torque">
+  <div class="sectionTitle"><h2><svg><use href="#i-scope"/></svg>六轴输出力矩 <small>N·m</small></h2><span id="saturation">—</span></div>
+  <div class="motors" id="motors"></div>
+  <div class="aux diagnostic"><span id="motorRPM">—</span><span id="motorA">—</span><span id="wheelX">—</span><span id="wheelY">—</span></div>
+  <div class="aux"><span id="contacts">—</span><span id="gap" title="按 2 ms 控制周期统计，含重置以来的短暂接触缺失"></span><span id="closure">—</span><span id="slide">—</span><span id="vforce" title="由关节指令换算，不能当作地面反力">—</span><span id="swing">—</span><span id="transfer" title="向右侧转移的支撑指令，正值表示右侧增加">—</span></div>
+ </section>
+</main>
+<footer><span>MuJoCo <b id="version"></b>　·　物理 1 ms　/　控制 2 ms　/　日志 20 ms</span><span>仅仿真　·　无实机连接</span></footer>
+</body></html>

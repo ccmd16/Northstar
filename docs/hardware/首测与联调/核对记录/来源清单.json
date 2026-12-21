@@ -1,0 +1,209 @@
+{
+  "archives": [
+    {
+      "commit": "cd0b7a7f4cb5fcf9c4478abc563f14f25cbb83c3",
+      "tree": "07db0a9cb38d47746447fe296217a70ceb2002ad",
+      "source": "https://github.com/Tensor-0/rm-biased-parallel-controller/tree/cd0b7a7f4cb5fcf9c4478abc563f14f25cbb83c3",
+      "file": "上游源码/rm-biased-parallel-controller-cd0b7a7f.zip",
+      "bytes": 80324054,
+      "sha256": "7282737a90b9b9ce8a96057bd2d7952e82e94a2f91eb790ff38700ac696734d4",
+      "zip_files": 2822,
+      "nonexported": []
+    },
+    {
+      "commit": "c3504e071df23a8b3f859974738d74885aa5ed14",
+      "tree": "949bb8244aed706ad8f5245554b5e1574d17e5db",
+      "source": "https://github.com/Zhang-Qingyang/CascadeInfantry/tree/c3504e071df23a8b3f859974738d74885aa5ed14",
+      "file": "上游源码/CascadeInfantry-c3504e07.zip",
+      "bytes": 156101204,
+      "sha256": "1f47db76dbe4ea67b71a4b8846d07c7e6f930d2e672e789f3b374c77661973c1",
+      "zip_files": 3240,
+      "nonexported": []
+    },
+    {
+      "commit": "b2bd648952003c91f4118b5d8f6c20446b3b028a",
+      "tree": "84f4864bdb8082f83440e32e976ae9383fe59d87",
+      "source": "https://github.com/MATH-286-Pro/ZJUI-Balance-Infantry-Ver-1.0/tree/b2bd648952003c91f4118b5d8f6c20446b3b028a",
+      "file": "上游源码/ZJUI-Balance-Infantry-Ver-1.0-b2bd6489.zip",
+      "bytes": 32910903,
+      "sha256": "5d35776786326f5e686bc5734b5ddf9258cf3eb4fe48fa14cd9f4b17e3b522f4",
+      "zip_files": 302,
+      "nonexported": []
+    },
+    {
+      "commit": "497b909dc8278d1a2901c4109cef961013f4c5ce",
+      "tree": "8f1db2bf7f2abc67e7854f460eb6abf784d316c9",
+      "source": "https://github.com/XDU-IRobot/balance_chassis/tree/497b909dc8278d1a2901c4109cef961013f4c5ce",
+      "file": "上游源码/balance_chassis-497b909d.zip",
+      "bytes": 2873159,
+      "sha256": "f5b6dafa60c78976398ff5a098cd31ae4292dfa60118c8bd3786dce5c11de3dc",
+      "zip_files": 110,
+      "nonexported": []
+    },
+    {
+      "commit": "32d711e613b061efe90593bc7fead65e33ad8baa",
+      "tree": "bed9b83b91bedb3ad2495ad973f7574af751b3aa",
+      "source": "https://github.com/LJW0401/Wheel_Leg_Balance_Vehicle/tree/32d711e613b061efe90593bc7fead65e33ad8baa",
+      "file": "上游源码/Wheel_Leg_Balance_Vehicle-32d711e6.zip",
+      "bytes": 9480183,
+      "sha256": "77a280d77d2b20dc2fd82b5512506acb3fdd5a6419a04f108ade2ce2ca7c4fe4",
+      "zip_files": 341,
+      "nonexported": []
+    },
+    {
+      "commit": "ae6c1031056908d3d8059f003bd015a9d6b21894",
+      "tree": "46075a6425e74b255194312a017ac08695b45587",
+      "source": "https://github.com/dmBots/motor-control-routine/tree/ae6c1031056908d3d8059f003bd015a9d6b21894",
+      "file": "上游源码/motor-control-routine-ae6c1031.zip",
+      "bytes": 55161820,
+      "sha256": "e385445a8360760b7017fb15fc22d8fd258f725f1a4ff02aac637cc94e9975ac",
+      "zip_files": 623,
+      "nonexported": []
+    },
+    {
+      "commit": "17a970d5ac99b2baad24e577415b1df291c210c8",
+      "tree": "9009403db6ec8d23335fbee1b2f99fd90aa7f67b",
+      "source": "https://github.com/dmBots/DM-J8009-2EC/tree/17a970d5ac99b2baad24e577415b1df291c210c8",
+      "file": "上游源码/DM-J8009-2EC-17a970d5.zip",
+      "bytes": 22143485,
+      "sha256": "a1e464252514f9240e658416c89f3abc56b2ee3581f22130f43e58647bc58c81",
+      "zip_files": 13,
+      "nonexported": []
+    },
+    {
+      "commit": "77e8b66d3628571b45879f5c3c9e49f3f593096e",
+      "tree": "615d19857adaf1c5df364567808961fd770d68a6",
+      "source": "https://github.com/JerryGong0911/RM2024_Reborn_LegWheel_Chassis/tree/77e8b66d3628571b45879f5c3c9e49f3f593096e",
+      "file": "上游源码/RM2024_Reborn_LegWheel_Chassis-77e8b66d.zip",
+      "bytes": 7834788,
+      "sha256": "01bc79a4e623b3bf483a3f6d834eff1b05c52f70295b0f617756ef40083ed1f4",
+      "zip_files": 203,
+      "nonexported": []
+    },
+    {
+      "commit": "5e5a6932b8f013636415174c7433b9685ba24aa2",
+      "tree": "dbe8a30fad6eceaa64b2370c2d51389bf23a5e4b",
+      "source": "https://github.com/dmBots/damiao-document/tree/5e5a6932b8f013636415174c7433b9685ba24aa2",
+      "file": "上游源码/damiao-document-5e5a6932.zip",
+      "bytes": 18744932,
+      "sha256": "8cc1be48581c3a509c511f403a5b7ac8c939ff628eec65e62bd0fcd17f6e12cd",
+      "zip_files": 6,
+      "nonexported": []
+    },
+    {
+      "commit": "f9036edb734192feb6cf8333058f4bd788a4486c",
+      "tree": "08cfaa5adf059ca0c6b27afca1bf2507bfec3deb",
+      "source": "https://github.com/XDU-IRobot/balance_chassis/tree/f9036edb734192feb6cf8333058f4bd788a4486c",
+      "file": "上游源码/balance_chassis-f9036edb.zip",
+      "bytes": 5128492,
+      "sha256": "5592b7542c7ed27145f03da80ebfc17ad85cfe7daa05cfb797236d51760dcdf5",
+      "zip_files": 112,
+      "nonexported": []
+    },
+    {
+      "commit": "dd6b3de68fc7abf2bdf6edfd0b9b442291bd0128",
+      "tree": "ad7db4f033cd3a045aed47afebe28909a53d4e10",
+      "source": "https://github.com/SF4cl/librm/tree/dd6b3de68fc7abf2bdf6edfd0b9b442291bd0128",
+      "file": "上游源码/librm-dd6b3de6.zip",
+      "bytes": 1451533,
+      "sha256": "64f81f2cfda5c24c1001c188daa9cad4b9db498c1670391ac568bfb7979d4bb8",
+      "zip_files": 433,
+      "nonexported": []
+    },
+    {
+      "commit": "01908cab0397fcdadb0a14e9a3187c308e2708ca",
+      "tree": "57addd88bf4aa038bd474171cb60f34d8e67cf99",
+      "source": "https://github.com/digint/tinyfsm/tree/01908cab0397fcdadb0a14e9a3187c308e2708ca",
+      "file": "上游源码/tinyfsm-01908cab.zip",
+      "bytes": 29384,
+      "sha256": "5f2f533e4a077ff1d7c34c91e0a5be1339e47a92fb94b6b2d40d72daad25fee9",
+      "zip_files": 27,
+      "nonexported": [
+        [
+          ".gitattributes",
+          "ec1c5eefbf29a88d36e0c530c0bd33a392314f50"
+        ],
+        [
+          "examples/api/.gitignore",
+          "1a2f05a5644049957727b9aa832e4146839ac972"
+        ],
+        [
+          "examples/elevator/.gitignore",
+          "6c2c5f36eba7fe4c0870259dff2d43e2f301a691"
+        ]
+      ]
+    },
+    {
+      "commit": "42801e2a736f362ae851b7962b4aa1d4f4b2d424",
+      "tree": "103e86a162d81602a898af82ab2a3aced3a4f902",
+      "source": "https://github.com/mapbox/eternal/tree/42801e2a736f362ae851b7962b4aa1d4f4b2d424",
+      "file": "上游源码/eternal-42801e2a.zip",
+      "bytes": 14618,
+      "sha256": "ea315de17dc562298e1377f399ceb6a98fffcf66dee3b94bf97bf6b3fa427ba4",
+      "zip_files": 13,
+      "nonexported": []
+    },
+    {
+      "commit": "5b442bc1f6c7f6814a761518f96439ad1e992302",
+      "tree": "b5bc802da96f2ffd69f062ba603567b9d0216a61",
+      "source": "https://github.com/SF4cl/kalman/tree/5b442bc1f6c7f6814a761518f96439ad1e992302",
+      "file": "上游源码/kalman-5b442bc1.zip",
+      "bytes": 131867,
+      "sha256": "048af3e6aad02a7ef49610c315ea0105a892f37d7c1911a83d59ccdb0689da3b",
+      "zip_files": 45,
+      "nonexported": []
+    },
+    {
+      "commit": "b146f3000f638572432b0ec5d38fc5a8ffa638bf",
+      "tree": "b05cb4809e239d0f01ec06a9c2780a796dd7c003",
+      "source": "https://github.com/lunarifish/serial/tree/b146f3000f638572432b0ec5d38fc5a8ffa638bf",
+      "file": "上游源码/serial-b146f300.zip",
+      "bytes": 80539,
+      "sha256": "3ca7ff7be6e84b00bac220b2091a17ae3c5b5a6a6cf051bb82a1de6b36a51229",
+      "zip_files": 34,
+      "nonexported": []
+    },
+    {
+      "commit": "bb15a4e3bf4c5941ee7124d284ed9ef96e9a1c68",
+      "tree": "f6e2cd0da216d74fd666f98562b44b9075e4cb19",
+      "source": "https://github.com/google/benchmark/tree/bb15a4e3bf4c5941ee7124d284ed9ef96e9a1c68",
+      "file": "上游源码/benchmark-bb15a4e3.zip",
+      "bytes": 196870,
+      "sha256": "e2b2fe656aeaa585fcabdf966217fefe943a281b36968b16ad8cfd0f19287cf3",
+      "zip_files": 117,
+      "nonexported": []
+    }
+  ],
+  "manuals": [
+    {
+      "source": "https://cdn-hz.robomaster.com/robomasters/public/document/RoboMaster%20C620%20Brushless%20DC%20Motor%20Speed%20Controller%20V1.01.pdf",
+      "file": "原厂资料/C620_V1.01.pdf",
+      "bytes": 3046349,
+      "sha256": "f422c7a604bc5003fde4ddd3bc1329501a39bb03120020b5ac95587f0a70f71b"
+    },
+    {
+      "source": "https://github.com/dmBots/DM-J8009-2EC/blob/17a970d5ac99b2baad24e577415b1df291c210c8/manual/DM-J8009-2EC%20Gear%20Motor%20User%20Manual%20V1.1%284%29.pdf",
+      "file": "原厂资料/DM-J8009-2EC Gear Motor User Manual V1.1(4).pdf",
+      "bytes": 13298012,
+      "sha256": "1aa825763d55b301c71769fd56170151c64ad8e5883f0f84000c0d84c3435961"
+    },
+    {
+      "source": "https://github.com/dmBots/DM-J8009-2EC/blob/17a970d5ac99b2baad24e577415b1df291c210c8/manual/DM-J8009-2EC%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0.pdf",
+      "file": "原厂资料/DM-J8009-2EC减速电机说明书V1.0.pdf",
+      "bytes": 427029,
+      "sha256": "555df36ee69d1342950dde269e48e69d6fd634dd535971aab3f7a8d0f043e535"
+    },
+    {
+      "source": "https://github.com/dmBots/motor-debugging-tool/blob/931a40b1007adb59ac5fd9f94558e58f62fbf762/DM-USB2FDCAN%20%E4%B8%8A%E4%BD%8D%E6%9C%BA%20%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6V1.1%202026-12-01%20.pdf",
+      "file": "原厂资料/DM-USB2FDCAN_上位机说明书_V1.1.pdf",
+      "bytes": 20191876,
+      "sha256": "82df2a19f66e10e06c4676102b8428d5f77e4f6ba5a0f90bcda1818d7fc7788b"
+    },
+    {
+      "source": "https://github.com/dmBots/damiao-document/blob/5e5a6932b8f013636415174c7433b9685ba24aa2/%E8%B0%83%E8%AF%95%E5%8A%A9%E6%89%8B%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6%EF%BC%88%E8%BE%BE%E5%A6%99%E9%A9%B1%E5%8A%A8%E6%8E%A7%E5%88%B6%E5%8D%8F%E8%AE%AE%EF%BC%89V1.4.pdf",
+      "file": "原厂资料/达妙驱动控制协议_V1.4.pdf",
+      "bytes": 7183838,
+      "sha256": "58011c48d3737a3a5ce8d791738d5afb9522c2a96d3adde336555e0667b1bfb1"
+    }
+  ]
+}

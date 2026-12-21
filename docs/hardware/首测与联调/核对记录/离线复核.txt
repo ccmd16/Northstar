@@ -1,0 +1,28 @@
+Synthetic PC checks, no SWD/USB/CAN access
+NorthstarRx.elf c691d849fe8e0c67e2747f26a2371bf11a1130da9893615cae805459d651fddd
+ns_can.c 4e4fdc1bb9dc8526293cde38cada0ba814c19fee3e9efb9d1f94fbb749bf92c9
+measure.c ef5db7f322b11dfbba9cb76fb0359aaa1337bf90b7b038753a9bd7c2c1255bd8
+read_rx.py a2746a71a9499840bde6f6554dd9c678c5ee9336bc8876d6ba198e159da5ff52
+budget.py e5a675ccdcae99096ec5abf99f93b6bf0149478872f3c73ea73ede56730ec2c6
+ns_runtime.c d43826dc204481ad39c3b3e8987730fc5f27ddc44a82327990bf80c4d8a996c8
+verify_frames.c 208671ea35e837c84f67c86c6cdea9427905d9c934e2fab57d766236008812f6
+ns_can.c matches between RX and chassis sources.
+GCC host test frames
+RX(null map) raw sources=6 candidate mask=0x3f mismatch=0x00 decoded mask=0x00
+Separate ns_receive replay: fresh=0x3f faults=0x00 DM enabled=0x00
+Age test: both masks expired.
+Control: status with data[2]==0x33 accepted as enabled ID 3.
+Map: exact C620 feedback collision rejected; both low-byte aliases accepted.
+REPRODUCED on PC. No board, physical motor, send operation or state transition tested.
+GCC host test tests
+517 assertions passed, 64 feedback masks, 8 gate sequences, 12 injected faults
+Fictional 0x0E read reply as displayed by current candidate decoder {'id': '0x013', 'count': 1, 'age_ms': 0, 'gap_max_us': None, 'dlc': 8, 'raw': '03 00 33 0e 31 32 33 34', 'candidate': 'DM', 'reported_id': 3, 'state': 0, 'position_raw': 51, 'velocity_raw': 227, 'torque_raw': 306, 'mos_C': 51, 'rotor_C': 52}
+Theoretical 1 Mbps, classic standard DLC8, 111..135 bits with intermission. No errors/retries.
+4 joints 2 wheels 500 Hz command/DM reply, C620 feedback 1 kHz: 6500 frames/s, 72.15 to 87.75 %
+4 joints 2 wheels 1000 Hz command/DM reply, C620 feedback 1 kHz: 11000 frames/s, 122.10 to 148.50 %
+4 joints 0 wheels 500 Hz command/DM reply, C620 feedback 1 kHz: 4000 frames/s, 44.40 to 54.00 %
+0 joints 2 wheels 500 Hz command/DM reply, C620 feedback 1 kHz: 2500 frames/s, 27.75 to 33.75 %
+4 joints 0 wheels 1000 Hz command/DM reply, C620 feedback 1 kHz: 8000 frames/s, 88.80 to 108.00 %
+2 joints 0 wheels 1000 Hz command/DM reply, C620 feedback 1 kHz: 4000 frames/s, 44.40 to 54.00 %
+0 joints 2 wheels 1000 Hz command/DM reply, C620 feedback 1 kHz: 3000 frames/s, 33.30 to 40.50 %
+Done. A reproduced ambiguity is NOT hardware validation or clearance to enable.

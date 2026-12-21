@@ -1,0 +1,405 @@
+{
+  "files_sha256": {
+    "base_link": "b74655ff95b083d00097abb38b6b4cf525840e5a2fb76cf484b2b6ade032ee71",
+    "left_arm117": "010a553c6d13c599299964380e5b2470442bfcc4aa1ff62924df1a94f56bce62",
+    "left_arm217": "cf970d59e5f530f0f435ffd3348a16e5f8aed61081a6ef0b88abfc179c22b326",
+    "left_carrier": "117720903656f4dcdfb9aef196695b290eaacfa8aba3fba64706b98e752ca100",
+    "right_arm117": "19aaf5402f596a0d13128cb485e82d1e0ee463a43c43adfbc4b34fd8263f6011",
+    "right_arm217": "5d739ec3d2f19f7e4ce687607abdc9e547c32004f4046d09e79c431022816520",
+    "right_carrier": "9a1aec1306365ed58b47cb5109e038424903714293a66656be95481448efe3d4"
+  },
+  "urdf_sha256": "66736a8f2fc202405408ce0d35e88643cd6918d451647e12afe58a52eeef6960",
+  "transmission_tags": 0,
+  "mimic_tags": 0,
+  "method": "paired tooth-tip edge periodicity at measured axial sections",
+  "unit": "mm",
+  "physical_mapping_confirmed": false,
+  "sides": {
+    "left": {
+      "chains": {
+        "positive_x_hip": {
+          "target": "arm117",
+          "assumed_driver": {
+            "teeth": 17,
+            "tip_edges": 34,
+            "pitch_deg": 21.176471,
+            "max_error_deg": 0.00016,
+            "center_xz_mm": [
+              97.20661,
+              -20.0
+            ],
+            "slice_y_mm": 156.049,
+            "radius_mm": 37.00001,
+            "fit_max_mm": 5.1e-05
+          },
+          "assumed_driven": {
+            "teeth": 17,
+            "tip_edges": 34,
+            "pitch_deg": 21.176471,
+            "max_error_deg": 0.000244,
+            "center_xz_mm": [
+              0.0,
+              -1e-05
+            ],
+            "slice_y_mm": 156.049,
+            "radius_mm": 37.00001,
+            "fit_max_mm": 9.4e-05
+          },
+          "distance_mm": 99.24276,
+          "offset_y_mm": 0.0,
+          "ratio": 1.0
+        },
+        "negative_x_hip": {
+          "target": "arm217",
+          "assumed_driver": {
+            "teeth": 21,
+            "tip_edges": 42,
+            "pitch_deg": 17.142857,
+            "max_error_deg": 0.000131,
+            "center_xz_mm": [
+              -97.2066,
+              -20.0
+            ],
+            "slice_y_mm": 162.336,
+            "radius_mm": 45.49998,
+            "fit_max_mm": 9e-05
+          },
+          "assumed_driven": {
+            "teeth": 21,
+            "tip_edges": 42,
+            "pitch_deg": 17.142857,
+            "max_error_deg": 0.000165,
+            "center_xz_mm": [
+              -1e-05,
+              1e-05
+            ],
+            "slice_y_mm": 164.336,
+            "radius_mm": 45.49999,
+            "fit_max_mm": 0.0001
+          },
+          "distance_mm": 99.24274,
+          "offset_y_mm": 2.0,
+          "ratio": 1.0
+        }
+      },
+      "wheel": {
+        "input": {
+          "teeth": 17,
+          "tip_edges": 34,
+          "pitch_deg": 21.176471,
+          "max_error_deg": 0.001368,
+          "center_xz_mm": [
+            -13.07126,
+            -139.38848
+          ],
+          "slice_y_mm": 218.039,
+          "radius_mm": 5.7,
+          "fit_max_mm": 9.7e-05
+        },
+        "compound": [
+          {
+            "large": {
+              "teeth": 40,
+              "tip_edges": 80,
+              "pitch_deg": 9.0,
+              "max_error_deg": 0.000473,
+              "center_xz_mm": [
+                1.65048,
+                -148.08791
+              ],
+              "slice_y_mm": 223.025,
+              "radius_mm": 12.6,
+              "fit_max_mm": 5.7e-05
+            },
+            "small": {
+              "teeth": 10,
+              "tip_edges": 20,
+              "pitch_deg": 36.0,
+              "max_error_deg": 0.001327,
+              "center_xz_mm": [
+                1.65047,
+                -148.0879
+              ],
+              "slice_y_mm": 232.3,
+              "radius_mm": 3.79799,
+              "fit_max_mm": 4.9e-05
+            },
+            "axis_distance_mm": 17.10001
+          },
+          {
+            "large": {
+              "teeth": 40,
+              "tip_edges": 80,
+              "pitch_deg": 9.0,
+              "max_error_deg": 0.00049,
+              "center_xz_mm": [
+                -12.89818,
+                -122.28933
+              ],
+              "slice_y_mm": 223.025,
+              "radius_mm": 12.6,
+              "fit_max_mm": 5.4e-05
+            },
+            "small": {
+              "teeth": 10,
+              "tip_edges": 20,
+              "pitch_deg": 36.0,
+              "max_error_deg": 0.00159,
+              "center_xz_mm": [
+                -12.89818,
+                -122.28933
+              ],
+              "slice_y_mm": 232.3,
+              "radius_mm": 3.79801,
+              "fit_max_mm": 5.3e-05
+            },
+            "axis_distance_mm": 17.1
+          },
+          {
+            "large": {
+              "teeth": 40,
+              "tip_edges": 80,
+              "pitch_deg": 9.0,
+              "max_error_deg": 0.000443,
+              "center_xz_mm": [
+                -27.96607,
+                -147.78813
+              ],
+              "slice_y_mm": 223.025,
+              "radius_mm": 12.59999,
+              "fit_max_mm": 6.1e-05
+            },
+            "small": {
+              "teeth": 10,
+              "tip_edges": 20,
+              "pitch_deg": 36.0,
+              "max_error_deg": 0.001473,
+              "center_xz_mm": [
+                -27.96607,
+                -147.78813
+              ],
+              "slice_y_mm": 232.3,
+              "radius_mm": 3.79801,
+              "fit_max_mm": 4.9e-05
+            },
+            "axis_distance_mm": 17.09999
+          }
+        ],
+        "internal_ring": {
+          "teeth": 67,
+          "tip_edges": 134,
+          "pitch_deg": 5.373134,
+          "max_error_deg": 0.000413,
+          "center_xz_mm": [
+            -13.07127,
+            -139.38846
+          ],
+          "slice_y_mm": 229.3,
+          "radius_mm": 19.65451,
+          "fit_max_mm": 0.000115
+        },
+        "implied_module_mm": 0.6,
+        "magnitude": [
+          268,
+          17
+        ],
+        "rotor_per_wheel": 15.764705882352942,
+        "assumption": "intermediate axes fixed in lower leg, input at centre, output at ring",
+        "measured_on_robot": false
+      }
+    },
+    "right": {
+      "chains": {
+        "positive_x_hip": {
+          "target": "arm117",
+          "assumed_driver": {
+            "teeth": 17,
+            "tip_edges": 34,
+            "pitch_deg": 21.176471,
+            "max_error_deg": 0.00016,
+            "center_xz_mm": [
+              97.20661,
+              -20.0
+            ],
+            "slice_y_mm": -156.049,
+            "radius_mm": 37.00001,
+            "fit_max_mm": 5.1e-05
+          },
+          "assumed_driven": {
+            "teeth": 17,
+            "tip_edges": 34,
+            "pitch_deg": 21.176471,
+            "max_error_deg": 0.000244,
+            "center_xz_mm": [
+              0.0,
+              -1e-05
+            ],
+            "slice_y_mm": -156.049,
+            "radius_mm": 37.00001,
+            "fit_max_mm": 9.4e-05
+          },
+          "distance_mm": 99.24276,
+          "offset_y_mm": 0.0,
+          "ratio": 1.0
+        },
+        "negative_x_hip": {
+          "target": "arm217",
+          "assumed_driver": {
+            "teeth": 21,
+            "tip_edges": 42,
+            "pitch_deg": 17.142857,
+            "max_error_deg": 0.000131,
+            "center_xz_mm": [
+              -97.2066,
+              -20.0
+            ],
+            "slice_y_mm": -162.336,
+            "radius_mm": 45.49998,
+            "fit_max_mm": 9e-05
+          },
+          "assumed_driven": {
+            "teeth": 21,
+            "tip_edges": 42,
+            "pitch_deg": 17.142857,
+            "max_error_deg": 0.000165,
+            "center_xz_mm": [
+              -1e-05,
+              1e-05
+            ],
+            "slice_y_mm": -164.336,
+            "radius_mm": 45.49999,
+            "fit_max_mm": 0.0001
+          },
+          "distance_mm": 99.24274,
+          "offset_y_mm": 2.0,
+          "ratio": 1.0
+        }
+      },
+      "wheel": {
+        "input": {
+          "teeth": 17,
+          "tip_edges": 34,
+          "pitch_deg": 21.176471,
+          "max_error_deg": 0.001124,
+          "center_xz_mm": [
+            -13.07127,
+            -139.38846
+          ],
+          "slice_y_mm": -218.039,
+          "radius_mm": 5.69999,
+          "fit_max_mm": 9.7e-05
+        },
+        "compound": [
+          {
+            "large": {
+              "teeth": 40,
+              "tip_edges": 80,
+              "pitch_deg": 9.0,
+              "max_error_deg": 0.000373,
+              "center_xz_mm": [
+                1.65047,
+                -148.08791
+              ],
+              "slice_y_mm": -223.025,
+              "radius_mm": 12.6,
+              "fit_max_mm": 6.4e-05
+            },
+            "small": {
+              "teeth": 10,
+              "tip_edges": 20,
+              "pitch_deg": 36.0,
+              "max_error_deg": 0.001195,
+              "center_xz_mm": [
+                1.65048,
+                -148.08791
+              ],
+              "slice_y_mm": -232.3,
+              "radius_mm": 3.79801,
+              "fit_max_mm": 5.9e-05
+            },
+            "axis_distance_mm": 17.1
+          },
+          {
+            "large": {
+              "teeth": 40,
+              "tip_edges": 80,
+              "pitch_deg": 9.0,
+              "max_error_deg": 0.000398,
+              "center_xz_mm": [
+                -12.89818,
+                -122.28934
+              ],
+              "slice_y_mm": -223.025,
+              "radius_mm": 12.6,
+              "fit_max_mm": 6.2e-05
+            },
+            "small": {
+              "teeth": 10,
+              "tip_edges": 20,
+              "pitch_deg": 36.0,
+              "max_error_deg": 0.001234,
+              "center_xz_mm": [
+                -12.89818,
+                -122.28933
+              ],
+              "slice_y_mm": -232.3,
+              "radius_mm": 3.798,
+              "fit_max_mm": 5e-05
+            },
+            "axis_distance_mm": 17.09999
+          },
+          {
+            "large": {
+              "teeth": 40,
+              "tip_edges": 80,
+              "pitch_deg": 9.0,
+              "max_error_deg": 0.000476,
+              "center_xz_mm": [
+                -27.96607,
+                -147.78813
+              ],
+              "slice_y_mm": -223.025,
+              "radius_mm": 12.59999,
+              "fit_max_mm": 6.4e-05
+            },
+            "small": {
+              "teeth": 10,
+              "tip_edges": 20,
+              "pitch_deg": 36.0,
+              "max_error_deg": 0.001746,
+              "center_xz_mm": [
+                -27.96609,
+                -147.78811
+              ],
+              "slice_y_mm": -232.3,
+              "radius_mm": 3.798,
+              "fit_max_mm": 4.5e-05
+            },
+            "axis_distance_mm": 17.09999
+          }
+        ],
+        "internal_ring": {
+          "teeth": 67,
+          "tip_edges": 134,
+          "pitch_deg": 5.373134,
+          "max_error_deg": 0.000367,
+          "center_xz_mm": [
+            -13.07126,
+            -139.38846
+          ],
+          "slice_y_mm": -229.3,
+          "radius_mm": 19.6545,
+          "fit_max_mm": 9.7e-05
+        },
+        "implied_module_mm": 0.6,
+        "magnitude": [
+          268,
+          17
+        ],
+        "rotor_per_wheel": 15.764705882352942,
+        "assumption": "intermediate axes fixed in lower leg, input at centre, output at ring",
+        "measured_on_robot": false
+      }
+    }
+  }
+}

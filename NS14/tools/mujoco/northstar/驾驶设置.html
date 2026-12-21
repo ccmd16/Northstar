@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>驾驶设置 · 北极星</title>
+    <style>
+        :root { color-scheme:dark; --bg:#10161c; --card:#192129; --line:#34424d; --muted:#b5c1ca; --blue:#a3d4fb; }
+        * { box-sizing:border-box; }
+        body { margin:0; background:var(--bg); color:#f1f5f7; font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif; }
+        main { max-width:960px; margin:auto; padding:24px 22px 48px; }
+        header, footer, .reading { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+        h1 { margin:12px 0 0; font-size:clamp(30px,5vw,44px); line-height:1.25; }
+        h2 { margin:0 0 14px; font-size:20px; }
+        p { margin:5px 0; color:var(--muted); }
+        a { color:var(--blue); text-underline-offset:3px; }
+        nav { display:flex; flex-wrap:wrap; gap:20px; padding:22px 0 10px; }
+        nav a { font-weight:600; }
+        section { background:var(--card); margin:14px 0; border:1px solid var(--line); border-radius:13px; padding:22px; }
+        .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:19px 30px; }
+        label { display:grid; align-content:start; gap:5px; font-weight:600; }
+        select,input[type=number] { width:100%; min-height:42px; padding:7px 10px; font:inherit; color:inherit; border:1px solid #536373; border-radius:6px; background:#10171d; }
+        small { color:var(--muted); font-size:13px; font-weight:400; }
+        .links { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
+        .links a,.back { padding:7px 12px; border:1px solid #536373; border-radius:7px; text-decoration:none; }
+        .reading { justify-content:flex-start; }
+        button { cursor:pointer; padding:10px 20px; border:0; border-radius:7px; color:#0f1e29; background:var(--blue); font:700 15px system-ui,sans-serif; }
+        button:disabled { opacity:.55; cursor:default; }
+        footer { position:sticky; bottom:0; background:var(--bg); border-top:1px solid var(--line); padding:14px 0; z-index:1; }
+        #feedback[data-error=true] { color:#ffb6a4; }
+        fieldset { border:0; margin:0; padding:0; min-width:0; }
+        @media(max-width:600px) { main { padding:14px 12px 24px; } .grid { grid-template-columns:1fr; gap:13px; } section { padding:16px; } nav { gap:14px; } }
+    </style>
+</head>
+<body><main>
+    <header><div><p>北极星轮腿仿真</p><h1>驾驶设置</h1></div><a class="back" href="/">返回驾驶</a></header>
+    <nav aria-label="设置分类"><a href="#drive">行驶与制动</a><a href="#legs">轮腿与攀台</a><a href="#scene">场地与画面</a></nav>
+    <form id="settings"><fieldset id="fields" disabled>
+        <section id="drive"><h2>行驶与制动</h2><div class="grid">
+            <label>目标速度（米/秒）<input name="drive_speed" type="number" min="0" step="any" required><small id="speedHint"></small></label>
+            <label>底盘跟随转速（弧度/秒）<input name="turn_speed" type="number" min="0" step="any" required><small>普通模式用鼠标转向。按住 Shift 自转，WASD 随视线移动。</small></label>
+        </div></section>
+        <section id="legs"><h2>轮腿与攀台</h2><div class="grid">
+            <label>目标腿长（厘米）<input name="leg_length" type="number" min="18" max="32" step="0.1" required></label>
+            <label>跳跃动作<select name="jump_profile"><option value="0">小跳</option><option value="1">大跳</option></select></label>
+            <label>主动攀台<select name="climb_assist_enabled"><option value="true">前进触台自动攀台</option><option value="false">关闭主动攀台</option></select><small>正对高台按 W，低速也能触发。加按 G 时，途中松 G 可退出。登顶后松开方向键，再按即可行驶。</small></label>
+        </div></section>
+        <section id="scene"><h2>场地与画面</h2><div class="grid">
+            <label>跟随视角<select name="camera_mode"><option value="follow">车后跟随</option><option value="oblique">斜侧观察</option><option value="overview">场地俯视</option></select></label>
+            <label>车后跟随距离（米）<input name="follow_distance" type="number" min="1.2" max="5" step="0.1" required></label>
+            <label>画质<select name="quality"><option value="standard">标准 · 800 × 500</option><option value="high">高清 · 1280 × 800</option><option value="ultra">超清 · 1920 × 1200</option></select></label>
+            <label id="gate">比赛场地西门<select name="rmul_gate_open"><option value="true">打开 · 可从西侧驶入</option><option value="false">关闭</option></select></label>
+        </div></section>
+    </fieldset>
+    <footer><span id="feedback" role="status">正在读取仿真设置…</span><button type="submit" id="apply" disabled>应用设置</button></footer></form>
+    <section id="entries" hidden><h2>场地直达</h2><p>点击后会从所选入口重新出发，并使用该场地的起步参数。</p>
+        <div class="links"><a href="/?location=playground">高速平地</a><a href="/?location=start">起点小坎</a><a href="/?location=rough">浅坑起伏</a><a href="/?location=stairs">连续阶梯</a>
+        <a data-rmul href="/?location=rmul_entry">比赛场西门外</a><a data-rmul href="/?location=rmul2026">比赛场内</a><a data-rmul href="/?location=rmul_high">东侧高台前</a></div>
+    </section>
+</main>
+<script>
+    const form = document.getElementById("settings");
+    const fields = document.getElementById("fields");
+    const apply = document.getElementById("apply");
+    const feedback = document.getElementById("feedback");
+    const control = name => form.elements.namedItem(name);
+    const client = crypto.randomUUID();
+    let initial = {};
+    function read() {
+        const value = name => control(name).value;
+        const values = {drive_speed:Number(value("drive_speed")),
+            turn_speed:Number(value("turn_speed")), leg_length:Number(value("leg_length")) / 100,
+            jump_profile:Number(value("jump_profile")), climb_assist_enabled:value("climb_assist_enabled")==="true",
+            camera_mode:value("camera_mode"),
+            quality:value("quality"), follow_distance:Number(value("follow_distance"))};
+        if (!control("rmul_gate_open").disabled) values.rmul_gate_open = value("rmul_gate_open")==="true";
+        return values;
+    }
+    function change() {
+        apply.disabled = !Object.entries(read()).some(([k,v])=>v!==initial[k]);
+        feedback.dataset.error = "false";
+        feedback.textContent = apply.disabled ? "已与仿真同步" : "有尚未应用的设置";
+    }
+    async function load() {
+        const response = await fetch("/state", {cache:"no-store"});
+        if (!response.ok) throw new Error("读取设置失败");
+        const s = await response.json();
+        document.getElementById("speedHint").textContent = "松开前进或后退键时制动。轮端功率仅供观察。";
+        const values = {...s.driving_settings, leg_length:Number((s.driving_settings.leg_length*100).toFixed(1)),
+            camera_mode:s.camera_mode, quality:s.render_quality, follow_distance:s.follow_distance, rmul_gate_open:s.rmul_gate_requested};
+        control("rmul_gate_open").disabled = s.rmul_gate_requested == null;
+        document.getElementById("gate").hidden = control("rmul_gate_open").disabled;
+        for (const [key,value] of Object.entries(values)) if (control(key) && value!=null) control(key).value=String(value);
+        document.getElementById("entries").hidden = s.terrain!=="course";
+        document.querySelectorAll("[data-rmul]").forEach(link=>link.hidden=s.rmul_gate_requested==null);
+        fields.disabled = false;
+        initial = read();
+        change();
+    }
+    function error(message) { feedback.dataset.error="true"; feedback.textContent=message; }
+    form.addEventListener("input",change);
+    form.addEventListener("submit",async event=>{
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const values = read();
+        const delta = Object.fromEntries(Object.entries(values).filter(([k,v])=>v!==initial[k]));
+        fields.disabled=true; apply.disabled=true;
+        try {
+            const response=await fetch("/api/settings",{method:"POST",headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({client_id:client,...delta})});
+            if (!response.ok) throw new Error(await response.text());
+            await load();
+            feedback.textContent="设置已应用，可以返回驾驶。";
+        } catch(e) { fields.disabled=false; apply.disabled=false; error("应用失败：" + e.message); }
+    });
+    load().catch(e=>error("暂时无法读取设置：" + e.message + "。请刷新重试。"));
+</script>
+</body></html>

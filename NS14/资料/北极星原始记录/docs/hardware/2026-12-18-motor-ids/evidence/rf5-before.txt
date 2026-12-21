@@ -1,0 +1,26 @@
+Driver--V3.0
+ Debug Info:special version
+Firmware ffset:     2087.4260
+ I_V Offset:     2082.2939
+ I_W Offset:     2083.5610
+ Position Sensor Electrical Offset:   0.0345
+ Mechanical Offset:   0.0000
+ Output Position:  0.9086
+ CAN ID:     0x001
+ MASTER ID:  0x000
+ CAN Baud: 1.00Mbps
+ Motor Info:
+ Rs  = 157.2426 mΩ
+ Ls  = 63.5511 μH
+ Ψf = 0.0049 Wb
+V_BUS=25.4939
+ Control Mode :
+1:MIT Mode <----
+2:position-speed cascade Mode
+3:speed Mode
+4:Hybrid control Mode
+ Commands:
+ m - Motor Mode
+ z - Set
+Zero Position
+ esc - Exit to Menu

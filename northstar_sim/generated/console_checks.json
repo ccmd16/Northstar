@@ -1,0 +1,38 @@
+{
+  "views": {
+    "side": [
+      1056,
+      688
+    ],
+    "front": [
+      1056,
+      688
+    ],
+    "top": [
+      1056,
+      688
+    ],
+    "linkage": [
+      1056,
+      688
+    ],
+    "follow": [
+      1056,
+      688
+    ]
+  },
+  "drive_mps": 0.2305078027976654,
+  "expiry_ms": 280,
+  "vmc_height_mm": [
+    226.78479728282406,
+    226.7826906034638
+  ],
+  "trace_records": 35,
+  "prior_records": 62,
+  "delay_trip_s": 0.3900000000000003,
+  "transfer_n": 1.4431370496749878,
+  "bench_wheels_zero": true,
+  "stop_latched": true,
+  "idle_reset": true,
+  "strict_validation": true
+}

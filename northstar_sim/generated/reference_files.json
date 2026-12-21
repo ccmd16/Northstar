@@ -1,0 +1,30 @@
+{
+  "as_of": "2026-12-12",
+  "hash_type": "GitHub file blob SHA, not repository commit",
+  "files": [
+    {
+      "link": "https://github.com/MKKN7/wheel_leg_isaaclab_deeprltrain/blob/main/configs/rmuc_hardware_target.yaml",
+      "blob_sha": "3987b020eeda969dd11a9f2d74e6d66efbdff89b"
+    },
+    {
+      "link": "https://github.com/MKKN7/wheel_leg_isaaclab_deeprltrain/blob/main/sim2real_RL/deploy/rmuc_low_level.c",
+      "blob_sha": "d3d1392c5cad157dc154fdf462d67938277fb872"
+    },
+    {
+      "link": "https://github.com/CosmosMount/wbr_mujoco/blob/v2/mjcf/mjmodel.xml",
+      "blob_sha": "4461abc2ef98a4f95d23bfdd80411516ac28539e"
+    },
+    {
+      "link": "https://github.com/HKUAstar/Balance-Model-2026/blob/main/compute_lqr_v2.m",
+      "blob_sha": "25e6f2862b96682714312f91c9735e2af33ecfd3"
+    },
+    {
+      "link": "https://github.com/WilliamGwok/RP_Balance/blob/main/MatlabWorks/SJTU_Model/Model/Five_Link_Base.m",
+      "blob_sha": "d4c6afca4f0b98261889d5ad2357cdca45cd88af"
+    },
+    {
+      "link": "https://github.com/Changxichengxian/ARBATOS/blob/main/tools/%E4%BB%BF%E7%9C%9F%E8%AF%B4%E6%98%8E.md",
+      "blob_sha": "632c842c88685e73b76f66dafd5c101f02b29765"
+    }
+  ]
+}

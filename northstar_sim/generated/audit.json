@@ -1,0 +1,1505 @@
+{
+  "stage": "model_inspection_only",
+  "dynamics_ready": false,
+  "mujoco_version": "3.17.0",
+  "source_sha256": "66736a8f2fc202405408ce0d35e88643cd6918d451647e12afe58a52eeef6960",
+  "source_mass_note": "18 kg assumed; all masses/inertias proportionally scaled; CAD-estimated COM",
+  "urdf_links": 60,
+  "urdf_joints": 59,
+  "nq": 56,
+  "nv": 56,
+  "actuators": 0,
+  "equalities": 0,
+  "guide_joints": 38,
+  "free_joints": 0,
+  "explicit_mass_kg": 18.000000000000227,
+  "compiled_mass_kg": 18.000000000000224,
+  "explicit_link_masses_kg": {
+    "base_link": 16.302384159324,
+    "guide_outer_01": 0.0054377426637865,
+    "guide_outer_02": 0.0054377426637865,
+    "guide_outer_03": 0.0054377426637865,
+    "guide_outer_04": 0.0054377426637865,
+    "guide_outer_05": 0.0054377426637865,
+    "guide_outer_06": 0.0054377426637865,
+    "guide_middle_01": 0.0014444003947994,
+    "guide_middle_02": 0.0014444003947994,
+    "guide_middle_03": 0.0014444003947994,
+    "guide_middle_04": 0.0014444003947994,
+    "guide_middle_05": 0.0014444003947994,
+    "guide_middle_06": 0.0014444003947994,
+    "guide_middle_07": 0.0014444003947994,
+    "guide_middle_08": 0.0014444003947994,
+    "guide_inner_01": 0.00027516986133232,
+    "guide_inner_02": 0.00027516986133232,
+    "guide_inner_03": 0.00027516986133232,
+    "guide_inner_04": 0.00027516986133232,
+    "guide_inner_05": 0.00027516986133232,
+    "guide_inner_06": 0.00027516986133232,
+    "guide_inner_07": 0.00027516986133232,
+    "guide_inner_08": 0.00027516986133232,
+    "left_arm217": 0.15843463544893,
+    "left_arm117": 0.066706103170643,
+    "left_bar139": 0.028181711720243,
+    "left_rocker": 0.038276519799383,
+    "left_carrier": 0.38503414809808,
+    "left_bar100": 0.030742535440413,
+    "left_wheel": 0.02778212301985,
+    "left_spring_barrel": 0.070601801101772,
+    "left_spring_rod": 0.010849422648547,
+    "right_arm217": 0.15843463544893,
+    "right_arm117": 0.070964370143813,
+    "right_bar139": 0.028181711642386,
+    "right_rocker": 0.038276519721526,
+    "right_carrier": 0.38503414113192,
+    "right_bar100": 0.030742535288796,
+    "right_wheel": 0.02778212301985,
+    "right_spring_barrel": 0.070601801101772,
+    "right_spring_rod": 0.010849422648547,
+    "guide_middle_09": 0.0014444003947994,
+    "guide_middle_10": 0.0014444003947994,
+    "guide_middle_11": 0.0014444003947994,
+    "guide_middle_12": 0.0014444003947994,
+    "guide_middle_13": 0.0014444003947994,
+    "guide_middle_14": 0.0014444003947994,
+    "guide_middle_15": 0.0014444003947994,
+    "guide_middle_16": 0.0014444003947994,
+    "guide_inner_09": 0.00027516986133232,
+    "guide_inner_10": 0.00027516986133232,
+    "guide_inner_11": 0.00027516986133232,
+    "guide_inner_12": 0.00027516986133232,
+    "guide_inner_13": 0.00027516986133232,
+    "guide_inner_14": 0.00027516986133232,
+    "guide_inner_15": 0.00027516986133232,
+    "guide_inner_16": 0.00027516986133232
+  },
+  "side_mass_kg": {
+    "left": 0.816609000447861,
+    "right": 0.82086726014754
+  },
+  "wheel_centers_at_q0_m": {
+    "left": [
+      -0.013071264300002106,
+      0.23429999980999922,
+      -0.13938845738999994
+    ],
+    "right": [
+      -0.013071264299997887,
+      -0.2342999998100038,
+      -0.13938845739000008
+    ]
+  },
+  "wheel_track_at_q0_m": 0.468599999620003,
+  "wheel_radius_from_collision_m": 0.05000000198,
+  "mesh_files": 57,
+  "missing_meshes": [],
+  "inertias": [
+    {
+      "link": "base_link",
+      "eigenvalues": [
+        0.173736968365736,
+        0.292557686973444,
+        0.3105437795620501
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_outer_01",
+      "eigenvalues": [
+        6.2035580897799e-07,
+        6.2035580897799e-07,
+        1.1310504740839996e-06
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_outer_02",
+      "eigenvalues": [
+        6.2035580897799e-07,
+        6.2035580897799e-07,
+        1.1310504740840002e-06
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_outer_03",
+      "eigenvalues": [
+        6.2035580897799e-07,
+        6.2035580897799e-07,
+        1.1310504740840002e-06
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_outer_04",
+      "eigenvalues": [
+        6.2035580897799e-07,
+        6.2035580897799e-07,
+        1.1310504740840002e-06
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_outer_05",
+      "eigenvalues": [
+        6.2035580897799e-07,
+        6.2035580897799e-07,
+        1.1310504740840002e-06
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_outer_06",
+      "eigenvalues": [
+        6.203558089779899e-07,
+        6.2035580897799e-07,
+        1.1310504740840002e-06
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_01",
+      "eigenvalues": [
+        7.8358721410798e-08,
+        7.8358721410798e-08,
+        1.4805104047000997e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_02",
+      "eigenvalues": [
+        7.8358721410798e-08,
+        7.8358721410798e-08,
+        1.4805104047001003e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_03",
+      "eigenvalues": [
+        7.835872141079798e-08,
+        7.8358721410798e-08,
+        1.4805104047000997e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_04",
+      "eigenvalues": [
+        7.835872141079798e-08,
+        7.8358721410798e-08,
+        1.4805104047000997e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_05",
+      "eigenvalues": [
+        7.835872141079798e-08,
+        7.8358721410798e-08,
+        1.4805104047000987e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_06",
+      "eigenvalues": [
+        7.8358721410798e-08,
+        7.835872141079801e-08,
+        1.4805104047000997e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_07",
+      "eigenvalues": [
+        7.8358721410798e-08,
+        7.835872141079801e-08,
+        1.4805104047001003e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_08",
+      "eigenvalues": [
+        7.8358721410798e-08,
+        7.8358721410798e-08,
+        1.4805104047000995e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_01",
+      "eigenvalues": [
+        4.3740542535733995e-09,
+        4.3740542535734e-09,
+        7.601567421164604e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_02",
+      "eigenvalues": [
+        4.3740542535734e-09,
+        4.3740542535734e-09,
+        7.601567421164607e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_03",
+      "eigenvalues": [
+        4.3740542535733995e-09,
+        4.3740542535734e-09,
+        7.601567421164597e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_04",
+      "eigenvalues": [
+        4.3740542535734e-09,
+        4.3740542535734e-09,
+        7.601567421164607e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_05",
+      "eigenvalues": [
+        4.3740542535733995e-09,
+        4.3740542535734e-09,
+        7.601567421164597e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_06",
+      "eigenvalues": [
+        4.3740542535734e-09,
+        4.3740542535734e-09,
+        7.601567421164607e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_07",
+      "eigenvalues": [
+        4.3740542535734e-09,
+        4.3740542535734e-09,
+        7.601567421164607e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_08",
+      "eigenvalues": [
+        4.3740542535734e-09,
+        4.3740542535734e-09,
+        7.601567421164607e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "left_arm217",
+      "eigenvalues": [
+        6.435868375171063e-05,
+        0.001354207840990512,
+        0.0013906705938687444
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "left_arm117",
+      "eigenvalues": [
+        5.05060329792165e-05,
+        0.00016647049867400224,
+        0.00019654824535324117
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "left_bar139",
+      "eigenvalues": [
+        2.7095970737368104e-06,
+        7.389533852302931e-05,
+        7.49013243841689e-05
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "left_rocker",
+      "eigenvalues": [
+        4.584741633767059e-06,
+        0.0001192493185779612,
+        0.00012018555479136879
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "left_carrier",
+      "eigenvalues": [
+        0.0001739924329756869,
+        0.004492583016993266,
+        0.00457163792597705
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "left_bar100",
+      "eigenvalues": [
+        4.368963658594178e-06,
+        6.528304017464266e-05,
+        6.8481032703237e-05
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "left_wheel",
+      "eigenvalues": [
+        2.919362440015499e-05,
+        2.9193624400155e-05,
+        5.582683973909395e-05
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "left_spring_barrel",
+      "eigenvalues": [
+        2.122349376044632e-06,
+        0.00010769357186379776,
+        0.00010776153371779999
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "left_spring_rod",
+      "eigenvalues": [
+        1.2424811626795004e-07,
+        8.048699293338887e-06,
+        8.125889859861796e-06
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "right_arm217",
+      "eigenvalues": [
+        6.435868375171063e-05,
+        0.001354207840990512,
+        0.0013906705938687444
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "right_arm117",
+      "eigenvalues": [
+        5.1691846089558025e-05,
+        0.00017143339964210982,
+        0.00020131894506192732
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "right_bar139",
+      "eigenvalues": [
+        2.709597040545267e-06,
+        7.38953384337561e-05,
+        7.490132424847562e-05
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "right_rocker",
+      "eigenvalues": [
+        4.584741594855819e-06,
+        0.0001192493188543202,
+        0.00012018555508662597
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "right_carrier",
+      "eigenvalues": [
+        0.00017249155142753806,
+        0.0044751217898186335,
+        0.004552847972962327
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "right_bar100",
+      "eigenvalues": [
+        4.3689635811272505e-06,
+        6.528303980689933e-05,
+        6.8481032251041e-05
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "right_wheel",
+      "eigenvalues": [
+        2.9193624400154993e-05,
+        2.9193624400155007e-05,
+        5.582683973909399e-05
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "right_spring_barrel",
+      "eigenvalues": [
+        2.122349376044632e-06,
+        0.00010769357186379776,
+        0.00010776153371779999
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "right_spring_rod",
+      "eigenvalues": [
+        1.242481162679502e-07,
+        8.048699293338894e-06,
+        8.125889859861803e-06
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_09",
+      "eigenvalues": [
+        7.8358721410798e-08,
+        7.8358721410798e-08,
+        1.4805104047000997e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_10",
+      "eigenvalues": [
+        7.8358721410798e-08,
+        7.8358721410798e-08,
+        1.4805104047001003e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_11",
+      "eigenvalues": [
+        7.835872141079798e-08,
+        7.8358721410798e-08,
+        1.4805104047000997e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_12",
+      "eigenvalues": [
+        7.835872141079798e-08,
+        7.8358721410798e-08,
+        1.4805104047000997e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_13",
+      "eigenvalues": [
+        7.835872141079798e-08,
+        7.8358721410798e-08,
+        1.4805104047000987e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_14",
+      "eigenvalues": [
+        7.8358721410798e-08,
+        7.835872141079801e-08,
+        1.4805104047000997e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_15",
+      "eigenvalues": [
+        7.8358721410798e-08,
+        7.835872141079801e-08,
+        1.4805104047001003e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_middle_16",
+      "eigenvalues": [
+        7.8358721410798e-08,
+        7.8358721410798e-08,
+        1.4805104047000995e-07
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_09",
+      "eigenvalues": [
+        4.3740542535733995e-09,
+        4.3740542535734e-09,
+        7.601567421164604e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_10",
+      "eigenvalues": [
+        4.3740542535734e-09,
+        4.3740542535734e-09,
+        7.601567421164607e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_11",
+      "eigenvalues": [
+        4.3740542535733995e-09,
+        4.3740542535734e-09,
+        7.601567421164597e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_12",
+      "eigenvalues": [
+        4.3740542535734e-09,
+        4.3740542535734e-09,
+        7.601567421164607e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_13",
+      "eigenvalues": [
+        4.3740542535733995e-09,
+        4.3740542535734e-09,
+        7.601567421164597e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_14",
+      "eigenvalues": [
+        4.3740542535734e-09,
+        4.3740542535734e-09,
+        7.601567421164607e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_15",
+      "eigenvalues": [
+        4.3740542535734e-09,
+        4.3740542535734e-09,
+        7.601567421164607e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    },
+    {
+      "link": "guide_inner_16",
+      "eigenvalues": [
+        4.3740542535734e-09,
+        4.3740542535734e-09,
+        7.601567421164607e-09
+      ],
+      "positive": true,
+      "triangle_valid": true
+    }
+  ],
+  "joints": [
+    {
+      "name": "guide_outer_01_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_outer_01",
+      "origin": {
+        "xyz": "0.2692867966 0.1065 -0.097"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_outer_02_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_outer_02",
+      "origin": {
+        "xyz": "0.2692867966 0.08250000003 -0.097"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_outer_03_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_outer_03",
+      "origin": {
+        "xyz": "0.2692867966 -0.08250000003 -0.097"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_outer_04_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_outer_04",
+      "origin": {
+        "xyz": "0.2692867966 -0.1065 -0.097"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_outer_05_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_outer_05",
+      "origin": {
+        "xyz": "-0.2692867966 0.08250000003 -0.097"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_outer_06_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_outer_06",
+      "origin": {
+        "xyz": "-0.2692867966 -0.08249999997 -0.097"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_01_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_01",
+      "origin": {
+        "xyz": "0.200533078 0.101 -0.112"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_02_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_02",
+      "origin": {
+        "xyz": "0.200533078 0.09000000003 -0.112"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_03_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_03",
+      "origin": {
+        "xyz": "0.150533078 0.101 -0.1185082909"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_04_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_04",
+      "origin": {
+        "xyz": "0.150533078 0.08999999997 -0.1185082909"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_05_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_05",
+      "origin": {
+        "xyz": "-0.150533078 0.101 -0.1185082909"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_06_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_06",
+      "origin": {
+        "xyz": "-0.150533078 0.09000000003 -0.1185082909"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_07_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_07",
+      "origin": {
+        "xyz": "-0.200533078 0.101 -0.112"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_08_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_08",
+      "origin": {
+        "xyz": "-0.200533078 0.08999999997 -0.112"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_01_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_01",
+      "origin": {
+        "xyz": "0.04676221886 0.1015000001 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_02_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_02",
+      "origin": {
+        "xyz": "0.04676221886 0.09149999994 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_03_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_03",
+      "origin": {
+        "xyz": "0.01976221886 0.1015000001 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_04_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_04",
+      "origin": {
+        "xyz": "0.01976221886 0.09149999994 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_05_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_05",
+      "origin": {
+        "xyz": "-0.01975782687 0.1015000001 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_06_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_06",
+      "origin": {
+        "xyz": "-0.01975782687 0.09149999994 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_07_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_07",
+      "origin": {
+        "xyz": "-0.04675782687 0.1014999999 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_08_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_08",
+      "origin": {
+        "xyz": "-0.04675782687 0.09149999994 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "left_arm217_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "left_arm217",
+      "origin": {
+        "xyz": "-2.109423747e-15 0.1893 6.938893904e-17"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "left_arm117_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "left_arm117",
+      "origin": {
+        "xyz": "-2.109423747e-15 0.1893 6.938893904e-17"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "left_bar139_joint",
+      "type": "continuous",
+      "parent": "left_arm117",
+      "child": "left_bar139",
+      "origin": {
+        "xyz": "0.1164832586 -0.0056 -0.01098410101"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "left_rocker_joint",
+      "type": "continuous",
+      "parent": "left_bar139",
+      "child": "left_rocker",
+      "origin": {
+        "xyz": "-0.1235732074 0.0113 -0.06364481447"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "left_carrier_joint",
+      "type": "continuous",
+      "parent": "left_arm217",
+      "child": "left_carrier",
+      "origin": {
+        "xyz": "-0.216093333 -7.771561172e-16 0.01981593841"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "left_bar100_joint",
+      "type": "continuous",
+      "parent": "left_carrier",
+      "child": "left_bar100",
+      "origin": {
+        "xyz": "-0.03170400687 -0.04119504684 0.05093972859"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "left_wheel_joint",
+      "type": "continuous",
+      "parent": "left_carrier",
+      "child": "left_wheel",
+      "origin": {
+        "xyz": "0.2030220687 0.04499999981 -0.1592043958"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "left_spring_barrel_joint",
+      "type": "continuous",
+      "parent": "left_carrier",
+      "child": "left_spring_barrel",
+      "origin": {
+        "xyz": "0.05665732149 -0.01385 -0.04442913371"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "left_spring_rod_joint",
+      "type": "prismatic",
+      "parent": "left_spring_barrel",
+      "child": "left_spring_rod",
+      "origin": {
+        "xyz": "0.07039284098 0.00675 -0.01156986912"
+      },
+      "axis": {
+        "xyz": "0.9867603112 0 -0.1621853515"
+      },
+      "limit": {
+        "lower": "-0.007674654403",
+        "upper": "0.0623253456",
+        "effort": "0",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "right_arm217_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "right_arm217",
+      "origin": {
+        "xyz": "2.102484853e-15 -0.1893 -6.938893904e-17"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "right_arm117_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "right_arm117",
+      "origin": {
+        "xyz": "2.102484853e-15 -0.1893 -6.938893904e-17"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "right_bar139_joint",
+      "type": "continuous",
+      "parent": "right_arm117",
+      "child": "right_bar139",
+      "origin": {
+        "xyz": "0.1164832586 0.0056 -0.01098410101"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "right_rocker_joint",
+      "type": "continuous",
+      "parent": "right_bar139",
+      "child": "right_rocker",
+      "origin": {
+        "xyz": "-0.1235732074 -0.0113 -0.06364481447"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "right_carrier_joint",
+      "type": "continuous",
+      "parent": "right_arm217",
+      "child": "right_carrier",
+      "origin": {
+        "xyz": "-0.216093333 -3.816391647e-15 0.01981593841"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "right_bar100_joint",
+      "type": "continuous",
+      "parent": "right_carrier",
+      "child": "right_bar100",
+      "origin": {
+        "xyz": "-0.03170400687 0.04119504684 0.05093972859"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "right_wheel_joint",
+      "type": "continuous",
+      "parent": "right_carrier",
+      "child": "right_wheel",
+      "origin": {
+        "xyz": "0.2030220687 -0.04499999981 -0.1592043958"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "right_spring_barrel_joint",
+      "type": "continuous",
+      "parent": "right_carrier",
+      "child": "right_spring_barrel",
+      "origin": {
+        "xyz": "0.05665732149 0.01385 -0.04442913371"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "right_spring_rod_joint",
+      "type": "prismatic",
+      "parent": "right_spring_barrel",
+      "child": "right_spring_rod",
+      "origin": {
+        "xyz": "0.07039284098 -0.00675 -0.01156986912"
+      },
+      "axis": {
+        "xyz": "0.9867603112 0 -0.1621853515"
+      },
+      "limit": {
+        "lower": "-0.007674654403",
+        "upper": "0.0623253456",
+        "effort": "0",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "gooseneck_fixed",
+      "type": "fixed",
+      "parent": "base_link",
+      "child": "gooseneck",
+      "origin": {
+        "xyz": "-0.0252150329 0.00549999975 0.180482372",
+        "rpy": "0 0 0"
+      },
+      "axis": {},
+      "limit": null
+    },
+    {
+      "name": "gimbal_exterior_fixed",
+      "type": "fixed",
+      "parent": "gooseneck",
+      "child": "gimbal_exterior",
+      "origin": {
+        "xyz": "0.0434880508 -0.00549999975 0.000499652047",
+        "rpy": "0 0 0"
+      },
+      "axis": {},
+      "limit": null
+    },
+    {
+      "name": "computer_case_fixed",
+      "type": "fixed",
+      "parent": "gimbal_exterior",
+      "child": "computer_case",
+      "origin": {
+        "xyz": "-0.0684566265 -0.0695718263 0.0179380063",
+        "rpy": "0 0 0"
+      },
+      "axis": {},
+      "limit": null
+    },
+    {
+      "name": "guide_middle_09_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_09",
+      "origin": {
+        "xyz": "0.200533078 -0.101 -0.112"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_10_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_10",
+      "origin": {
+        "xyz": "0.200533078 -0.09000000003 -0.112"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_11_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_11",
+      "origin": {
+        "xyz": "0.150533078 -0.101 -0.1185082909"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_12_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_12",
+      "origin": {
+        "xyz": "0.150533078 -0.08999999997 -0.1185082909"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_13_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_13",
+      "origin": {
+        "xyz": "-0.150533078 -0.101 -0.1185082909"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_14_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_14",
+      "origin": {
+        "xyz": "-0.150533078 -0.09000000003 -0.1185082909"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_15_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_15",
+      "origin": {
+        "xyz": "-0.200533078 -0.101 -0.112"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_middle_16_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_middle_16",
+      "origin": {
+        "xyz": "-0.200533078 -0.08999999997 -0.112"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_09_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_09",
+      "origin": {
+        "xyz": "0.04676221886 -0.1015000001 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_10_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_10",
+      "origin": {
+        "xyz": "0.04676221886 -0.09149999994 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_11_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_11",
+      "origin": {
+        "xyz": "0.01976221886 -0.1015000001 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_12_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_12",
+      "origin": {
+        "xyz": "0.01976221886 -0.09149999994 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_13_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_13",
+      "origin": {
+        "xyz": "-0.01975782687 -0.1015000001 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_14_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_14",
+      "origin": {
+        "xyz": "-0.01975782687 -0.09149999994 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_15_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_15",
+      "origin": {
+        "xyz": "-0.04675782687 -0.1014999999 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    },
+    {
+      "name": "guide_inner_16_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "guide_inner_16",
+      "origin": {
+        "xyz": "-0.04675782687 -0.09149999994 -0.1314084336"
+      },
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": null
+    }
+  ],
+  "contacts_at_q0": [
+    {
+      "geom1": "contact_left_arm217",
+      "geom2": "contact_left_arm117",
+      "distance_m": -6.89675061320679e-06
+    },
+    {
+      "geom1": "contact_left_arm217",
+      "geom2": "contact_left_arm117",
+      "distance_m": -1.849433612517422e-11
+    },
+    {
+      "geom1": "contact_left_arm217",
+      "geom2": "contact_left_arm117",
+      "distance_m": -1.9779139197004368e-11
+    },
+    {
+      "geom1": "contact_left_arm217",
+      "geom2": "contact_left_arm117",
+      "distance_m": -1.1289962370361653e-05
+    },
+    {
+      "geom1": "contact_left_bar100",
+      "geom2": "contact_left_rocker",
+      "distance_m": -0.0040234775760126995
+    },
+    {
+      "geom1": "contact_right_arm217",
+      "geom2": "contact_right_arm117",
+      "distance_m": -2.4211874029219178e-11
+    },
+    {
+      "geom1": "contact_right_arm217",
+      "geom2": "contact_right_arm117",
+      "distance_m": -6.896755895523298e-06
+    },
+    {
+      "geom1": "contact_right_arm217",
+      "geom2": "contact_right_arm117",
+      "distance_m": -1.0223648643828223e-05
+    },
+    {
+      "geom1": "contact_right_arm217",
+      "geom2": "contact_right_arm117",
+      "distance_m": -2.2990468710368465e-11
+    },
+    {
+      "geom1": "contact_right_bar100",
+      "geom2": "contact_right_rocker",
+      "distance_m": -0.004023618163116561
+    }
+  ],
+  "limitations": [
+    "Base is fixed to world; no ground or free base in raw import",
+    "URDF tree does not specify closed-chain anchor pairs",
+    "No actuators or chain transmission constraints",
+    "Gas spring geometry and 70 mm slide range exist, but no force law",
+    "Most leg rotation joints are continuous; physical travel limits unknown",
+    "Masses are assumptions, not the supplied weighing results",
+    "Initial contacts need checking before dynamics; not evidence of physical interference"
+  ]
+}

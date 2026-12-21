@@ -1,0 +1,31 @@
+{
+  "name":"北极星单底盘预测试",
+  "date":"2026-12-20",
+  "scope":"observation_only",
+  "measured":{"bare_chassis_battery_included_kg_approx":14.85,"moving_leg_g_per_side":3140.5,"with_connectors_g_per_side":3650},
+  "reported":{
+    "upper_assembly":false,"board":"DM-MC02 H7","board_placement":"临时放在靠前位置，固定状态、板面和安装旋转待确认",
+    "bus":"CAN1 via distribution board to all six drives","sd_inserted":true,
+    "radio":"ExpressLRS","radio_inserted":null,
+    "wheel_motor":"M3508","wheel_esc":"C620","reducer":"non-stock",
+    "joint_motor":"DM-J8009-2EC","joint_mode":"factory setting, not read back",
+    "battery":"DJI TB47S","spring_nominal_n_per_side":300
+  },
+  "coordinates":{"forward":"底盘固定前方，按上装回中时的前向定义","axes":["X forward","Y left","Z up"],"positive_pitch":"nose down","positive_yaw":"left","positive_roll":"left side up","image_orientation_hypothesis":"照片左端为前方，近侧为车体左侧","sensor_to_body":null,"gyro_bias":null,"mount_verified":false},
+  "observer":{"bus":1,"format":"standard classic","assumed_bitrate":1000000,"can_monitor":true,"transmit":false,"ack":false,"sd_write":false,"calibrated_voltage":false},
+  "radio_observer":{"receiver_model":null,"protocol_assumed":"CRSF","uart":"UART7_RX","rx_pin":"PE7","port":"P13","baud":420000,"format":"8N1","inverted":false,"channels":16,"rc_fresh_ms":100,"link_fresh_ms":1000,"mapping":null,"tx":false,"external_5v_enabled":false,"verified_on_board":false},
+  "planned_ids_only":[
+    {"name":"左轮","id":1,"rx_hex":"0x201","axis":"Lwheel"},
+    {"name":"右轮","id":2,"rx_hex":"0x202","axis":"Rwheel"},
+    {"name":"左前","id":3,"rx_hex":"0x13","axis":"L117"},
+    {"name":"左后","id":4,"rx_hex":"0x14","axis":"L217"},
+    {"name":"右前","id":5,"rx_hex":"0x15","axis":"R117"},
+    {"name":"右后","id":6,"rx_hex":"0x16","axis":"R217"}
+  ],
+  "controller_candidate_id_order":[4,3,1,6,5,2],
+  "confirmed_ids":false,"physical_mapping_confirmed":false,
+  "unknowns":{"revision":null,"hardware_cutoff":null,"power_path":null,"calibrated_bus_voltage":null,
+    "wheel_ratio":null,"axis_direction":null,"zeros":null,"limits":null,"drive_firmware":null,
+    "drive_limits":null,"feedback_policy":null,"chassis_com":null,"inertia":null,"support_fixture_verified":null},
+  "excluded_from_hardware":["18 kg simulation","J8009P parameters","old IMU installation offsets","old undervoltage threshold","simulation gains and actuator limits"]
+}

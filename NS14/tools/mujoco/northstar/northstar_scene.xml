@@ -1,0 +1,483 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="northstar">
+  <!-- 整车质量暂按 18 kg；各部件质量与转动惯量同比缩放，重心沿用装配模型估算。 -->
+  <compiler angle="radian" meshdir="meshes" inertiafromgeom="false" />
+  <option timestep=".001" integrator="implicitfast" iterations="80">
+    <!-- 保留全部实体碰撞。小导轮碰台沿时用原生凸碰撞求解，避免误报深度穿透。 -->
+    <flag nativeccd="enable" />
+  </option>
+  <statistic center="0 0 .25" extent="1.05" />
+  <visual>
+    <global azimuth="130" elevation="-19" />
+    <headlight ambient=".32 .34 .37" diffuse=".36 .38 .42" specular=".1 .1 .1" />
+    <quality shadowsize="2048" />
+  </visual>
+  <default>
+    <joint armature=".0001" damping=".015" />
+    <geom friction=".8 .005 .0001" condim="3" solref=".008 1" />
+  </default>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".65 .73 .80" rgb2=".32 .42 .51" width="256" height="1536" />
+    <texture name="grid" type="2d" builtin="checker" rgb1=".21 .24 .27" rgb2=".28 .31 .34" width="512" height="512" />
+    <material name="floor" texture="grid" texuniform="true" texrepeat="2 2" reflectance=".05" />
+    <mesh name="guide_outer_01" file="guide_outer_01.obj" maxhullvert="64" />
+    <mesh name="guide_outer_02" file="guide_outer_02.obj" maxhullvert="64" />
+    <mesh name="guide_outer_03" file="guide_outer_03.obj" maxhullvert="64" />
+    <mesh name="guide_outer_04" file="guide_outer_04.obj" maxhullvert="64" />
+    <mesh name="guide_outer_05" file="guide_outer_05.obj" maxhullvert="64" />
+    <mesh name="guide_outer_06" file="guide_outer_06.obj" maxhullvert="64" />
+    <mesh name="guide_middle_01" file="guide_middle_01.obj" maxhullvert="64" />
+    <mesh name="guide_middle_02" file="guide_middle_02.obj" maxhullvert="64" />
+    <mesh name="guide_middle_03" file="guide_middle_03.obj" maxhullvert="64" />
+    <mesh name="guide_middle_04" file="guide_middle_04.obj" maxhullvert="64" />
+    <mesh name="guide_middle_05" file="guide_middle_05.obj" maxhullvert="64" />
+    <mesh name="guide_middle_06" file="guide_middle_06.obj" maxhullvert="64" />
+    <mesh name="guide_middle_07" file="guide_middle_07.obj" maxhullvert="64" />
+    <mesh name="guide_middle_08" file="guide_middle_08.obj" maxhullvert="64" />
+    <mesh name="guide_inner_01" file="guide_inner_01.obj" maxhullvert="64" />
+    <mesh name="guide_inner_02" file="guide_inner_02.obj" maxhullvert="64" />
+    <mesh name="guide_inner_03" file="guide_inner_03.obj" maxhullvert="64" />
+    <mesh name="guide_inner_04" file="guide_inner_04.obj" maxhullvert="64" />
+    <mesh name="guide_inner_05" file="guide_inner_05.obj" maxhullvert="64" />
+    <mesh name="guide_inner_06" file="guide_inner_06.obj" maxhullvert="64" />
+    <mesh name="guide_inner_07" file="guide_inner_07.obj" maxhullvert="64" />
+    <mesh name="guide_inner_08" file="guide_inner_08.obj" maxhullvert="64" />
+    <mesh name="left_arm217" file="left_arm217.obj" maxhullvert="64" />
+    <mesh name="left_arm117" file="left_arm117.obj" maxhullvert="64" />
+    <mesh name="left_bar139" file="left_bar139.obj" maxhullvert="64" />
+    <mesh name="left_rocker" file="left_rocker.obj" maxhullvert="64" />
+    <mesh name="left_carrier" file="left_carrier.obj" maxhullvert="64" />
+    <mesh name="left_bar100" file="left_bar100.obj" maxhullvert="64" />
+    <mesh name="left_wheel" file="left_wheel.obj" maxhullvert="64" />
+    <mesh name="left_spring_barrel" file="left_spring_barrel.obj" maxhullvert="64" />
+    <mesh name="left_spring_rod" file="left_spring_rod.obj" maxhullvert="64" />
+    <mesh name="right_arm217" file="right_arm217.obj" maxhullvert="64" />
+    <mesh name="right_arm117" file="right_arm117.obj" maxhullvert="64" />
+    <mesh name="right_bar139" file="right_bar139.obj" maxhullvert="64" />
+    <mesh name="right_rocker" file="right_rocker.obj" maxhullvert="64" />
+    <mesh name="right_carrier" file="right_carrier.obj" maxhullvert="64" />
+    <mesh name="right_bar100" file="right_bar100.obj" maxhullvert="64" />
+    <mesh name="right_wheel" file="right_wheel.obj" maxhullvert="64" />
+    <mesh name="right_spring_barrel" file="right_spring_barrel.obj" maxhullvert="64" />
+    <mesh name="right_spring_rod" file="right_spring_rod.obj" maxhullvert="64" />
+    <mesh name="base_link" file="base_link.obj" maxhullvert="64" />
+    <mesh name="light_mount" file="light_mount.obj" maxhullvert="64" />
+    <mesh name="light_strip" file="light_strip.obj" maxhullvert="64" />
+    <mesh name="chassis_electronics" file="chassis_electronics.obj" maxhullvert="64" />
+    <mesh name="lower_cover" file="lower_cover.obj" maxhullvert="64" />
+    <mesh name="base_mount_hardware" file="base_mount_hardware.obj" maxhullvert="64" />
+    <mesh name="mount_bracket" file="mount_bracket.obj" maxhullvert="64" />
+    <mesh name="mount_rim" file="mount_rim.obj" maxhullvert="64" />
+    <mesh name="mount_bearing" file="mount_bearing.obj" maxhullvert="64" />
+    <mesh name="gooseneck_plates" file="gooseneck_plates.obj" maxhullvert="48" />
+    <mesh name="gooseneck_hardware" file="gooseneck_hardware.obj" maxhullvert="48" />
+    <mesh name="gimbal_exterior_panel" file="gimbal_exterior_panel.obj" maxhullvert="48" />
+    <mesh name="gimbal_exterior_optics" file="gimbal_exterior_optics.obj" maxhullvert="48" />
+    <mesh name="gimbal_exterior_trim" file="gimbal_exterior_trim.obj" maxhullvert="48" />
+    <mesh name="gimbal_exterior_alloy" file="gimbal_exterior_alloy.obj" maxhullvert="48" />
+    <mesh name="gimbal_exterior_dark" file="gimbal_exterior_dark.obj" maxhullvert="48" />
+    <mesh name="computer_case_graphite" file="computer_case_graphite.obj" maxhullvert="48" />
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="4 4 .1" material="floor" contype="1" conaffinity="2" />
+    <body name="base_link" pos="0 0 0.1913884593">
+      <light name="daylight" mode="track" pos="-2 -3 4" dir="2 3 -4" directional="true" castshadow="true" diffuse=".86 .81 .73" specular=".18 .17 .15" />
+      <freejoint name="floating_base" />
+      <inertial pos="-0.05071291258 0.007369699921 0.1465928927" mass="16.302384159324" fullinertia="0.29092309710925 0.31005344129123 0.17586189650075 -0.00087990657505798 0.013812786335302 0.0081254930923491" />
+      <geom type="box" pos="-5.364420026e-09 2.374830887e-11 -0.01416999635" size="0.1350000054 0.09400000002 0.06782999635" name="contact_base_link" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.03101414757 7.003398417e-10 0.2436862035" size="0.07548158895 0.0270000007 0.04361784049" name="contact_base_link_housing" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.1959575993 -5.973002121e-09 0.07436405651" size="0.02499314144 0.1424999936 0.04236405715" name="contact_base_link_light_bar" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.05018360859 -0.0695718263 0.1989200299" size="0.05520571243 0.02550000003 0.06482493216" name="contact_base_link_computer_cover" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="0.00394038856 -0.01049999999 0.09763435444" size="0.01983131282 0.001500000013 0.01297435444" name="contact_base_link_neck_96_0" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.0221732934 -0.01049999999 0.1235830633" size="0.03226505546 0.001500000013 0.01297435444" name="contact_base_link_neck_96_1" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.0444063805 -0.01049999999 0.1495317722" size="0.01639227197 0.001500000013 0.01297435444" name="contact_base_link_neck_96_2" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.02004273701 -0.01049999999 0.1754804811" size="0.0260072602 0.001500000013 0.01297435444" name="contact_base_link_neck_96_3" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.004645065405 -0.01349999999 0.08861286852" size="0.02842258941 0.001500000013 0.01395286829" name="contact_base_link_neck_104_0" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.02009394439 -0.01349999999 0.1165186051" size="0.03018570645 0.001500000013 0.01395286829" name="contact_base_link_neck_104_1" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.03631357104 -0.01349999999 0.1444243417" size="0.02247515321 0.001500000013 0.01395286829" name="contact_base_link_neck_104_2" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.02266083355 -0.01349999999 0.1723300783" size="0.02862584521 0.001500000013 0.01395286829" name="contact_base_link_neck_104_3" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="0.00394038856 0.01050000001 0.09763435444" size="0.01983131282 0.001500000013 0.01297435444" name="contact_base_link_neck_152_0" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.0221732934 0.01050000001 0.1235830633" size="0.03226505546 0.001500000013 0.01297435444" name="contact_base_link_neck_152_1" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.0444063805 0.01050000001 0.1495317722" size="0.01639227197 0.001500000013 0.01297435444" name="contact_base_link_neck_152_2" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <geom type="box" pos="-0.02004273701 0.01050000001 0.1754804811" size="0.0260072602 0.001500000013 0.01297435444" name="contact_base_link_neck_152_3" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      <body name="guide_outer_01" pos="0.2692867966 0.1065 -0.097">
+        <joint name="guide_outer_01_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 -2.980232727e-11 1.544988096e-17" mass="0.0054377426637865" fullinertia="6.2035580897799e-07 1.131050474084e-06 6.2035580897799e-07 2.559793812753e-21 3.1250755882513e-23 1.3404497528315e-21" />
+        <geom name="visual_guide_outer_01" type="mesh" mesh="guide_outer_01" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.02000000086 0.00549999997" pos="0 0 0" zaxis="0 1 0" name="contact_guide_outer_01" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_outer_02" pos="0.2692867966 0.08250000003 -0.097">
+        <joint name="guide_outer_02_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-5.551115123e-17 -2.980232727e-11 1.843143693e-18" mass="0.0054377426637865" fullinertia="6.2035580897799e-07 1.131050474084e-06 6.2035580897799e-07 -5.32937543558e-21 5.5575269496735e-23 9.2948635887917e-23" />
+        <geom name="visual_guide_outer_02" type="mesh" mesh="guide_outer_02" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.02000000086 0.00549999997" pos="0 0 0" zaxis="0 1 0" name="contact_guide_outer_02" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_outer_03" pos="0.2692867966 -0.08250000003 -0.097">
+        <joint name="guide_outer_03_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="5.551115123e-17 2.980232727e-11 2.710505431e-19" mass="0.0054377426637865" fullinertia="6.2035580897799e-07 1.131050474084e-06 6.2035580897799e-07 -5.32937543558e-21 5.5575269496735e-23 9.2948635887917e-23" />
+        <geom name="visual_guide_outer_03" type="mesh" mesh="guide_outer_03" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.02000000086 0.00549999997" pos="0 0 0" zaxis="0 1 0" name="contact_guide_outer_03" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_outer_04" pos="0.2692867966 -0.1065 -0.097">
+        <joint name="guide_outer_04_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-5.551115123e-17 -2.980232033e-11 1.843143693e-18" mass="0.0054377426637865" fullinertia="6.2035580897799e-07 1.131050474084e-06 6.2035580897799e-07 -5.32937543558e-21 5.5575269496735e-23 9.2948635887917e-23" />
+        <geom name="visual_guide_outer_04" type="mesh" mesh="guide_outer_04" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.02000000086 0.00549999997" pos="0 0 0" zaxis="0 1 0" name="contact_guide_outer_04" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_outer_05" pos="-0.2692867966 0.08250000003 -0.097">
+        <joint name="guide_outer_05_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-5.551115123e-17 -2.980232727e-11 1.626303259e-18" mass="0.0054377426637865" fullinertia="6.2035580897799e-07 1.131050474084e-06 6.2035580897799e-07 -5.2874998025561e-21 -5.5575269496735e-23 7.803500390327e-24" />
+        <geom name="visual_guide_outer_05" type="mesh" mesh="guide_outer_05" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.02000000086 0.00549999997" pos="0 0 0" zaxis="0 1 0" name="contact_guide_outer_05" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_outer_06" pos="-0.2692867966 -0.08249999997 -0.097">
+        <joint name="guide_outer_06_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-5.551115123e-17 -2.980232727e-11 1.843143693e-18" mass="0.0054377426637865" fullinertia="6.2035580897799e-07 1.131050474084e-06 6.2035580897799e-07 -5.2891451944645e-21 8.5992645584971e-24 7.65815419437e-23" />
+        <geom name="visual_guide_outer_06" type="mesh" mesh="guide_outer_06" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.02000000086 0.00549999997" pos="0 0 0" zaxis="0 1 0" name="contact_guide_outer_06" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_01" pos="0.200533078 0.101 -0.112">
+        <joint name="guide_middle_01_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 -2.607702942e-11 0" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 -7.22647594259e-22 3.6324441596865e-24 4.5306308139744e-24" />
+        <geom name="visual_guide_middle_01" type="mesh" mesh="guide_middle_01" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_01" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_02" pos="0.200533078 0.09000000003 -0.112">
+        <joint name="guide_middle_02_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 -2.607702942e-11 -1.734723476e-18" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 -7.2264534705596e-22 3.4195144790578e-24 6.0391294028133e-24" />
+        <geom name="visual_guide_middle_02" type="mesh" mesh="guide_middle_02" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_02" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_03" pos="0.150533078 0.101 -0.1185082909">
+        <joint name="guide_middle_03_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 -2.607702942e-11 0" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 -7.2254730729109e-22 -3.4407203343601e-25 4.4485591846853e-24" />
+        <geom name="visual_guide_middle_03" type="mesh" mesh="guide_middle_03" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_03" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_04" pos="0.150533078 0.08999999997 -0.1185082909">
+        <joint name="guide_middle_04_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-2.775557562e-17 2.607702942e-11 0" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 -7.2322828767139e-22 -1.351351996127e-23 1.8453863195025e-24" />
+        <geom name="visual_guide_middle_04" type="mesh" mesh="guide_middle_04" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_04" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_05" pos="-0.150533078 0.101 -0.1185082909">
+        <joint name="guide_middle_05_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 2.607702942e-11 0" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 7.1914216116401e-22 -3.6056918380581e-24 2.5850924710178e-24" />
+        <geom name="visual_guide_middle_05" type="mesh" mesh="guide_middle_05" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_05" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_06" pos="-0.150533078 0.09000000003 -0.1185082909">
+        <joint name="guide_middle_06_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-2.775557562e-17 -2.607702942e-11 3.469446952e-18" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 7.1974512499783e-22 1.2266152394243e-23 2.0162332195699e-24" />
+        <geom name="visual_guide_middle_06" type="mesh" mesh="guide_middle_06" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_06" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_07" pos="-0.200533078 0.101 -0.112">
+        <joint name="guide_middle_07_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="0 2.607702942e-11 0" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 7.197666381561e-22 -5.8889054854553e-24 3.9982220126249e-24" />
+        <geom name="visual_guide_middle_07" type="mesh" mesh="guide_middle_07" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_07" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_08" pos="-0.200533078 0.08999999997 -0.112">
+        <joint name="guide_middle_08_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="0 2.607702942e-11 0" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 7.1966977034614e-22 -1.5192272213568e-24 5.9574331842826e-24" />
+        <geom name="visual_guide_middle_08" type="mesh" mesh="guide_middle_08" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_08" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_01" pos="0.04676221886 0.1015000001 -0.1314084336">
+        <joint name="guide_inner_01_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-2.428612866e-17 -5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 -3.3443056238847e-23 -1.8793952142237e-25 -8.5777953567315e-26" />
+        <geom name="visual_guide_inner_01" type="mesh" mesh="guide_inner_01" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_01" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_02" pos="0.04676221886 0.09149999994 -0.1314084336">
+        <joint name="guide_inner_02_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.602085214e-17 5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 -3.435181055068e-23 1.2475676230079e-25 -1.7236183499568e-25" />
+        <geom name="visual_guide_inner_02" type="mesh" mesh="guide_inner_02" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_02" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_03" pos="0.01976221886 0.1015000001 -0.1314084336">
+        <joint name="guide_inner_03_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-2.775557562e-17 -5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 -3.4360753918881e-23 -5.9015515140594e-25 -5.2426589556083e-26" />
+        <geom name="visual_guide_inner_03" type="mesh" mesh="guide_inner_03" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_03" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_04" pos="0.01976221886 0.09149999994 -0.1314084336">
+        <joint name="guide_inner_04_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 -3.435181055068e-23 1.2475676230079e-25 -1.7236183499568e-25" />
+        <geom name="visual_guide_inner_04" type="mesh" mesh="guide_inner_04" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_04" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_05" pos="-0.01975782687 0.1015000001 -0.1314084336">
+        <joint name="guide_inner_05_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-2.775557562e-17 -5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 -3.4360753918881e-23 -5.9015515140594e-25 -5.2426589556083e-26" />
+        <geom name="visual_guide_inner_05" type="mesh" mesh="guide_inner_05" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_05" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_06" pos="-0.01975782687 0.09149999994 -0.1314084336">
+        <joint name="guide_inner_06_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 -3.435181055068e-23 1.2475676230079e-25 -1.7236183499568e-25" />
+        <geom name="visual_guide_inner_06" type="mesh" mesh="guide_inner_06" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_06" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_07" pos="-0.04675782687 0.1014999999 -0.1314084336">
+        <joint name="guide_inner_07_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 -3.435181055068e-23 1.2475676230079e-25 -1.7236183499568e-25" />
+        <geom name="visual_guide_inner_07" type="mesh" mesh="guide_inner_07" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_07" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_08" pos="-0.04675782687 0.09149999994 -0.1314084336">
+        <joint name="guide_inner_08_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 -3.435181055068e-23 1.2475676230079e-25 -1.7236183499568e-25" />
+        <geom name="visual_guide_inner_08" type="mesh" mesh="guide_inner_08" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_08" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_09" pos="0.200533078 -0.101 -0.112">
+        <joint name="guide_middle_09_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 2.607702942e-11 0" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 7.22647594259e-22 3.6324441596865e-24 -4.5306308139744e-24" />
+        <geom name="visual_guide_middle_09" type="mesh" mesh="guide_middle_01" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_09" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_10" pos="0.200533078 -0.09000000003 -0.112">
+        <joint name="guide_middle_10_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 2.607702942e-11 -1.734723476e-18" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 7.2264534705596e-22 3.4195144790578e-24 -6.0391294028133e-24" />
+        <geom name="visual_guide_middle_10" type="mesh" mesh="guide_middle_02" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_10" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_11" pos="0.150533078 -0.101 -0.1185082909">
+        <joint name="guide_middle_11_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 2.607702942e-11 0" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 7.2254730729109e-22 -3.4407203343601e-25 -4.4485591846853e-24" />
+        <geom name="visual_guide_middle_11" type="mesh" mesh="guide_middle_03" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_11" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_12" pos="0.150533078 -0.08999999997 -0.1185082909">
+        <joint name="guide_middle_12_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-2.775557562e-17 -2.607702942e-11 0" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 7.2322828767139e-22 -1.351351996127e-23 -1.8453863195025e-24" />
+        <geom name="visual_guide_middle_12" type="mesh" mesh="guide_middle_04" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_12" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_13" pos="-0.150533078 -0.101 -0.1185082909">
+        <joint name="guide_middle_13_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 -2.607702942e-11 0" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 -7.1914216116401e-22 -3.6056918380581e-24 -2.5850924710178e-24" />
+        <geom name="visual_guide_middle_13" type="mesh" mesh="guide_middle_05" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_13" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_14" pos="-0.150533078 -0.09000000003 -0.1185082909">
+        <joint name="guide_middle_14_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-2.775557562e-17 2.607702942e-11 3.469446952e-18" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 -7.1974512499783e-22 1.2266152394243e-23 -2.0162332195699e-24" />
+        <geom name="visual_guide_middle_14" type="mesh" mesh="guide_middle_06" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_14" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_15" pos="-0.200533078 -0.101 -0.112">
+        <joint name="guide_middle_15_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="0 -2.607702942e-11 0" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 -7.197666381561e-22 -5.8889054854553e-24 -3.9982220126249e-24" />
+        <geom name="visual_guide_middle_15" type="mesh" mesh="guide_middle_07" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_15" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_middle_16" pos="-0.200533078 -0.08999999997 -0.112">
+        <joint name="guide_middle_16_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="0 -2.607702942e-11 0" mass="0.0014444003947994" fullinertia="7.8358721410798e-08 1.4805104047001e-07 7.8358721410798e-08 -7.1966977034614e-22 -1.5192272213568e-24 -5.9574331842826e-24" />
+        <geom name="visual_guide_middle_16" type="mesh" mesh="guide_middle_08" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.01400000043 0.003000000026" pos="0 0 0" zaxis="0 1 0" name="contact_guide_middle_16" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_09" pos="0.04676221886 -0.1015000001 -0.1314084336">
+        <joint name="guide_inner_09_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-2.428612866e-17 5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 3.3443056238847e-23 -1.8793952142237e-25 8.5777953567315e-26" />
+        <geom name="visual_guide_inner_09" type="mesh" mesh="guide_inner_01" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_09" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_10" pos="0.04676221886 -0.09149999994 -0.1314084336">
+        <joint name="guide_inner_10_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.602085214e-17 -5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 3.435181055068e-23 1.2475676230079e-25 1.7236183499568e-25" />
+        <geom name="visual_guide_inner_10" type="mesh" mesh="guide_inner_02" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_10" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_11" pos="0.01976221886 -0.1015000001 -0.1314084336">
+        <joint name="guide_inner_11_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-2.775557562e-17 5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 3.4360753918881e-23 -5.9015515140594e-25 5.2426589556083e-26" />
+        <geom name="visual_guide_inner_11" type="mesh" mesh="guide_inner_03" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_11" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_12" pos="0.01976221886 -0.09149999994 -0.1314084336">
+        <joint name="guide_inner_12_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 -5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 3.435181055068e-23 1.2475676230079e-25 1.7236183499568e-25" />
+        <geom name="visual_guide_inner_12" type="mesh" mesh="guide_inner_04" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_12" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_13" pos="-0.01975782687 -0.1015000001 -0.1314084336">
+        <joint name="guide_inner_13_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="-2.775557562e-17 5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 3.4360753918881e-23 -5.9015515140594e-25 5.2426589556083e-26" />
+        <geom name="visual_guide_inner_13" type="mesh" mesh="guide_inner_05" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_13" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_14" pos="-0.01975782687 -0.09149999994 -0.1314084336">
+        <joint name="guide_inner_14_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 -5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 3.435181055068e-23 1.2475676230079e-25 1.7236183499568e-25" />
+        <geom name="visual_guide_inner_14" type="mesh" mesh="guide_inner_06" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_14" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_15" pos="-0.04675782687 -0.1014999999 -0.1314084336">
+        <joint name="guide_inner_15_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 -5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 3.435181055068e-23 1.2475676230079e-25 1.7236183499568e-25" />
+        <geom name="visual_guide_inner_15" type="mesh" mesh="guide_inner_07" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_15" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="guide_inner_16" pos="-0.04675782687 -0.09149999994 -0.1314084336">
+        <joint name="guide_inner_16_joint" type="hinge" axis="0 1 0" damping="0.000001" armature="0" />
+        <inertial pos="2.775557562e-17 -5.58793567e-11 0" mass="0.00027516986133232" fullinertia="4.3740542535734e-09 7.6015674211646e-09 4.3740542535734e-09 3.435181055068e-23 1.2475676230079e-25 1.7236183499568e-25" />
+        <geom name="visual_guide_inner_16" type="mesh" mesh="guide_inner_08" group="2" contype="0" conaffinity="0" rgba=".25 .32 .37 1" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.007000000216 0.002499999944" pos="0 0 0" zaxis="0 1 0" name="contact_guide_inner_16" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+      </body>
+      <body name="left_arm217" pos="-2.109423747e-15 0.1893 6.938893904e-17">
+        <joint name="left_arm217_joint" type="hinge" axis="0 1 0" />
+        <inertial pos="-0.1162937314 -0.007604774088 0.01014909026" mass="0.15843463544893" fullinertia="7.9721004704868e-05 0.0013877198963443 0.0013417962175618 6.2188060180911e-05 0.00012577145446436 -6.1217435119991e-06" />
+        <geom name="visual_left_arm217" type="mesh" mesh="left_arm217" group="2" contype="0" conaffinity="0" rgba=".18 .52 .68 1" />
+        <geom type="cylinder" size="0.007 0.1085" pos="-0.1080466665 -0.007604774088 0.009907969204" zaxis="-0.9958218113 0 0.09131768852" name="contact_left_arm217" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+        <body name="left_carrier" pos="-0.216093333 -7.771561172e-16 0.01981593841">
+          <joint name="left_carrier_joint" type="hinge" axis="0 1 0" />
+          <inertial pos="0.1272396438 0.01983033049 -0.1008963227" mass="0.38503414809808" fullinertia="0.0018131753449818 0.0045484313830068 0.0028766066479574 -0.00025235686562338 0.002080855985953 0.00019424073863344" />
+          <geom name="visual_left_carrier" type="mesh" mesh="left_carrier" group="2" contype="0" conaffinity="0" rgba=".60 .66 .70 1" />
+          <geom type="cylinder" size="0.007 0.129" pos="0.1015110343 0.01983033049 -0.07960219789" zaxis="0.7869072429 0 -0.6170713015" name="contact_left_carrier" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+          <body name="left_bar100" pos="-0.03170400687 -0.04119504684 0.05093972859">
+            <joint name="left_bar100_joint" type="hinge" axis="0 1 0" />
+            <inertial pos="0.04984605554 0.04151251602 -0.004338967578" mass="0.030742535440413" fullinertia="4.8521141820648e-06 6.5282021383014e-05 6.7998900971395e-05 2.4817539673238e-07 5.5387291576538e-06 -2.1602910498465e-08" />
+            <geom name="visual_left_bar100" type="mesh" mesh="left_bar100" group="2" contype="0" conaffinity="0" rgba=".60 .66 .70 1" />
+            <geom type="cylinder" size="0.007 0.05" pos="0.04981163871 0.04151251602 -0.004335971492" zaxis="0.9962327742 0 -0.08671942985" name="contact_left_bar100" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+            <site name="closure_1_1" pos="0.09962327742 0.04689504684 -0.008671942985" size=".002" group="4" rgba=".9 .4 .1 0" />
+          </body>
+          <body name="left_wheel" pos="0.2030220687 0.04499999981 -0.1592043958">
+            <joint name="left_wheel_joint" type="hinge" axis="0 1 0" />
+            <inertial pos="0 0.0005671942627 0" mass="0.02778212301985" fullinertia="2.9193624400155e-05 5.5826839739094e-05 2.9193624400155e-05 -3.4753210146781e-21 4.352534317634e-21 -2.0547586457458e-22" />
+            <geom name="visual_left_wheel" type="mesh" mesh="left_wheel" group="2" contype="0" conaffinity="0" rgba=".09 .10 .12 1" />
+            <geom type="ellipsoid" size=".05 .05 .0125" pos="0 0 0" zaxis="0 1 0" name="contact_left_wheel" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+          </body>
+          <body name="left_spring_barrel" pos="0.05665732149 -0.01385 -0.04442913371">
+            <joint name="left_spring_barrel_joint" type="hinge" axis="0 1 0" />
+            <inertial pos="0.06688805368 0.00675 -0.01099381721" mass="0.070601801101772" fullinertia="4.8993041265724e-06 0.0001077615337178 0.00010491661711327 -2.1920072000089e-20 1.6895414470202e-05 3.3097194090143e-21" />
+            <geom name="visual_left_spring_barrel" type="mesh" mesh="left_spring_barrel" group="2" contype="0" conaffinity="0" rgba=".77 .60 .28 1" />
+            <body name="left_spring_rod" pos="0.07039284098 0.00675 -0.01156986912">
+              <joint name="left_spring_rod_joint" type="slide" axis="0.9867603112 0 -0.1621853515" limited="true" range="-0.007674654403 0.0623253456" />
+              <inertial pos="0.05606718081 -5.551115123e-17 -0.009215282903" mass="0.010849422648547" fullinertia="3.3269357908974e-07 8.1258898598618e-06 7.8402538305171e-06 -6.9658841839455e-22 1.26821385509e-06 5.9691686694873e-23" />
+              <geom name="visual_left_spring_rod" type="mesh" mesh="left_spring_rod" group="2" contype="0" conaffinity="0" rgba=".77 .60 .28 1" />
+              <site name="closure_3_2" pos="0.08519424565 -0.00275 -0.01400264939" size=".002" group="4" rgba=".9 .4 .1 0" />
+            </body>
+          </body>
+        </body>
+        <site name="closure_2_1" pos="-0.1164700556 -0.0063 0.01114399542" size=".002" group="4" rgba=".9 .4 .1 0" />
+        <site name="closure_3_1" pos="-0.003848924917 -0.00985 -0.05018571381" size=".002" group="4" rgba=".9 .4 .1 0" />
+      </body>
+      <body name="left_arm117" pos="-2.109423747e-15 0.1893 6.938893904e-17">
+        <joint name="left_arm117_joint" type="hinge" axis="0 1 0" />
+        <inertial pos="0.03038083956 0.003049192698 -0.00286484321" mass="0.066706103170643" fullinertia="5.225745572832e-05 0.00016600787915813 0.00019525944212001 -7.2775320229169e-06 1.3636804056917e-05 6.8625587385337e-07" />
+        <geom name="visual_left_arm117" type="mesh" mesh="left_arm117" group="2" contype="0" conaffinity="0" rgba=".18 .52 .68 1" />
+        <geom type="cylinder" size="0.007 0.0585" pos="0.05824162928 0.003049192698 -0.005492050505" zaxis="0.9955834065 0 -0.09388120521" name="contact_left_arm117" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+        <body name="left_bar139" pos="0.1164832586 -0.0056 -0.01098410101">
+          <joint name="left_bar139_joint" type="hinge" axis="0 1 0" />
+          <inertial pos="-0.08263723707 0.002914329687 -0.04256126184" mass="0.028181711720243" fullinertia="1.8063451889115e-05 7.361849392358e-05 5.982431416824e-05 3.9389267840152e-06 -2.9273626086626e-05 2.0286943919564e-06" />
+          <geom name="visual_left_bar139" type="mesh" mesh="left_bar139" group="2" contype="0" conaffinity="0" rgba=".60 .66 .70 1" />
+          <geom type="cylinder" size="0.007 0.0695" pos="-0.06178660371 0.002914329687 -0.03182240723" zaxis="-0.8890158807 0 -0.4578763631" name="contact_left_bar139" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+          <body name="left_rocker" pos="-0.1235732074 0.0113 -0.06364481447">
+            <joint name="left_rocker_joint" type="hinge" axis="0 1 0" />
+            <inertial pos="-0.08495945812 0.001382056943 0.06984356984" mass="0.038276519799383" fullinertia="5.5238115034461e-05 0.00012010143868498 6.8680061283656e-05 -1.325404477242e-06 5.6957981849808e-05 8.6454789161079e-07" />
+            <geom name="visual_left_rocker" type="mesh" mesh="left_rocker" group="2" contype="0" conaffinity="0" rgba=".60 .66 .70 1" />
+            <geom type="cylinder" size="0.007 0.09822814377" pos="-0.07054205681 0.001382056943 0.06835631975" zaxis="-0.7181450662 0 0.6958934285" name="contact_left_rocker" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+            <site name="closure_1_2" pos="-0.1410841136 -1.110223025e-16 0.1367126395" size=".002" group="4" rgba=".9 .4 .1 0" />
+            <site name="closure_2_2" pos="-0.1093801068 -0.012 0.0857729109" size=".002" group="4" rgba=".9 .4 .1 0" />
+          </body>
+        </body>
+      </body>
+      <body name="right_arm217" pos="2.102484853e-15 -0.1893 -6.938893904e-17">
+        <joint name="right_arm217_joint" type="hinge" axis="0 1 0" />
+        <inertial pos="-0.1162937314 0.007604774088 0.01014909026" mass="0.15843463544893" fullinertia="7.9721004704868e-05 0.0013877198963443 0.0013417962175618 -6.2188060180911e-05 0.00012577145446436 6.1217435119991e-06" />
+        <geom name="visual_right_arm217" type="mesh" mesh="right_arm217" group="2" contype="0" conaffinity="0" rgba=".18 .52 .68 1" />
+        <geom type="cylinder" size="0.007 0.1085" pos="-0.1080466665 0.007604774088 0.009907969204" zaxis="-0.9958218113 0 0.09131768852" name="contact_right_arm217" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+        <body name="right_carrier" pos="-0.216093333 -3.816391647e-15 0.01981593841">
+          <joint name="right_carrier_joint" type="hinge" axis="0 1 0" />
+          <inertial pos="0.126919366 -0.01983033025 -0.1008930827" mass="0.38503414113192" fullinertia="0.0018130578638783 0.0045295553527527 0.0028578480975775 0.00025214866357238 0.0020749616354667 -0.00019423864095709" />
+          <geom name="visual_right_carrier" type="mesh" mesh="right_carrier" group="2" contype="0" conaffinity="0" rgba=".60 .66 .70 1" />
+          <geom type="cylinder" size="0.007 0.129" pos="0.1015110343 -0.01983033025 -0.07960219789" zaxis="0.7869072429 0 -0.6170713015" name="contact_right_carrier" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+          <body name="right_bar100" pos="-0.03170400687 0.04119504684 0.05093972859">
+            <joint name="right_bar100_joint" type="hinge" axis="0 1 0" />
+            <inertial pos="0.04984605531 -0.04151251592 -0.004338967231" mass="0.030742535288796" fullinertia="4.8521141042077e-06 6.5282021014217e-05 6.7998900520643e-05 -2.4817550876471e-07 5.5387291330673e-06 2.1603102207341e-08" />
+            <geom name="visual_right_bar100" type="mesh" mesh="right_bar100" group="2" contype="0" conaffinity="0" rgba=".60 .66 .70 1" />
+            <geom type="cylinder" size="0.007 0.05" pos="0.04981163871 -0.04151251592 -0.004335971492" zaxis="0.9962327742 0 -0.08671942985" name="contact_right_bar100" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+            <site name="closure_4_1" pos="0.09962327742 -0.04689504684 -0.008671942985" size=".002" group="4" rgba=".9 .4 .1 0" />
+          </body>
+          <body name="right_wheel" pos="0.2030220687 -0.04499999981 -0.1592043958">
+            <joint name="right_wheel_joint" type="hinge" axis="0 1 0" />
+            <inertial pos="2.636779683e-16 -0.0005671942627 0" mass="0.02778212301985" fullinertia="2.9193624400155e-05 5.5826839739094e-05 2.9193624400155e-05 -5.524142236497e-19 -5.9744223794286e-21 -1.3806200808257e-21" />
+            <geom name="visual_right_wheel" type="mesh" mesh="right_wheel" group="2" contype="0" conaffinity="0" rgba=".09 .10 .12 1" />
+            <geom type="ellipsoid" size=".05 .05 .0125" pos="0 0 0" zaxis="0 1 0" name="contact_right_wheel" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+          </body>
+          <body name="right_spring_barrel" pos="0.05665732149 0.01385 -0.04442913371">
+            <joint name="right_spring_barrel_joint" type="hinge" axis="0 1 0" />
+            <inertial pos="0.06688805368 -0.00675 -0.01099381721" mass="0.070601801101772" fullinertia="4.8993041265724e-06 0.0001077615337178 0.00010491661711327 -2.1201972382146e-18 1.6895414470202e-05 3.4743999027861e-19" />
+            <geom name="visual_right_spring_barrel" type="mesh" mesh="right_spring_barrel" group="2" contype="0" conaffinity="0" rgba=".77 .60 .28 1" />
+            <body name="right_spring_rod" pos="0.07039284098 -0.00675 -0.01156986912">
+              <joint name="right_spring_rod_joint" type="slide" axis="0.9867603112 0 -0.1621853515" limited="true" range="-0.007674654403 0.0623253456" />
+              <inertial pos="0.05606718081 1.179611964e-15 -0.009215282903" mass="0.010849422648547" fullinertia="3.3269357908974e-07 8.1258898598618e-06 7.8402538305171e-06 -1.616561823416e-19 1.26821385509e-06 2.6279894250444e-20" />
+              <geom name="visual_right_spring_rod" type="mesh" mesh="right_spring_rod" group="2" contype="0" conaffinity="0" rgba=".77 .60 .28 1" />
+              <site name="closure_6_2" pos="0.08519424565 0.00275 -0.01400264939" size=".002" group="4" rgba=".9 .4 .1 0" />
+            </body>
+          </body>
+        </body>
+        <site name="closure_5_1" pos="-0.1164700556 0.0063 0.01114399542" size=".002" group="4" rgba=".9 .4 .1 0" />
+        <site name="closure_6_1" pos="-0.003848924917 0.00985 -0.05018571381" size=".002" group="4" rgba=".9 .4 .1 0" />
+      </body>
+      <body name="right_arm117" pos="2.102484853e-15 -0.1893 -6.938893904e-17">
+        <joint name="right_arm117_joint" type="hinge" axis="0 1 0" />
+        <inertial pos="0.0285578157 -0.003602675853 -0.002692935964" mass="0.070964370143813" fullinertia="5.3333639874165e-05 0.00017111326074946 0.00019999729016997 6.1558497969926e-06 1.3985188400101e-05 -5.8048314154922e-07" />
+        <geom name="visual_right_arm117" type="mesh" mesh="right_arm117" group="2" contype="0" conaffinity="0" rgba=".18 .52 .68 1" />
+        <geom type="cylinder" size="0.007 0.0585" pos="0.05824162928 -0.003602675853 -0.005492050505" zaxis="0.9955834065 0 -0.09388120521" name="contact_right_arm117" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+        <body name="right_bar139" pos="0.1164832586 0.0056 -0.01098410101">
+          <joint name="right_bar139_joint" type="hinge" axis="0 1 0" />
+          <inertial pos="-0.08263723708 -0.00291432963 -0.0425612616" mass="0.028181711642386" fullinertia="1.806345158998e-05 7.3618493841625e-05 5.9824314291172e-05 -3.9389267856543e-06 -2.9273625877641e-05 -2.0286942575504e-06" />
+          <geom name="visual_right_bar139" type="mesh" mesh="right_bar139" group="2" contype="0" conaffinity="0" rgba=".60 .66 .70 1" />
+          <geom type="cylinder" size="0.007 0.0695" pos="-0.06178660371 -0.00291432963 -0.03182240723" zaxis="-0.8890158807 0 -0.4578763631" name="contact_right_bar139" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+          <body name="right_rocker" pos="-0.1235732074 -0.0113 -0.06364481447">
+            <joint name="right_rocker_joint" type="hinge" axis="0 1 0" />
+            <inertial pos="-0.08495945816 -0.001382056921 0.06984356994" mass="0.038276519721526" fullinertia="5.5238115157394e-05 0.00012010143897182 6.8680061406588e-05 1.3254044653585e-06 5.6957982013717e-05 -8.6454785637019e-07" />
+            <geom name="visual_right_rocker" type="mesh" mesh="right_rocker" group="2" contype="0" conaffinity="0" rgba=".60 .66 .70 1" />
+            <geom type="cylinder" size="0.007 0.09822814377" pos="-0.07054205681 -0.001382056921 0.06835631975" zaxis="-0.7181450662 0 0.6958934285" name="contact_right_rocker" group="3" rgba="0 0 0 0" contype="2" conaffinity="1" />
+            <site name="closure_4_2" pos="-0.1410841136 -2.855354841e-15 0.1367126395" size=".002" group="4" rgba=".9 .4 .1 0" />
+            <site name="closure_5_2" pos="-0.1093801068 0.012 0.0857729109" size=".002" group="4" rgba=".9 .4 .1 0" />
+          </body>
+        </body>
+      </body>
+      <geom name="visual_base_link" type="mesh" mesh="base_link" rgba="0.309803922 0.356862745 0.403921569 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_light_mount" type="mesh" mesh="light_mount" rgba="0.184313725 0.22745098 0.274509804 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_light_strip" type="mesh" mesh="light_strip" rgba="0.105882353 0.623529412 0.678431373 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_chassis_electronics" type="mesh" mesh="chassis_electronics" rgba="0.184313725 0.278431373 0.290196078 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_lower_cover" type="mesh" mesh="lower_cover" rgba="0.29 0.32 0.35 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_base_mount_hardware" type="mesh" mesh="base_mount_hardware" rgba="0.53 0.57 0.61 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_mount_bracket" type="mesh" mesh="mount_bracket" rgba="0.38 0.41 0.44 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_mount_rim" type="mesh" mesh="mount_rim" rgba="0.57 0.61 0.63 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_mount_bearing" type="mesh" mesh="mount_bearing" rgba="0.31 0.34 0.37 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_gooseneck_plates" type="mesh" mesh="gooseneck_plates" pos="-0.0252150329 0.00549999975 0.180482372" rgba="0.34 0.38 0.42 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_gooseneck_hardware" type="mesh" mesh="gooseneck_hardware" pos="-0.0252150329 0.00549999975 0.180482372" rgba="0.66 0.69 0.72 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_gimbal_exterior_panel" type="mesh" mesh="gimbal_exterior_panel" pos="0.0182730179 0 0.180982024" rgba="0.22 0.26 0.29 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_gimbal_exterior_optics" type="mesh" mesh="gimbal_exterior_optics" pos="0.0182730179 0 0.180982024" rgba="0.115 0.15 0.16 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_gimbal_exterior_trim" type="mesh" mesh="gimbal_exterior_trim" pos="0.0182730179 0 0.180982024" rgba="0.28 0.3 0.33 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_gimbal_exterior_alloy" type="mesh" mesh="gimbal_exterior_alloy" pos="0.0182730179 0 0.180982024" rgba="0.65 0.67 0.7 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_gimbal_exterior_dark" type="mesh" mesh="gimbal_exterior_dark" pos="0.0182730179 0 0.180982024" rgba="0.135 0.15 0.17 1" group="2" contype="0" conaffinity="0" />
+      <geom name="visual_computer_case_graphite" type="mesh" mesh="computer_case_graphite" pos="-0.0501836086 -0.0695718263 0.19892003" rgba="0.3 0.31 0.34 1" group="2" contype="0" conaffinity="0" />
+    </body>
+  </worldbody>
+  <equality>
+    <connect name="closure_1" site1="closure_1_1" site2="closure_1_2" solref=".003 1" />
+    <connect name="closure_2" site1="closure_2_1" site2="closure_2_2" solref=".003 1" />
+    <connect name="closure_3" site1="closure_3_1" site2="closure_3_2" solref=".003 1" />
+    <connect name="closure_4" site1="closure_4_1" site2="closure_4_2" solref=".003 1" />
+    <connect name="closure_5" site1="closure_5_1" site2="closure_5_2" solref=".003 1" />
+    <connect name="closure_6" site1="closure_6_1" site2="closure_6_2" solref=".003 1" />
+    <weld name="preview_stand" body1="base_link" active="false" solref=".002 1" />
+  </equality>
+  <actuator>
+    <motor name="left_arm217_torque" joint="left_arm217_joint" gear="1" />
+    <motor name="left_arm117_torque" joint="left_arm117_joint" gear="1" />
+    <motor name="left_wheel_torque" joint="left_wheel_joint" gear="1" />
+    <motor name="right_arm217_torque" joint="right_arm217_joint" gear="1" />
+    <motor name="right_arm117_torque" joint="right_arm117_joint" gear="1" />
+    <motor name="right_wheel_torque" joint="right_wheel_joint" gear="1" />
+  </actuator>
+</mujoco>

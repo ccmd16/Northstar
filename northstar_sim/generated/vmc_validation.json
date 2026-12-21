@@ -1,0 +1,12 @@
+{
+  "valid_poses": 273,
+  "out_of_range_rejected": true,
+  "max_error": {
+    "length_mm": 6.473064422607422e-05,
+    "angle_rad": 5.960464477539063e-08,
+    "virtual_work_w": 8.433882157306803e-06,
+    "fk_power_w": 0.0005335870277676236,
+    "force_n": 2.2318952119348978e-05,
+    "swing_nm": 1.1661482233193965e-06
+  }
+}

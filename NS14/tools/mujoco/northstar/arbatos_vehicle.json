@@ -1,0 +1,77 @@
+{
+  "name": "北极星",
+  "controller_profile": "northstar",
+  "scene": "northstar_scene.xml",
+  "mass_kg": 18,
+  "chassis_mass_kg": 14,
+  "body_profiles": {
+    "complete": {
+      "drive_lag_s": 0.26, "front_fold_rad": 0.35, "traction_pitch_rad": 0.45,
+      "climb_reach_m": 0.16, "climb_lead_s": 0.0
+    },
+    "chassis": {
+      "drive_lag_s": 0.20, "front_fold_rad": 0.25, "traction_pitch_rad": 0.70,
+      "climb_reach_m": 0.25, "climb_lead_s": 0.145
+    }
+  },
+  "head_pitch_pivot_m": [0.0, 0.0, 0.1803],
+  "head_pitch_faces": {
+    "chassis_electronics": {"count": 342208, "ranges": [[26224, 309852]]},
+    "gimbal_exterior_trim": {"count": 9571, "ranges": [[0, 3343], [3938, 4614]]},
+    "gimbal_exterior_alloy": {"count": 63319, "ranges": [[2339, 16434], [62266, 63319]]},
+    "gooseneck_hardware": {"count": 18384, "ranges": [[4512, 4904], [6136, 6528], [7760, 9560], [11918, 12426], [13552, 15076]]}
+  },
+  "head_pitch_range_deg": [-20.0, 17.0],
+  "spin_rate_radps": 4.0,
+  "spin_response": {
+    "crawl": {"spin_rate_radps": 2.5, "lag_s": 0.20, "reversal_accel_mps2": 1.0},
+    "reference_length_m": 0.20, "lag_per_m": -0.48, "reversal_accel_mps2": 3.5
+  },
+  "wheel_radius_m": 0.05,
+  "wheels": ["left_wheel", "right_wheel"],
+  "motors": ["left_arm217_joint", "left_arm117_joint", "left_wheel_joint", "right_arm217_joint", "right_arm117_joint", "right_wheel_joint"],
+  "axis_signs": [-1, -1, -1, 1, 1, 1],
+  "drive_joint_physics": {
+    "hip": {"armature": 0.030, "damping": 0.2, "frictionloss": 1.8},
+    "wheel": {"armature": 0.009, "damping": 0.02, "frictionloss": 0.19}
+  },
+  "leg_geometry_m": [0.21715222, 0.25865865, 0.258, 0.217],
+  "encoder_front_rad": 1.47984987,
+  "encoder_back_rad": -1.66224141,
+  "track_m": 0.4686,
+  "gas_upper_body": ["left_arm217", "right_arm217"],
+  "gas_lower_body": ["left_carrier", "right_carrier"],
+  "gas_upper_xz_m": [-0.003848925, -0.050185714],
+  "gas_lower_xz_m": [0.056657321, -0.044429134],
+  "gas_force_n": 300.0,
+  "initial_drive_speed_mps": 0.65,
+  "course_presets": {
+    "start": {"drive_speed_mps": 0.65, "leg_length_m": 0.20},
+    "rough": {"drive_speed_mps": 0.65, "leg_length_m": 0.20},
+    "playground": {"drive_speed_mps": 2.50, "leg_length_m": 0.20},
+    "rmul_entry": {"drive_speed_mps": 0.78, "leg_length_m": 0.31},
+    "rmul2026": {"drive_speed_mps": 0.65, "leg_length_m": 0.20},
+    "rmul_high": {"drive_speed_mps": 0.63, "leg_length_m": 0.31},
+    "step_climb": {"drive_speed_mps": 0.50, "leg_length_m": 0.31},
+    "step_auto": {"drive_speed_mps": 0.55, "leg_length_m": 0.31},
+    "climb200": {"drive_speed_mps": 0.65, "leg_length_m": 0.31}
+  },
+  "initial_pose": "standing",
+  "prone_joints_rad": [-0.62, -1.38, 0.62, 1.38],
+  "knee_range": "cad120",
+  "wheel_motor": {"output_nm_per_a": 0.3, "reduction": null},
+  "knee_stops": {
+    "joint": "carrier_joint", "slide": "spring_rod_joint",
+    "range_rad": {"stop180": [0.18524062, 1.01362749], "cad120": [-0.09230333, 1.01362749], "upstream": [0.09229240, 1.01362749]}
+  },
+  "balance": {"theta0": 0.27667526, "support_n": 87.0, "length_kp": 1400.0, "length_kd": 90.0, "tp0": 4.04422346, "wheel0": 0.0,
+    "negative_k": [[29.35982696, 3.14604859, 5.71061451, 15.21663152, -51.64013694, -9.21067098], [18.29112721, 1.43960616, 3.17820906, 8.04636433, 109.73619589, 14.79566922]], "radius_m": 0.05},
+  "standing_z_m": 0.242393787,
+  "standing_joints_rad_or_m": {
+    "arm217": -0.053493958, "arm117": 0.421086856, "carrier": 0.279357691,
+    "bar100": -0.279357690, "spring_barrel": -0.373723302, "spring_rod": 0.012759862,
+    "bar139": -0.279361774, "rocker": 0.084138651
+  },
+  "roller_prefix": "contact_guide_",
+  "assumptions": "整车18千克，驱动轮直径100毫米。轮端电功率沿用参考车M3508拟合模型和减速比，仅用于显示和记录。每侧300牛气弹簧、髋连续20及短时40牛米沿用原仿真假设，髋轴等效惯量、关节阻尼和摩擦沿用参考车，轮轴折算惯量0.009 kg·m²按仿真落地响应暂定。北极星选用原程序120毫米收腿方案，转角按本车连杆换算，长端按气弹簧70毫米行程换算。实物推力、传动比、电机曲线与总线功率待测。"
+}

@@ -1,0 +1,13 @@
+{
+  "http_ok": true,
+  "camera_views_checked": [
+    "side",
+    "front",
+    "perspective"
+  ],
+  "mjcf_reload_ok": true,
+  "mesh_missing": [],
+  "inertia_math_valid": true,
+  "physics_stepped": false,
+  "balance_validated": false
+}

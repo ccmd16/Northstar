@@ -1,0 +1,19 @@
+Start testing: Dec 12 11:03 ¤¤??­ã??
+----------------------------------------------------------
+1/1 Testing: ns_tests
+1/1 Test: ns_tests
+Command: "G:/ChatGPT/rmç”µæŽ§/northstar_sim/build/cmake/ns_tests.exe"
+Directory: G:/ChatGPT/rmç”µæŽ§/northstar_sim/build/cmake
+"ns_tests" start time: Dec 12 11:03 ¤¤??­ã??
+Output:
+----------------------------------------------------------
+517 assertions passed, 64 feedback masks, 8 gate sequences, 12 injected faults
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"ns_tests" end time: Dec 12 11:03 ¤¤??­ã??
+"ns_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 12 11:03 ¤¤??­ã??
