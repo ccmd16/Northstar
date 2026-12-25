@@ -1,0 +1,14 @@
+# Local build and capture outputs
+/build/
+/cmake-build-*/
+/.cache/
+__pycache__/
+*.py[cod]
+*.elf
+*.bin
+*.hex
+*.o
+*.map
+*.log
+.vscode/
+.idea/

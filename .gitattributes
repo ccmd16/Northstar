@@ -6,3 +6,5 @@
 /北极星_带气弹簧联调/** -text
 /README.md text eol=lf
 /NS14-快照说明.md text eol=lf
+/northstar-fw/** text eol=lf
+/.gitignore text eol=lf

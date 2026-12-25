@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "project": "northstar-fw",
+  "firmware_profile": "stage07_silent_readonly_diag",
+  "vehicle": "北极星",
+  "baseline_source": {
+    "repository": "https://github.com/magixx259/Northstar",
+    "commit": "05f30ddd248a271844e396d58f095fdb9ddd017e",
+    "last_hardware_observation_at": "2026-12-22T05:25:34+08:00",
+    "remote_checked_at": "2026-12-22T20:54:00+08:00"
+  },
+  "current_stage": "07_mechanical_zero",
+  "competition_profile": {
+    "event": "RMUL 2027 3V3",
+    "role": "infantry",
+    "mandatory_targets": [
+      "fixed_leg_height_six_marker_slalom",
+      "compliant_upper_assembly_display"
+    ],
+    "optional_targets": [
+      "guide_wheel_assisted_200mm_step"
+    ],
+    "excluded_maneuvers": [
+      "active_jump",
+      "250mm_tunnel_crouch"
+    ],
+    "chassis_power_limit_candidates_w": [
+      75,
+      90
+    ],
+    "referee_power_verified_on_vehicle": false
+  },
+  "board": {
+    "family": "DM-MC02-H7",
+    "mcu": "STM32H723VGT6",
+    "hse_hz": 24000000,
+    "flash_sector0_base": "0x08000000",
+    "flash_sector0_bytes": 131072,
+    "imu": "BMI088",
+    "imu_bus": "SPI2",
+    "log_uart": {
+      "peripheral": "USART1",
+      "tx_pin": "PA9",
+      "baud": 115200,
+      "format": "8N1"
+    },
+    "power_pins": {
+      "peripheral_5v_en": "PC15",
+      "controllable_out1_en": "PC14",
+      "controllable_out2_en": "PC13",
+      "boot_out1_enabled": false,
+      "boot_out2_enabled": false
+    },
+    "body_axis_mapping": null,
+    "body_imu_bias": null,
+    "temporary_static_observation_only": {
+      "usable_for_calibration": false,
+      "pitch_deg_approx": -0.8,
+      "roll_deg_approx": 3.15,
+      "note": "主控临时安装静置采样，禁止作为正式零偏"
+    }
+  },
+  "drive_bus": {
+    "port": "CAN1",
+    "rx_pin": "PD0",
+    "tx_pin": "PD1",
+    "bitrate_bps": 1000000,
+    "frame_format": "classic_standard",
+    "boot_bus_mode": "listen_only_tx_disconnected",
+    "observed_reference": "03-06"
+  },
+  "chassis": {
+    "reported_kg": 14.85,
+    "weighing_includes": [
+      "TB47S"
+    ],
+    "no_upper_assembly": true,
+    "match_ready_mass_kg": null,
+    "match_ready_com_m": null,
+    "gas_spring_count": 2,
+    "nominal_gas_spring_n_each": 300,
+    "installed_force_stroke_curve": null,
+    "one_side_moving_group_kg": 3.1405,
+    "one_side_including_connectors_kg": 3.65,
+    "wheel_gear_ratio_measured": null,
+    "loaded_wheel_radius_m": null
+  },
+  "actuators": [
+    {
+      "channel": "W1",
+      "placement": "左轮",
+      "driver": "M3508/C620",
+      "protocol": "DJI_C620",
+      "setting_id": 1,
+      "feedback_id": 513,
+      "feedback_id_hex": "0x201",
+      "mode": "C620",
+      "observed_manual_forward_sign": -1,
+      "observed_rotor_rpm": -1327,
+      "output_polarity": null,
+      "encoder_mechanical_zero_rad": null,
+      "kinematic_scale": null,
+      "travel_bounds_rad": null,
+      "candidate_urdf_axis": null
+    },
+    {
+      "channel": "W2",
+      "placement": "右轮",
+      "driver": "M3508/C620",
+      "protocol": "DJI_C620",
+      "setting_id": 2,
+      "feedback_id": 514,
+      "feedback_id_hex": "0x202",
+      "mode": "C620",
+      "observed_manual_forward_sign": 1,
+      "observed_rotor_rpm": 1414,
+      "output_polarity": null,
+      "encoder_mechanical_zero_rad": null,
+      "kinematic_scale": null,
+      "travel_bounds_rad": null,
+      "candidate_urdf_axis": null
+    },
+    {
+      "channel": "J3",
+      "placement": "左前",
+      "driver": "J8009-2EC 6415/006",
+      "protocol": "DAMIAO_MIT",
+      "setting_id": 3,
+      "feedback_id": 19,
+      "feedback_id_hex": "0x013",
+      "mode": "MIT",
+      "protocol_mapping_full_scale": {
+        "pmax_rad": 12.5,
+        "vmax_rad_s": 45.0,
+        "tmax_nm": 54.0,
+        "is_safety_limit": false
+      },
+      "observed_manual_forward_sign": -1,
+      "observed_manual_swing_peak_deg": -32.11,
+      "output_polarity": null,
+      "encoder_mechanical_zero_rad": null,
+      "kinematic_scale": null,
+      "travel_bounds_rad": null,
+      "candidate_urdf_axis": "arm117"
+    },
+    {
+      "channel": "J4",
+      "placement": "左后",
+      "driver": "J8009-2EC 7318/009",
+      "protocol": "DAMIAO_MIT",
+      "setting_id": 4,
+      "feedback_id": 20,
+      "feedback_id_hex": "0x014",
+      "mode": "MIT",
+      "protocol_mapping_full_scale": {
+        "pmax_rad": 12.5,
+        "vmax_rad_s": 45.0,
+        "tmax_nm": 54.0,
+        "is_safety_limit": false
+      },
+      "observed_manual_forward_sign": -1,
+      "observed_manual_swing_peak_deg": -31.06,
+      "output_polarity": null,
+      "encoder_mechanical_zero_rad": null,
+      "kinematic_scale": null,
+      "travel_bounds_rad": null,
+      "candidate_urdf_axis": "arm217"
+    },
+    {
+      "channel": "J5",
+      "placement": "右前",
+      "driver": "J8009-2EC 6415/006",
+      "protocol": "DAMIAO_MIT",
+      "setting_id": 5,
+      "feedback_id": 21,
+      "feedback_id_hex": "0x015",
+      "mode": "MIT",
+      "protocol_mapping_full_scale": {
+        "pmax_rad": 12.5,
+        "vmax_rad_s": 45.0,
+        "tmax_nm": 54.0,
+        "is_safety_limit": false
+      },
+      "observed_manual_forward_sign": 1,
+      "observed_manual_swing_peak_deg": 44.15,
+      "output_polarity": null,
+      "encoder_mechanical_zero_rad": null,
+      "kinematic_scale": null,
+      "travel_bounds_rad": null,
+      "candidate_urdf_axis": "arm117"
+    },
+    {
+      "channel": "J6",
+      "placement": "右后",
+      "driver": "J8009-2EC 7318/009",
+      "protocol": "DAMIAO_MIT",
+      "setting_id": 6,
+      "feedback_id": 22,
+      "feedback_id_hex": "0x016",
+      "mode": "MIT",
+      "protocol_mapping_full_scale": {
+        "pmax_rad": 12.5,
+        "vmax_rad_s": 45.0,
+        "tmax_nm": 54.0,
+        "is_safety_limit": false
+      },
+      "observed_manual_forward_sign": 1,
+      "observed_manual_swing_peak_deg": 45.35,
+      "output_polarity": null,
+      "encoder_mechanical_zero_rad": null,
+      "kinematic_scale": null,
+      "travel_bounds_rad": null,
+      "candidate_urdf_axis": "arm217"
+    }
+  ],
+  "timeliness_policy": {
+    "wheel_fresh_max_ms": 5,
+    "wheel_warn_max_ms": 25,
+    "hip_active_fresh_max_ms": 25,
+    "hip_active_warn_max_ms": 100,
+    "hip_passive_poll_fresh_max_ms": 1000,
+    "hip_passive_poll_warn_max_ms": 2500
+  },
+  "remote": {
+    "primary_target": "DT7/DR16 DBUS",
+    "dbus_board_pin": "PD2 (UART5_RX via Q1 inverter)",
+    "debug_reference": "ELRS/CRSF",
+    "source_switching": null,
+    "on_vehicle_signal_verified": false,
+    "on_vehicle_failsafe_verified": false
+  },
+  "safety_interlocks": {
+    "external_actuator_power_cut_verified": false,
+    "power_mode_locked_off": true,
+    "rollback_baseline": {
+      "path": "../northstar-handoff/recovery/v4-monitor.bin",
+      "bytes": 42780,
+      "sha256": "305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623"
+    }
+  }
+}
