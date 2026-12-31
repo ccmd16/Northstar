@@ -1,0 +1,41 @@
+replay recovery-1 stop_ms=-1 expected_stall=0
+replay stance-1 stop_ms=-1 expected_stall=0
+replay stance-2 stop_ms=-1 expected_stall=0
+replay creep-1 stop_ms=-1 expected_stall=0
+replay creep-2 stop_ms=-1 expected_stall=0
+replay reentry-2 stop_ms=448 expected_stall=1
+replay reentry-3 stop_ms=448 expected_stall=1
+replay reentry-4 stop_ms=448 expected_stall=1
+replay p=-12.4 v=+0.227 => -4.63/-4.63 A
+replay p=-13.5 v=+0.999 => -4.64/-4.64 A
+replay p=-13.7 v=+1.147 => -4.35/-4.35 A
+replay p=-13.7 v=+1.819 => -4.30/-4.30 A
+replay p=+12.4 v=-0.227 => +4.63/+4.63 A
+replay p=+13.5 v=-0.999 => +4.64/+4.64 A
+replay p=+13.7 v=-1.147 => +4.35/+4.35 A
+replay p=+13.7 v=-1.819 => +4.30/+4.30 A
+coast dir=-1 yaw=0 x=-0.0000 m
+coast dir=-1 yaw=1 x=-0.0000 m
+coast dir=1 yaw=0 x=+0.0000 m
+coast dir=1 yaw=1 x=+0.0000 m
+CH7=1810 residual=-0.020 deg  command=-0.015/-0.015 A
+CH7=1710 residual=+0.000 deg  command=+0.000/+0.000 A
+CH7=1610 residual=+0.000 deg  command=+0.000/+0.000 A
+CH7=172 residual=+0.000 deg  command=+0.000/+0.000 A
+reversal at -0.232 m: learned trim = +0.00000 deg
+reversal at +0.232 m: learned trim = +0.00000 deg
+hold v=-0.040 extra=-0.04641 Nm
+hold v=-0.080 extra=-0.05000 Nm
+hold v=-0.120 extra=-0.02500 Nm
+hold v=-0.160 extra=+0.00000 Nm
+hold v=-0.220 extra=+0.00000 Nm
+hold v=+0.040 extra=+0.04641 Nm
+hold v=+0.080 extra=+0.05000 Nm
+hold v=+0.120 extra=+0.02500 Nm
+hold v=+0.160 extra=-0.00000 Nm
+hold v=+0.220 extra=+0.00000 Nm
+leg max delta u=0.00028000 step change=0.00000336
+rear pre-position -110.480 -32.692 -109.408 -32.976 deg
+rear maximum 2ms target change 0.04147 deg
+hold retry final -110.450, step 0.01375, premature wheel ticks 0
+0 failed checks

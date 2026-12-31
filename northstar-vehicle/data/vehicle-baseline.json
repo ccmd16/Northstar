@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "vehicle": "北极星",
+  "baseline_commit": "05f30ddd248a271844e396d58f095fdb9ddd017e",
+  "stage": "07_mechanical_zero",
+  "last_hardware_observation_at": "2026-12-22T05:25:34+08:00",
+  "board": {
+    "family": "DM-MC02-H7",
+    "mcu": "STM32H723",
+    "imu": "BMI088",
+    "body_axis_mapping": null,
+    "body_imu_bias": null
+  },
+  "drive_bus": {
+    "port": "CAN1",
+    "bitrate_bps": 1000000,
+    "frame_format": "classic_standard",
+    "observed_reference": "03–06"
+  },
+  "chassis": {
+    "reported_kg": 14.85,
+    "weighing_includes": [
+      "TB47S"
+    ],
+    "no_upper_assembly": true,
+    "match_ready_mass_kg": null,
+    "match_ready_com_m": null,
+    "gas_spring_count": 2,
+    "nominal_gas_spring_n_each": 300,
+    "installed_force_stroke_curve": null,
+    "one_side_moving_group_kg": 3.1405,
+    "one_side_including_connectors_kg": 3.65
+  },
+  "actuators": [
+    {
+      "channel": "W1",
+      "placement": "左轮",
+      "driver": "M3508/C620",
+      "setting_id": 1,
+      "feedback_id": 513,
+      "observed_manual_forward_sign": -1,
+      "mode": "C620",
+      "output_polarity": null,
+      "encoder_mechanical_zero_rad": null,
+      "kinematic_scale": null,
+      "travel_bounds_rad": null,
+      "candidate_urdf_axis": null,
+      "measurement_key": "observed_rotor_rpm",
+      "observed_rotor_rpm": -1327
+    },
+    {
+      "channel": "W2",
+      "placement": "右轮",
+      "driver": "M3508/C620",
+      "setting_id": 2,
+      "feedback_id": 514,
+      "observed_manual_forward_sign": 1,
+      "mode": "C620",
+      "output_polarity": null,
+      "encoder_mechanical_zero_rad": null,
+      "kinematic_scale": null,
+      "travel_bounds_rad": null,
+      "candidate_urdf_axis": null,
+      "measurement_key": "observed_rotor_rpm",
+      "observed_rotor_rpm": 1414
+    },
+    {
+      "channel": "J3",
+      "placement": "左前",
+      "driver": "J8009-2EC 6415/006",
+      "setting_id": 3,
+      "feedback_id": 19,
+      "observed_manual_forward_sign": -1,
+      "mode": "MIT",
+      "output_polarity": null,
+      "encoder_mechanical_zero_rad": null,
+      "kinematic_scale": null,
+      "travel_bounds_rad": null,
+      "candidate_urdf_axis": "arm117",
+      "measurement_key": "observed_manual_swing_peak_deg",
+      "observed_manual_swing_peak_deg": -32.11
+    },
+    {
+      "channel": "J4",
+      "placement": "左后",
+      "driver": "J8009-2EC 7318/009",
+      "setting_id": 4,
+      "feedback_id": 20,
+      "observed_manual_forward_sign": -1,
+      "mode": "MIT",
+      "output_polarity": null,
+      "encoder_mechanical_zero_rad": null,
+      "kinematic_scale": null,
+      "travel_bounds_rad": null,
+      "candidate_urdf_axis": "arm217",
+      "measurement_key": "observed_manual_swing_peak_deg",
+      "observed_manual_swing_peak_deg": -31.06
+    },
+    {
+      "channel": "J5",
+      "placement": "右前",
+      "driver": "J8009-2EC 6415/006",
+      "setting_id": 5,
+      "feedback_id": 21,
+      "observed_manual_forward_sign": 1,
+      "mode": "MIT",
+      "output_polarity": null,
+      "encoder_mechanical_zero_rad": null,
+      "kinematic_scale": null,
+      "travel_bounds_rad": null,
+      "candidate_urdf_axis": "arm117",
+      "measurement_key": "observed_manual_swing_peak_deg",
+      "observed_manual_swing_peak_deg": 44.15
+    },
+    {
+      "channel": "J6",
+      "placement": "右后",
+      "driver": "J8009-2EC 7318/009",
+      "setting_id": 6,
+      "feedback_id": 22,
+      "observed_manual_forward_sign": 1,
+      "mode": "MIT",
+      "output_polarity": null,
+      "encoder_mechanical_zero_rad": null,
+      "kinematic_scale": null,
+      "travel_bounds_rad": null,
+      "candidate_urdf_axis": "arm217",
+      "measurement_key": "observed_manual_swing_peak_deg",
+      "observed_manual_swing_peak_deg": 45.35
+    }
+  ],
+  "remote": {
+    "inspection_competition_target": "DT7/DR16 DBUS",
+    "debug_reference": "ELRS/CRSF",
+    "source_switching": null,
+    "on_vehicle_signal_verified": false,
+    "on_vehicle_failsafe_verified": false
+  },
+  "external_actuator_power_cut_verified": false,
+  "last_onboard_readback": {
+    "mode": "v4 CAN1 listen-only",
+    "image_bytes": 42780,
+    "sha256": "305f06e7b37a1d0604727ec6f027d17a5754d86fa1a1e604830f77fab4067623"
+  },
+  "tests": {
+    "drive_output_polarity": false,
+    "hip_powered_support": false,
+    "wheel_balance": false,
+    "travel": false,
+    "steps_200mm": false
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "provenance": "user_supplied_workbook_summary_20261222T212759+0800",
+  "verification_status": "candidate_pending_raw_csv_and_oncar_gas_spring_recheck",
+  "applied_to_active_firmware_config": false,
+  "remote_repository_check": {
+    "url": "https://github.com/magixx259/Northstar",
+    "checked_at": "2026-12-22T21:28:30+08:00",
+    "remote_head": "05f30ddd248a271844e396d58f095fdb9ddd017e",
+    "new_commit_arrived": false,
+    "missing_referenced_raw_csvs": [
+      "北极星四髋_320mm软件零偏与140mm复核_20261222.csv",
+      "北极星两轮反馈方向_20261222.csv",
+      "hip-snapshot-20261222-070004.csv",
+      "leg-circle-20261222-065331.csv",
+      "leg-circle-20261222-065643.csv",
+      "leg-right-circle-20261222-065945.csv"
+    ]
+  },
+  "recorded_conditions": {
+    "workbook_title": "北极星 14 kg 六电机标定",
+    "recorded_date": "2026-12-22",
+    "mount_state": "台架架空、无气弹簧",
+    "sweep_rate_deg_s": 15.0,
+    "post_sweep_all_hips_disabled": true,
+    "wheel_forward_definition": "推动车体向前为正",
+    "hip_model_sign_definition": "左右统一用模型角方向；轮轴在髋轴正下方时，模型正向先往车尾，负向先往车头",
+    "zero_320mm_definition": "大轮与各小轮轮底共面（A320 后摆趴下构型）；软件角 = 反馈系数 × (原始角 - 320 mm 零偏)"
+  },
+  "candidate_hips_320mm_zero_and_140mm_check": [
+    {
+      "channel": "J3",
+      "placement": "左前髋",
+      "setting_id": 3,
+      "feedback_id_hex": "0x013",
+      "urdf_axis": "left_arm117",
+      "feedback_sign_model": 1,
+      "position_cmd_sign_model": 1,
+      "zero_320mm_raw_rad": -1.431487,
+      "check_140mm_raw_rad": -2.498093,
+      "measured_140mm_delta_deg": -61.11,
+      "cad_model_140mm_delta_deg": -59.76,
+      "amplitude_diff_deg": 1.35,
+      "urdf_a320_reference_deg": 105.242899
+    },
+    {
+      "channel": "J4",
+      "placement": "左后髋",
+      "setting_id": 4,
+      "feedback_id_hex": "0x014",
+      "urdf_axis": "left_arm217",
+      "feedback_sign_model": 1,
+      "position_cmd_sign_model": 1,
+      "zero_320mm_raw_rad": 1.155299,
+      "check_140mm_raw_rad": 1.437972,
+      "measured_140mm_delta_deg": 16.20,
+      "cad_model_140mm_delta_deg": 13.42,
+      "amplitude_diff_deg": 2.77,
+      "urdf_a320_reference_deg": 32.060138
+    },
+    {
+      "channel": "J5",
+      "placement": "右前髋",
+      "setting_id": 5,
+      "feedback_id_hex": "0x015",
+      "urdf_axis": "right_arm117",
+      "feedback_sign_model": -1,
+      "position_cmd_sign_model": -1,
+      "zero_320mm_raw_rad": -0.463302,
+      "check_140mm_raw_rad": 0.584230,
+      "measured_140mm_delta_deg": -60.02,
+      "cad_model_140mm_delta_deg": -59.76,
+      "amplitude_diff_deg": 0.26,
+      "urdf_a320_reference_deg": 105.242899
+    },
+    {
+      "channel": "J6",
+      "placement": "右后髋",
+      "setting_id": 6,
+      "feedback_id_hex": "0x016",
+      "urdf_axis": "right_arm217",
+      "feedback_sign_model": -1,
+      "position_cmd_sign_model": -1,
+      "zero_320mm_raw_rad": 1.706912,
+      "check_140mm_raw_rad": 1.424620,
+      "measured_140mm_delta_deg": 16.17,
+      "cad_model_140mm_delta_deg": 13.42,
+      "amplitude_diff_deg": 2.75,
+      "urdf_a320_reference_deg": 32.060138
+    }
+  ],
+  "candidate_wheels_direction": [
+    {
+      "channel": "W1",
+      "placement": "左轮",
+      "setting_id": 1,
+      "feedback_id_hex": "0x201",
+      "manual_roll_forward": "负",
+      "manual_roll_backward": "正",
+      "feedback_sign_forward": -1,
+      "current_cmd_sign_forward": -1,
+      "bench_trial_current_a": 2.0,
+      "wheel_zero_set": false,
+      "reported_rotor_to_wheel_ratio": "268:17",
+      "wheel_torque_calibrated": false
+    },
+    {
+      "channel": "W2",
+      "placement": "右轮",
+      "setting_id": 2,
+      "feedback_id_hex": "0x202",
+      "manual_roll_forward": "正",
+      "manual_roll_backward": "负",
+      "feedback_sign_forward": 1,
+      "current_cmd_sign_forward": 1,
+      "bench_trial_current_a": 2.0,
+      "wheel_zero_set": false,
+      "reported_rotor_to_wheel_ratio": "268:17",
+      "wheel_torque_calibrated": false
+    }
+  ],
+  "bench_full_circle_sweep_summary": {
+    "assembly_note": "台架架空、无气弹簧（含链条与关节机械阻力，不含 2×300N 气弹簧与整车接地载荷）",
+    "runs": [
+      {
+        "trial": "左腿伸直",
+        "leg_length_mm": 317.8,
+        "model_direction": "负向",
+        "front_raw_delta_deg": -359.99,
+        "rear_raw_delta_deg": -359.99,
+        "duration_s": 25.27,
+        "raw_csv": "leg-circle-20261222-065643.csv",
+        "front_peak_fb_nm": 2.25,
+        "front_peak_cmd_nm": 2.63,
+        "front_gravity_model_peak_nm": 0.62,
+        "rear_peak_fb_nm": 3.86,
+        "rear_peak_cmd_nm": 4.46,
+        "rear_gravity_model_peak_nm": 1.17,
+        "sum_peak_fb_nm": 5.88,
+        "sum_peak_cmd_nm": 6.72,
+        "sum_gravity_model_peak_nm": 1.31,
+        "sum_mean_abs_diff_nm": 1.81,
+        "sum_max_abs_diff_nm": 4.07
+      },
+      {
+        "trial": "右腿伸直",
+        "leg_length_mm": 317.8,
+        "model_direction": "负向",
+        "front_raw_delta_deg": 360.05,
+        "rear_raw_delta_deg": 359.24,
+        "duration_s": 25.27,
+        "raw_csv": "leg-right-circle-20261222-065945.csv",
+        "front_peak_fb_nm": 3.05,
+        "front_peak_cmd_nm": 3.73,
+        "front_gravity_model_peak_nm": 0.62,
+        "rear_peak_fb_nm": 4.02,
+        "rear_peak_cmd_nm": 4.82,
+        "rear_gravity_model_peak_nm": 1.17,
+        "sum_peak_fb_nm": 5.43,
+        "sum_peak_cmd_nm": 6.68,
+        "sum_gravity_model_peak_nm": 1.31,
+        "sum_mean_abs_diff_nm": 1.83,
+        "sum_max_abs_diff_nm": 3.89
+      },
+      {
+        "trial": "左腿短腿",
+        "leg_length_mm": 163.0,
+        "model_direction": "正向",
+        "front_raw_delta_deg": 360.85,
+        "rear_raw_delta_deg": 360.05,
+        "duration_s": 25.30,
+        "raw_csv": "leg-circle-20261222-065331.csv",
+        "front_peak_fb_nm": 3.52,
+        "front_peak_cmd_nm": 4.16,
+        "front_gravity_model_peak_nm": 0.43,
+        "rear_peak_fb_nm": 3.36,
+        "rear_peak_cmd_nm": 4.18,
+        "rear_gravity_model_peak_nm": 0.96,
+        "sum_peak_fb_nm": 4.54,
+        "sum_peak_cmd_nm": 5.74,
+        "sum_gravity_model_peak_nm": 0.74,
+        "sum_mean_abs_diff_nm": 1.74,
+        "sum_max_abs_diff_nm": 3.55
+      }
+    ]
+  },
+  "conflicts_and_gating_notes": [
+    {
+      "id": "CONFLICT-01",
+      "item": "装配状态与整车质量差异",
+      "handoff_baseline": "2026-12-22 实车 14.85 kg（含 TB47S、装有左右 2×300N 气弹簧）",
+      "supplementary_workbook": "北极星 14 kg 六电机标定（台架架空、无气弹簧，整腿 360° 整圈扫转）",
+      "disposition": "扫转力矩仅作无气弹簧机构摩擦+重力实测基线（阻力残差均值 ~1.8 N·m、峰值 ~4.1 N·m），不可替代带气弹簧定角承载验收；零偏候选需在当前装有气弹簧的实车冷启动复核后再生效。"
+    },
+    {
+      "id": "CONFLICT-02",
+      "item": "320 mm 软件零位基准 vs URDF 零姿基准",
+      "handoff_baseline": "URDF 零姿下 A320 对应 arm117=+105.2429°、arm217=+32.0601°（差 73.1828°）",
+      "supplementary_workbook": "以 320 mm 轮底共面姿态为软件角 0°（软件角 = 反馈系数 × (原始角 - 320 mm 零偏)）",
+      "disposition": "两者相差固定构型偏置 (+105.2429° / +32.0601°)，严禁把 320 mm 零偏直接当作 URDF q=0 零点写入闭链正解，须加上 A320 构型参考角并做实车中间姿态（CHECK）几何复验。"
+    },
+    {
+      "id": "CONFLICT-03",
+      "item": "髋关节符号约定（手动前摆向车头 vs URDF +Y 模型角）",
+      "handoff_baseline": "vehicle-baseline.json 记录手动前摆原始角变化符号：J3=-1, J4=-1, J5=+1, J6=+1",
+      "supplementary_workbook": "按 URDF 模型角（轮轴在髋轴正下方时正向先往车尾、负向先往车头）：J3=+1, J4=+1, J5=-1, J6=-1",
+      "disposition": "物理方向完全一致（前摆向车头 = 模型负向，四轴符号精确互为相反数），代码与配置须显式区分 forward_swing_sign 与 urdf_model_sign。"
+    },
+    {
+      "id": "CONFLICT-04",
+      "item": "J8009-2EC 上电单圈 [-pi, pi] 域与 MIT [-12.5, +12.5] rad 回绕",
+      "handoff_baseline": "04:50 与 05:23 实车采样 J6 原始角为 -2.900 / -2.623 rad",
+      "supplementary_workbook": "J6 320 mm 零偏为 +1.706912 rad",
+      "disposition": "直接相减会产生 -4.33 rad (+248.1°) 跨圈跳变；按单圈 2*pi 回绕修正后 J6 与 J5 在 05:23 起始姿态同为 -111.90° / -111.73°（仅差 0.17°），印证右后链轮相位与左/右前一致，同时证明冷启动零偏换算必须先做 [-pi, pi) 单圈回绕。"
+    },
+    {
+      "id": "CONFLICT-05",
+      "item": "轮减速比 268:17 与 6 份原始 CSV 尚未推送远端仓库",
+      "handoff_baseline": "cad-transmission.json 推断 268:17（measured_on_robot=false）；Northstar 远端仍在 05f30ddd",
+      "supplementary_workbook": "表注转子到轮端总减速比 268:17，引用 6 份 2026-12-22 CSV 原始日志",
+      "disposition": "待队友将 6 份原始 CSV 推送至 Northstar 远端后核对轮端实测圈数证据、采集姿态与重复度，当前 active 配置仍保持 null 并锁死动力输出。"
+    }
+  ]
+}

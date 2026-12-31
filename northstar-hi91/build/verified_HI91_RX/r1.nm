@@ -1,0 +1,122 @@
+00004000 A _min_stack_size
+08000000 000002d0 R g_isr_vector
+080002d0 0000005c R g_ns_image_header
+08000330 T __aeabi_drsub
+08000338 0000027a T __aeabi_dsub
+08000338 0000027a T __subdf3
+0800033c 00000276 T __adddf3
+0800033c 00000276 T __aeabi_dadd
+080005b4 0000001e T __aeabi_ui2d
+080005b4 0000001e T __floatunsidf
+080005d4 00000022 T __aeabi_i2d
+080005d4 00000022 T __floatsidf
+080005f8 00000042 T __aeabi_f2d
+080005f8 00000042 T __extendsfdf2
+0800063c 0000006a T __aeabi_ul2d
+0800063c 0000006a T __floatundidf
+0800064c 0000005a T __aeabi_l2d
+0800064c 0000005a T __floatdidf
+080006a8 T __aeabi_uldivmod
+080006d8 00000002 W __aeabi_idiv0
+080006d8 00000002 W __aeabi_ldiv0
+080006e0 00000230 T ns_config_init_stage07_baseline
+08000910 00000014 T ns_config_get_actuator
+08000924 00000026 T ns_config_find_by_feedback_id
+0800094a 000000d0 T ns_config_evaluate_power_gate
+08000a20 00000050 T ns_wrap_rad_pi
+08000a70 00000038 T ns_preview_candidate_hip_angle
+08000aa8 00000014 T ns_damiao_is_valid_state_code
+08000abc 0000000a T ns_damiao_is_fault_state_code
+08000ac8 0000003c T ns_damiao_is_known_rid
+08000b08 000003e0 T ns_protocol_parse_frame
+08000ee8 0000004a T ns_diag_init
+08000f38 00000400 T ns_diag_ingest_frame
+08001338 00000030 t ns_encode_dm_special
+08001368 0000007e T ns_damiao_float_to_uint
+080013e8 000000b8 T ns_c620_amps_to_raw
+080014a0 0000003c T ns_can_encode_c620_0x200
+080014dc 00000008 T ns_can_encode_dm_enable
+080014e4 00000008 T ns_can_encode_dm_disable
+080014ec 00000008 T ns_can_encode_dm_clear_faults
+080014f8 00000130 T ns_can_encode_dm_mit
+08001628 00000050 t ns_fade_out
+08001678 00000118 t ns_rear_fraction
+08001790 000000d8 t ns_payload_trim_rad
+08001868 00000022 t ns_all_hips_enabled
+08001890 00000180 t ns_check_hard_safety
+08001a10 000001e0 T ns_balance_params_init_default
+08001bf0 0000000c T ns_balance_state_init
+08001c00 00001e68 T ns_balance_step
+08003a68 00000018 T ns_run_mode_str
+08003a80 00000018 T HardFault_Handler
+08003a98 0000000a T Default_Handler
+08003aa4 00000084 T Reset_Handler
+08003b28 00000010 T memset
+08003b38 00000016 T memcpy
+08003b4e 00000020 T memcmp
+08003b6e 00000014 t ns_delay_cycles
+08003b84 00000084 t ns_spi2_xfer_byte
+08003c08 00000040 t ns_bmi_write_reg
+08003c48 0000004c t ns_bmi_read_burst
+08003c94 00000174 T ns_mc02_bmi088_init
+08003e08 0000031c T ns_mc02_bmi088_poll
+08004124 00000050 t ns_fdcan1_tx_frame
+08004174 0000003c t ns_rc_fresh
+080041b0 00000048 t ns_uart_tx_pump
+080041f8 00000040 t ns_uart_puts
+08004238 00000068 t ns_uart_put_i32
+080042a0 00000064 t ns_uart_put_tenths
+08004304 00000010 T SysTick_Handler
+08004314 00000050 T ns_board_force_safe_io
+08004368 000010ac T main
+08005414 00000004 T atan2
+08005418 0000019c T __ieee754_atan2
+080055b8 00000204 T atan
+080057bc 00000010 T fabs
+080057cc 000002bc T __udivmoddi4
+08005a88 T _etext
+08005c50 00000010 r CSWTCH.54
+08005c60 00000020 r k_hip_bias_max.0
+08005c80 00000020 r k_hip_bias_mid.1
+08005ca0 00000020 r k_hip_bias_low.2
+08005cc0 00000020 r retry_offset_deg.3
+08005ce0 00000020 r k_hip_max_sw_deg.4
+08005d00 00000020 r k_hip_mid_sw_deg.5
+08005d20 00000018 r CSWTCH.9
+08005d38 00000018 r CSWTCH.8
+08005d50 00000020 r atanlo
+08005d70 00000020 r atanhi
+08005d90 R __exidx_start
+08005d98 R __exidx_end
+08005d98 A _sidata
+24000000 B _sswd_mailbox
+24000000 00000178 B g_ns_swd_mailbox
+24000180 B __bss_start__
+24000180 D _edata
+24000180 B _eswd_mailbox
+24000180 B _sbss
+24000180 D _sdata
+24000180 00000058 b g_bmi
+240001d8 00000002 b g_tx_tail
+240001da 00000002 b g_tx_head
+240001dc 00000400 b g_tx_ring
+240005dc 00000002 b g_dump_idx
+240005de 00000002 b g_dump_rem
+240005e0 00000001 b g_bal_was_active
+240005e4 00000004 b g_bal_log_last_ms
+240005e8 00000002 b g_bal_log_head
+240005ea 00000002 b g_bal_log_count
+240005ec 00000fa0 b g_bal_log
+2400158c 00000001 b g_stop_requested
+24001590 00000078 b g_rc
+24001608 00000004 b g_hip_enabled_sent
+24001610 00000030 b g_imu
+24001640 000000c0 b g_bal_state
+24001700 000000f0 b g_params
+240017f0 00000758 b g_diag
+24001f48 00000330 b g_cfg
+24002278 00000084 B g_ns_live_ctrl
+240022fc 00000004 B g_ns_systick_ms
+24002300 B __bss_end__
+24002300 B _ebss
+24020000 R _estack

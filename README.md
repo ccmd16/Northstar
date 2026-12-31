@@ -1,22 +1,33 @@
 # 北极星
 
-RoboMaster 大轮腿底盘项目，用于管理 MuJoCo 仿真、MC02 底盘电控和实机调试记录。
+RoboMaster 大轮腿机器人项目，管理 MuJoCo 仿真、MC02 上下板电控固件、整车通信协议与实机调试记录。
 
-## [MC02 底盘固件 · stability-r1](northstar-fw/README.md)
+## [最新进度交接 · 2026-12-31](docs/hardware/2026-12-31-vmc-lqr-and-imu-status/README.md)
 
-站立、行驶、转向和变腿长的控制代码位于 [northstar-fw](northstar-fw)。当前候选版已通过离线回归测试和交叉编译，实车效果待验证。
+- **VMC + 六状态耦合 LQR 底盘**（[northstar-vmc-lqr](northstar-vmc-lqr/README.md)）：Run-13 连续稳定站立 **525.6 s（8 分 45 秒）0 故障**，完成 143–252 mm 变腿长、小陀螺、急停、防劈叉与 `FDCAN1` 撞击 Bus-Off 自动恢复。
+- **外置 IMU 切换（HI14R / HI91）**：撞击测试后通过 SWD 确诊下板板载 BMI088 `PC2 (SPI2_MISO)` 硬件对地短路，已写入 `HI91` 解析器与全板串口扫描器，待确认 HI14R 供电与输出配置后切入闭环冻结底盘 V1.0。
+- **云台与双板 RS485 台账**（[northstar-vehicle/docs/rs485.md](northstar-vehicle/docs/rs485.md)）：下板 Yaw 4310（`0x008/0x018`）、上板 Pitch 4310（`0x003/0x013`）、双 3510 摩擦轮（`0x201/0x202`）与 `USART2-485`（`921600`）链路已实车核对，待底盘冻结后合入上下板云台控制。
 
-[构建与测试](northstar-fw/README.md#离线复现) · [状态切换与日志](northstar-fw/STABILITY_R1.md) · [控制器](northstar-fw/src/core/ns_balance.c) · [MC02 主循环](northstar-fw/firmware/main_balance_chassis.c)
+[2026-12-31 进度总览](docs/hardware/2026-12-31-vmc-lqr-and-imu-status/README.md) · [VMC+LQR 底盘固件](northstar-vmc-lqr/README.md) · [整车与 RS485 工程](northstar-vehicle/README.md) · [HI91 双 IMU 工具](northstar-hi91/README.md)
 
-## [历史交接 · 2026-12-22](docs/hardware/2026-12-22-handoff/README.md)
+---
 
-交接时到**第 07 步机械零偏**。改线后六电机通信、实物编号、手转轮向及双腿前摆原始符号已核对。选定 **A320 后趴、C140 收腿贴地**，尚缺对应姿态的编码器实测。上次板上核对为 v4，只监听已恢复，未完成动力测试。
+## 工程目录导航
 
-[实测空表](docs/hardware/2026-12-22-handoff/ac_measurements.csv) · [05:23 动态数据解读](北极星_带气弹簧联调/07_原版采样/现场记录/第07步_六路动态采集_0523.md) · [全部现场记录](北极星_带气弹簧联调) · [仿真与底盘代码](northstar_sim) · [NS14 快照说明](NS14-快照说明.md)
+| 目录 | 阶段 / 用途 | 说明 |
+| --- | --- | --- |
+| [northstar-vmc-lqr](northstar-vmc-lqr/README.md) | **当前主力底盘固件**（2026-12-31） | 同轴五连杆 VMC + 六状态耦合 LQR（`WBR_SILK_3`）、FDCAN1 Bus-Off 自恢复、HI91 解析与实车 Run-2~14 日志 |
+| [northstar-vehicle](northstar-vehicle/README.md) | **整车框架与双板 RS485**（2026-12-30） | 上下板 `USART2-485` 协议、上板诊断镜像、云台/摩擦轮模块与站姿/重心标定报告 |
+| [northstar-hi91](northstar-hi91/README.md) | **外置 HI91 标定工具**（2026-12-30） | 双 IMU 同步记录版、`hi91_balance.py` 对齐标定脚本与 `UART10` 现场排查记录 |
+| [northstar-fw](northstar-fw/README.md) | 历史基线 `stability-r1`（2026-12-26） | 早期 MC02 平衡底盘固件与离线回归测试 |
+| [northstar_sim](northstar_sim) · [NS14](NS14) | 仿真与参考工程 | MuJoCo 仿真模型与队长 NS14 快照（见 [NS14-快照说明.md](NS14-快照说明.md)） |
 
-[![A320 与 C140 几何对照](北极星_带气弹簧联调/07_原版采样/现场记录/第07步_320趴下与140收腿对照.png)](docs/hardware/2026-12-22-handoff/README.md#ac)
+---
 
-## 实机调试记录
+## 实机调试与历史交接记录
 
-- [2026-12-20　右后 6 号空载标定与断电复核](docs/hardware/2026-12-20-rr6-calibration/README.md) · [三阶段参数对照](docs/hardware/2026-12-20-rr6-calibration/parameters.csv)　五项辨识值已恢复非零，12 月 22 日补验 CAN，动力动作仍待验。
-- [2026-12-18　六电机改址前后参数与右后 6 号异常处理](docs/hardware/2026-12-18-motor-ids/README.md) · [逐字段对照表](docs/hardware/2026-12-18-motor-ids/parameters.csv) · [原始截图与串口记录](docs/hardware/2026-12-18-motor-ids/evidence)
+- [2026-12-31　VMC+LQR 8分45秒实车验证、撞击 Bus-Off/BMI088 排查与 HI14R 切换进度](docs/hardware/2026-12-31-vmc-lqr-and-imu-status/README.md)
+- [2026-12-30　上下板 RS485 协议与 Yaw/Pitch/摩擦轮电机 ID 实车复验](northstar-vehicle/docs/rs485.md) · [外置 HI91 接入排查](northstar-hi91/build/verified_HI91_RX/结果.md)
+- [2026-12-22　历史交接（第 07 步机械零偏 · A320/C140）](docs/hardware/2026-12-22-handoff/README.md) · [实测空表](docs/hardware/2026-12-22-handoff/ac_measurements.csv) · [全部现场记录](北极星_带气弹簧联调)
+- [2026-12-20　右后 6 号空载标定与断电复核](docs/hardware/2026-12-20-rr6-calibration/README.md) · [三阶段参数对照](docs/hardware/2026-12-20-rr6-calibration/parameters.csv)
+- [2026-12-18　六电机改址前后参数与右后 6 号异常处理](docs/hardware/2026-12-18-motor-ids/README.md) · [逐字段对照表](docs/hardware/2026-12-18-motor-ids/parameters.csv)

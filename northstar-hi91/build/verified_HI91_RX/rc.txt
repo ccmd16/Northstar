@@ -1,0 +1,1 @@
+RC: disarmed boot, CH5 ordering, stop priority, link loss, frame timeout passed

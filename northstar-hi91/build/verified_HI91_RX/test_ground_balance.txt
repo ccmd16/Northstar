@@ -1,0 +1,1 @@
+Measured pose, slow wheel current, per-wheel speed fade, SA stop and link loss passed.

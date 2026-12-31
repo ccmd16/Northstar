@@ -1,0 +1,14 @@
+Internal ctest changing into directory: C:/Users/wsyf/AppData/Local/Temp/ns-hi91-20261230-1718/host/ctest
+Test project C:/Users/wsyf/AppData/Local/Temp/ns-hi91-20261230-1718/host/ctest
+    Start 1: hi91_protocol
+1/4 Test #1: hi91_protocol ....................   Passed    0.44 sec
+    Start 2: protocol_and_diag_self_test
+2/4 Test #2: protocol_and_diag_self_test ......   Passed    0.60 sec
+    Start 3: ground_balance_output_test
+3/4 Test #3: ground_balance_output_test .......   Passed    0.38 sec
+    Start 4: loaded_pitch_reference
+4/4 Test #4: loaded_pitch_reference ...........   Passed    4.52 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   5.97 sec

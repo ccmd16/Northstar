@@ -1,0 +1,616 @@
+Archive member included to satisfy reference by file (symbol)
+
+D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-w_atan2.o)
+                              C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o (atan2)
+D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-e_atan2.o)
+                              D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-w_atan2.o) (__ieee754_atan2)
+D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_atan.o)
+                              D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-e_atan2.o) (atan)
+D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_fabs.o)
+                              D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-e_atan2.o) (fabs)
+D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_arm_addsubdf3.o)
+                              C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o (__aeabi_ul2d)
+D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
+                              C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o (__aeabi_uldivmod)
+D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+                              D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o) (__udivmoddi4)
+D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_dvmd_tls.o)
+                              D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o) (__aeabi_ldiv0)
+
+Discarded input sections
+
+ .text          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+ .data          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+ .bss           0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+ .text.ns_config_set_hip_poll_mode
+                0x00000000       0x1a C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+ .text          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .data          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .bss           0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .text.ns_damiao_uint_to_double
+                0x00000000       0x40 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .rodata.ns_parse_status_str.str1.1
+                0x00000000       0x11 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .text.ns_parse_status_str
+                0x00000000       0x18 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .rodata.ns_damiao_state_str.str1.1
+                0x00000000       0x11 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .text.ns_damiao_state_str
+                0x00000000       0x18 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .rodata.ns_channel_name.str1.1
+                0x00000000        0x8 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .text.ns_channel_name
+                0x00000000       0x18 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .rodata.str1.1
+                0x00000000      0x16a C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .rodata.CSWTCH.26
+                0x00000000       0x18 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .rodata.CSWTCH.24
+                0x00000000       0x3c C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .rodata.CSWTCH.22
+                0x00000000       0x2c C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .text          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .data          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .bss           0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .text.ns_diag_record_poll_cancel
+                0x00000000       0x3c C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .text.ns_diag_evaluate_channel
+                0x00000000      0x120 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .rodata.ns_timeliness_str.str1.1
+                0x00000000        0x8 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .text.ns_timeliness_str
+                0x00000000       0x18 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .text.ns_quality_str
+                0x00000000       0x18 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .rodata.str1.1
+                0x00000000       0x37 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .rodata.CSWTCH.10
+                0x00000000       0x14 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .rodata.CSWTCH.8
+                0x00000000       0x10 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .text          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+ .data          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+ .bss           0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+ .text          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .data          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .bss           0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .text          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_hi91.o
+ .data          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_hi91.o
+ .bss           0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_hi91.o
+ .text          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+ .data          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+ .bss           0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+ .text          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+ .data          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+ .bss           0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+ .text.__errno  0x00000000        0x8 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+ .bss.g_ns_errno_val
+                0x00000000        0x4 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+ .text          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+ .data          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+ .bss           0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+ .text.ns_mc02_bmi088_set_axis
+                0x00000000       0x20 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+ .text          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .data          0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss           0x00000000        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .text          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-w_atan2.o)
+ .data          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-w_atan2.o)
+ .bss           0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-w_atan2.o)
+ .text          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-e_atan2.o)
+ .data          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-e_atan2.o)
+ .bss           0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-e_atan2.o)
+ .text          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_atan.o)
+ .data          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_atan.o)
+ .bss           0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_atan.o)
+ .text          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_fabs.o)
+ .data          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_fabs.o)
+ .bss           0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_fabs.o)
+ .data          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_arm_addsubdf3.o)
+ .bss           0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_arm_addsubdf3.o)
+ .data          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
+ .bss           0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
+ .text          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+ .data          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+ .bss           0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+ .ARM.extab.text.__udivmoddi4
+                0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+ .data          0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_dvmd_tls.o)
+ .bss           0x00000000        0x0 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_dvmd_tls.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH_SECTOR0    0x08000000         0x00020000         xr
+AXI_SRAM         0x24000000         0x00020000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+LOAD C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+LOAD C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+LOAD C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+LOAD C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+LOAD C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_hi91.o
+LOAD C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+LOAD C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+LOAD C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+LOAD C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+LOAD D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a
+LOAD D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a
+                0x24020000                        _estack = (ORIGIN (AXI_SRAM) + LENGTH (AXI_SRAM))
+                0x00004000                        _min_stack_size = 0x4000
+
+.isr_vector     0x08000000      0x2d0
+                0x08000000                        . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x08000000      0x2d0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+                0x08000000                g_isr_vector
+                0x080002d0                        . = ALIGN (0x4)
+
+.ns_image_header
+                0x080002d0       0x60
+                0x080002d0                        . = ALIGN (0x10)
+ *(.ns_image_header)
+ .ns_image_header
+                0x080002d0       0x5c C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+                0x080002d0                g_ns_image_header
+                0x08000330                        . = ALIGN (0x10)
+ *fill*         0x0800032c        0x4 
+
+.text           0x08000330     0x5d88
+                0x08000330                        . = ALIGN (0x4)
+ *(.text)
+ .text          0x08000330      0x378 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_arm_addsubdf3.o)
+                0x08000330                __aeabi_drsub
+                0x08000338                __aeabi_dsub
+                0x08000338                __subdf3
+                0x0800033c                __aeabi_dadd
+                0x0800033c                __adddf3
+                0x080005b4                __floatunsidf
+                0x080005b4                __aeabi_ui2d
+                0x080005d4                __floatsidf
+                0x080005d4                __aeabi_i2d
+                0x080005f8                __aeabi_f2d
+                0x080005f8                __extendsfdf2
+                0x0800063c                __floatundidf
+                0x0800063c                __aeabi_ul2d
+                0x0800064c                __floatdidf
+                0x0800064c                __aeabi_l2d
+ .text          0x080006a8       0x30 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
+                0x080006a8                __aeabi_uldivmod
+ .text          0x080006d8        0x4 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_dvmd_tls.o)
+                0x080006d8                __aeabi_idiv0
+                0x080006d8                __aeabi_ldiv0
+ *(.text*)
+ *fill*         0x080006dc        0x4 
+ .text.ns_config_init_stage07_baseline
+                0x080006e0      0x230 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+                0x080006e0                ns_config_init_stage07_baseline
+ .text.ns_config_get_actuator
+                0x08000910       0x14 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+                0x08000910                ns_config_get_actuator
+ .text.ns_config_find_by_feedback_id
+                0x08000924       0x26 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+                0x08000924                ns_config_find_by_feedback_id
+ .text.ns_config_evaluate_power_gate
+                0x0800094a       0xd0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+                0x0800094a                ns_config_evaluate_power_gate
+ *fill*         0x08000a1a        0x6 
+ .text.ns_wrap_rad_pi
+                0x08000a20       0x50 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+                0x08000a20                ns_wrap_rad_pi
+ .text.ns_preview_candidate_hip_angle
+                0x08000a70       0x38 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+                0x08000a70                ns_preview_candidate_hip_angle
+ .text.ns_damiao_is_valid_state_code
+                0x08000aa8       0x14 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+                0x08000aa8                ns_damiao_is_valid_state_code
+ .text.ns_damiao_is_fault_state_code
+                0x08000abc        0xa C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+                0x08000abc                ns_damiao_is_fault_state_code
+ *fill*         0x08000ac6        0x2 
+ .text.ns_damiao_is_known_rid
+                0x08000ac8       0x3c C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+                0x08000ac8                ns_damiao_is_known_rid
+ *fill*         0x08000b04        0x4 
+ .text.ns_protocol_parse_frame
+                0x08000b08      0x3e0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+                0x08000b08                ns_protocol_parse_frame
+ .text.ns_diag_init
+                0x08000ee8       0x4a C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+                0x08000ee8                ns_diag_init
+ *fill*         0x08000f32        0x6 
+ .text.ns_diag_ingest_frame
+                0x08000f38      0x400 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+                0x08000f38                ns_diag_ingest_frame
+ .text.ns_encode_dm_special
+                0x08001338       0x30 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+ .text.ns_damiao_float_to_uint
+                0x08001368       0x7e C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+                0x08001368                ns_damiao_float_to_uint
+ *fill*         0x080013e6        0x2 
+ .text.ns_c620_amps_to_raw
+                0x080013e8       0xb8 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+                0x080013e8                ns_c620_amps_to_raw
+ .text.ns_can_encode_c620_0x200
+                0x080014a0       0x3c C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+                0x080014a0                ns_can_encode_c620_0x200
+ .text.ns_can_encode_dm_enable
+                0x080014dc        0x8 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+                0x080014dc                ns_can_encode_dm_enable
+ .text.ns_can_encode_dm_disable
+                0x080014e4        0x8 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+                0x080014e4                ns_can_encode_dm_disable
+ .text.ns_can_encode_dm_clear_faults
+                0x080014ec        0x8 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+                0x080014ec                ns_can_encode_dm_clear_faults
+ *fill*         0x080014f4        0x4 
+ .text.ns_can_encode_dm_mit
+                0x080014f8      0x130 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+                0x080014f8                ns_can_encode_dm_mit
+ .text.ns_fade_out
+                0x08001628       0x50 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .text.ns_rear_fraction
+                0x08001678      0x118 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .text.ns_payload_trim_rad
+                0x08001790       0xd8 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .text.ns_all_hips_enabled
+                0x08001868       0x22 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ *fill*         0x0800188a        0x6 
+ .text.ns_check_hard_safety
+                0x08001890      0x180 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .text.ns_balance_params_init_default
+                0x08001a10      0x1e0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+                0x08001a10                ns_balance_params_init_default
+ .text.ns_balance_state_init
+                0x08001bf0        0xc C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+                0x08001bf0                ns_balance_state_init
+ *fill*         0x08001bfc        0x4 
+ .text.ns_balance_step
+                0x08001c00     0x1e68 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+                0x08001c00                ns_balance_step
+ .text.ns_run_mode_str
+                0x08003a68       0x18 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+                0x08003a68                ns_run_mode_str
+ .text.read_axis
+                0x08003a80       0x34 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_hi91.o
+ .text.ns_hi91_gap
+                0x08003ab4       0x16 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_hi91.o
+                0x08003ab4                ns_hi91_gap
+ *fill*         0x08003aca        0x2 
+ .text.append   0x08003acc       0x70 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_hi91.o
+ .text.ns_hi91_fresh
+                0x08003b3c       0x22 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_hi91.o
+                0x08003b3c                ns_hi91_fresh
+ *fill*         0x08003b5e        0x2 
+ .text.ns_hi91_feed
+                0x08003b60      0x17c C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_hi91.o
+                0x08003b60                ns_hi91_feed
+ .text.mc02_hi91_init
+                0x08003cdc       0x98 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+                0x08003cdc                mc02_hi91_init
+ .text.USART10_IRQHandler
+                0x08003d74       0x94 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+                0x08003d74                USART10_IRQHandler
+ .text.mc02_hi91_poll
+                0x08003e08       0x74 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+                0x08003e08                mc02_hi91_poll
+ .text.mc02_hi91_latest
+                0x08003e7c        0x8 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+                0x08003e7c                mc02_hi91_latest
+ .text.mc02_hi91_errors
+                0x08003e84        0xc C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+                0x08003e84                mc02_hi91_errors
+ .text.mc02_hi91_bytes
+                0x08003e90        0xc C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+                0x08003e90                mc02_hi91_bytes
+ .text.HardFault_Handler
+                0x08003e9c       0x18 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+                0x08003e9c                HardFault_Handler
+ .text.Default_Handler
+                0x08003eb4        0xa C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+                0x08003eb4                Default_Handler
+ *fill*         0x08003ebe        0x2 
+ .text.Reset_Handler
+                0x08003ec0       0x84 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+                0x08003ec0                Reset_Handler
+ .text.memset   0x08003f44       0x10 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+                0x08003f44                memset
+ .text.memcpy   0x08003f54       0x16 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+                0x08003f54                memcpy
+ .text.memcmp   0x08003f6a       0x20 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+                0x08003f6a                memcmp
+ .text.ns_delay_cycles
+                0x08003f8a       0x14 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+ *fill*         0x08003f9e        0x2 
+ .text.ns_spi2_xfer_byte
+                0x08003fa0       0x84 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+ .text.ns_bmi_write_reg
+                0x08004024       0x40 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+ .text.ns_bmi_read_burst
+                0x08004064       0x4c C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+ .text.ns_mc02_bmi088_init
+                0x080040b0      0x174 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+                0x080040b0                ns_mc02_bmi088_init
+ *fill*         0x08004224        0x4 
+ .text.ns_mc02_bmi088_poll
+                0x08004228      0x31c C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+                0x08004228                ns_mc02_bmi088_poll
+ .text.ns_fdcan1_tx_frame
+                0x08004544       0x50 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .text.ns_rc_fresh
+                0x08004594       0x3c C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .text.ns_uart_tx_pump
+                0x080045d0       0x48 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .text.ns_uart_puts
+                0x08004618       0x40 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .text.ns_uart_put_i32
+                0x08004658       0x68 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .text.scaled   0x080046c0       0x58 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .text.ns_uart_put_tenths
+                0x08004718       0x64 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .text.SysTick_Handler
+                0x0800477c       0x10 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+                0x0800477c                SysTick_Handler
+ .text.ns_board_force_safe_io
+                0x0800478c       0x50 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+                0x0800478c                ns_board_force_safe_io
+ *fill*         0x080047dc        0x4 
+ .text.startup.main
+                0x080047e0     0x1264 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+                0x080047e0                main
+ .text.atan2    0x08005a44        0x4 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-w_atan2.o)
+                0x08005a44                atan2
+ .text.__ieee754_atan2
+                0x08005a48      0x19c D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-e_atan2.o)
+                0x08005a48                __ieee754_atan2
+ *fill*         0x08005be4        0x4 
+ .text.atan     0x08005be8      0x204 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_atan.o)
+                0x08005be8                atan
+ .text.fabs     0x08005dec       0x10 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_fabs.o)
+                0x08005dec                fabs
+ .text.__udivmoddi4
+                0x08005dfc      0x2bc D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+                0x08005dfc                __udivmoddi4
+ *(.glue_7)
+ .glue_7        0x080060b8        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x080060b8        0x0 linker stubs
+ *(.eh_frame)
+ *(.init)
+ *(.fini)
+                0x080060b8                        . = ALIGN (0x4)
+                0x080060b8                        _etext = .
+
+.vfp11_veneer   0x080060b8        0x0
+ .vfp11_veneer  0x080060b8        0x0 linker stubs
+
+.v4_bx          0x080060b8        0x0
+ .v4_bx         0x080060b8        0x0 linker stubs
+
+.iplt           0x080060b8        0x0
+ .iplt          0x080060b8        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+
+.rodata         0x080060b8      0x320
+                0x080060b8                        . = ALIGN (0x4)
+ *(.rodata)
+ *(.rodata*)
+ .rodata.ns_config_init_stage07_baseline.str1.1
+                0x080060b8      0x1d1 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+                                 0xb7 (size before relaxing)
+ .rodata.ns_run_mode_str.str1.1
+                0x08006289        0x8 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .rodata.str1.1
+                0x08006289       0x25 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ *fill*         0x08006289        0x3 
+ .rodata.CSWTCH.54
+                0x0800628c       0x10 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ *fill*         0x0800629c        0x4 
+ .rodata.k_hip_bias_max.0
+                0x080062a0       0x20 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .rodata.k_hip_bias_mid.1
+                0x080062c0       0x20 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .rodata.k_hip_bias_low.2
+                0x080062e0       0x20 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .rodata.retry_offset_deg.3
+                0x08006300       0x20 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .rodata.k_hip_max_sw_deg.4
+                0x08006320       0x20 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .rodata.k_hip_mid_sw_deg.5
+                0x08006340       0x20 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .rodata.header.0
+                0x08006360        0x4 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_hi91.o
+ .rodata.ns_uart_put_i32.str1.1
+                0x08006364        0x4 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .rodata.ns_uart_put_tenths.str1.1
+                0x08006364        0x2 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .rodata.main.str1.1
+                0x08006364       0xf3 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ *fill*         0x08006364        0x4 
+ .rodata.CSWTCH.9
+                0x08006368       0x18 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-e_atan2.o)
+ .rodata.CSWTCH.8
+                0x08006380       0x18 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-e_atan2.o)
+ .rodata.atanlo
+                0x08006398       0x20 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_atan.o)
+ .rodata.atanhi
+                0x080063b8       0x20 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_atan.o)
+                0x080063d8                        . = ALIGN (0x4)
+
+.ARM.extab
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+
+.ARM            0x080063d8        0x8
+                0x080063d8                        __exidx_start = .
+ *(.ARM.exidx*)
+ .ARM.exidx.text.__udivmoddi4
+                0x080063d8        0x8 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+                0x080063e0                        __exidx_end = .
+
+.rel.dyn        0x080063e0        0x0
+ .rel.iplt      0x080063e0        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+
+.ns_swd_mailbox
+                0x24000000      0x180
+                0x24000000                        . = ALIGN (0x20)
+                0x24000000                        _sswd_mailbox = .
+ *(.ns_swd_mailbox)
+ .ns_swd_mailbox
+                0x24000000      0x178 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+                0x24000000                g_ns_swd_mailbox
+                0x24000180                        . = ALIGN (0x20)
+ *fill*         0x24000178        0x8 
+                0x24000180                        _eswd_mailbox = .
+                0x080063e0                        _sidata = LOADADDR (.data)
+
+.data           0x24000180        0x0 load address 0x080063e0
+                0x24000180                        . = ALIGN (0x4)
+                0x24000180                        _sdata = .
+ *(.data)
+ *(.data*)
+                0x24000180                        . = ALIGN (0x4)
+                0x24000180                        _edata = .
+
+.igot.plt       0x24000180        0x0 load address 0x080063e0
+ .igot.plt      0x24000180        0x0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+
+.bss            0x24000180     0x2a28 load address 0x080063e0
+                0x24000180                        . = ALIGN (0x4)
+                0x24000180                        _sbss = .
+                0x24000180                        __bss_start__ = _sbss
+ *(.bss)
+ *(.bss*)
+ .bss.seen.0    0x24000180        0x4 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+ .bss.imu       0x24000184       0x94 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+ .bss.bytes     0x24000218        0x4 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+ .bss.errors    0x2400021c        0x4 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+ .bss.tail      0x24000220        0x4 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+ .bss.head      0x24000224        0x4 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+ .bss.ring      0x24000228      0x800 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+ .bss.g_bmi     0x24000a28       0x58 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+ .bss.g_tx_tail
+                0x24000a80        0x2 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_tx_head
+                0x24000a82        0x2 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_tx_ring
+                0x24000a84      0x400 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_dump_idx
+                0x24000e84        0x2 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_dump_rem
+                0x24000e86        0x2 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_bal_was_active
+                0x24000e88        0x1 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ *fill*         0x24000e89        0x3 
+ .bss.g_bal_log_last_ms
+                0x24000e8c        0x4 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_bal_log_head
+                0x24000e90        0x2 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_bal_log_count
+                0x24000e92        0x2 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_bal_log
+                0x24000e94      0xfa0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_stop_requested
+                0x24001e34        0x1 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ *fill*         0x24001e35        0x3 
+ .bss.g_rc      0x24001e38       0x78 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_hip_enabled_sent
+                0x24001eb0        0x4 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ *fill*         0x24001eb4        0x4 
+ .bss.g_imu     0x24001eb8       0x30 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_bal_state
+                0x24001ee8       0xc0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_params  0x24001fa8       0xf0 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_diag    0x24002098      0x758 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_cfg     0x240027f0      0x330 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .bss.g_ns_live_ctrl
+                0x24002b20       0x84 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+                0x24002b20                g_ns_live_ctrl
+ .bss.g_ns_systick_ms
+                0x24002ba4        0x4 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+                0x24002ba4                g_ns_systick_ms
+ *(COMMON)
+                0x24002ba8                        . = ALIGN (0x4)
+                0x24002ba8                        _ebss = .
+                0x24002ba8                        __bss_end__ = _ebss
+
+._user_stack    0x24002ba8     0x4000 load address 0x080063e0
+                0x24002ba8                        . = ALIGN (0x8)
+                0x24006ba8                        . = (. + _min_stack_size)
+ *fill*         0x24002ba8     0x4000 
+                0x24006ba8                        . = ALIGN (0x8)
+                0x00000001                        ASSERT ((((LOADADDR (.data) + SIZEOF (.data)) - ORIGIN (FLASH_SECTOR0)) <= 0x20000), ERROR: Firmware image exceeds 128 KiB Flash Sector 0 limit!)
+OUTPUT(C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\northstar_balance_fixed_height.elf elf32-littlearm)
+LOAD linker stubs
+
+.comment        0x00000000       0x45
+ .comment       0x00000000       0x45 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045       0x46 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .comment       0x00000045       0x46 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .comment       0x00000045       0x46 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+ .comment       0x00000045       0x46 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .comment       0x00000045       0x46 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_hi91.o
+ .comment       0x00000045       0x46 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+ .comment       0x00000045       0x46 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+ .comment       0x00000045       0x46 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+ .comment       0x00000045       0x46 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+
+.ARM.attributes
+                0x00000000       0x32
+ .ARM.attributes
+                0x00000000       0x32 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_config.o
+ .ARM.attributes
+                0x00000032       0x32 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_protocol.o
+ .ARM.attributes
+                0x00000064       0x32 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_diag.o
+ .ARM.attributes
+                0x00000096       0x32 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_can_tx.o
+ .ARM.attributes
+                0x000000c8       0x32 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_balance.o
+ .ARM.attributes
+                0x000000fa       0x32 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\ns_hi91.o
+ .ARM.attributes
+                0x0000012c       0x32 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_hi91_rx.o
+ .ARM.attributes
+                0x0000015e       0x32 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\startup_stm32h723.o
+ .ARM.attributes
+                0x00000190       0x32 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\mc02_bmi088_spi2.o
+ .ARM.attributes
+                0x000001c2       0x32 C:\Users\wsyf\AppData\Local\ns_low_start_4fea295bab98415bae191e53c49321af\out\main_balance_chassis.o
+ .ARM.attributes
+                0x000001f4       0x32 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-w_atan2.o)
+ .ARM.attributes
+                0x00000226       0x32 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-e_atan2.o)
+ .ARM.attributes
+                0x00000258       0x32 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_atan.o)
+ .ARM.attributes
+                0x0000028a       0x32 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_fabs.o)
+ .ARM.attributes
+                0x000002bc       0x20 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_arm_addsubdf3.o)
+ .ARM.attributes
+                0x000002dc       0x20 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
+ .ARM.attributes
+                0x000002fc       0x32 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+ .ARM.attributes
+                0x0000032e       0x20 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_dvmd_tls.o)
+
+.debug_frame    0x00000000      0x268
+ .debug_frame   0x00000000       0x20 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-w_atan2.o)
+ .debug_frame   0x00000020       0x50 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-e_atan2.o)
+ .debug_frame   0x00000070       0xcc D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_atan.o)
+ .debug_frame   0x0000013c       0x20 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libm.a(libm_a-s_fabs.o)
+ .debug_frame   0x0000015c       0xac D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_arm_addsubdf3.o)
+ .debug_frame   0x00000208       0x2c D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x00000234       0x34 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_udivmoddi4.o)
+
+.debug_line_str
+                0x00000000       0xe2
+ .debug_line_str
+                0x00000000       0xe2 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_arm_addsubdf3.o)
+                                 0xce (size before relaxing)
+ .debug_line_str
+                0x000000e2       0xc9 D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_aeabi_uldivmod.o)
+ .debug_line_str
+                0x000000e2       0xcd D:/tools/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard\libgcc.a(_dvmd_tls.o)

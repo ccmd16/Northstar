@@ -1,10 +1,21 @@
 # Keep the original bytes of acquisition logs and versioned project snapshots on all platforms.
+/README.md text eol=lf
+/NS14-快照说明.md text eol=lf
+/northstar-fw/** text eol=lf
+/northstar-vmc-lqr/** text eol=lf
+/northstar-vehicle/** text eol=lf
+/northstar-hi91/** text eol=lf
+/.gitignore text eol=lf
 /docs/hardware/** -text
 /NS14/** -text
 /artifacts/** -text
 /northstar_sim/** -text
 /北极星_带气弹簧联调/** -text
-/README.md text eol=lf
-/NS14-快照说明.md text eol=lf
-/northstar-fw/** text eol=lf
-/.gitignore text eol=lf
+/northstar-vmc-lqr/data/** -text
+/northstar-vmc-lqr/build/** -text
+/northstar-vehicle/build/** -text
+/northstar-hi91/build/** -text
+*.bin -text
+*.elf -text
+*.png -text
+*.a -text
