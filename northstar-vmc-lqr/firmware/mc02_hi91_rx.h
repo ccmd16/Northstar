@@ -8,6 +8,7 @@ void mc02_hi91_init(void);
 void mc02_hi91_poll(uint32_t now_ms);
 const ns_hi91_t *mc02_hi91_latest(void);
 uint32_t mc02_hi91_errors(void);
+void     mc02_hi91_error_detail(uint32_t *fe, uint32_t *ore, uint32_t *full);
 uint32_t mc02_hi91_bytes(void);
 uint32_t mc02_hi91_baud(void);
 uint32_t mc02_hi91_swap(void);

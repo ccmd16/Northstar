@@ -11,7 +11,7 @@ param(
 $ErrorActionPreference = "Stop"
 $FwDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $HandoffDir = Join-Path (Split-Path -Parent $FwDir) "northstar-handoff"
-$StageDir = "D:\ns_vmc_lqr_stage"
+$StageDir = Join-Path ([IO.Path]::GetTempPath()) ("ns_vmc_lqr_" + [Guid]::NewGuid().ToString("N"))
 $TmpDir = Join-Path $StageDir "tmp"
 New-Item -ItemType Directory -Force -Path $TmpDir | Out-Null
 $env:TEMP = $TmpDir
@@ -30,7 +30,6 @@ if ($RollbackV4) {
     exit $LASTEXITCODE
 }
 
-if (Test-Path $StageDir) { Remove-Item -Recurse -Force $StageDir }
 $SrcStage = Join-Path $StageDir "src_tree"
 $OutStage = Join-Path $StageDir "out"
 New-Item -ItemType Directory -Force -Path $SrcStage, $OutStage, $TmpDir | Out-Null
@@ -49,10 +48,25 @@ if ($HostGcc) {
         & $HostGcc.Source -std=c11 -O2 -Wall -Wextra -Werror -Iinclude `
             src/core/ns_config.c src/core/ns_protocol.c src/core/ns_diag.c `
             src/core/ns_can_tx.c src/core/ns_vmc.c src/core/ns_vmc_lqr.c `
-            tests/test_vmc_lqr.c -lm -o $TestExe
+            src/core/ns_hi91.c src/core/ns_hi91_imu.c `
+            src/core/ns_tf_log.c tests/test_vmc_lqr.c -lm -o $TestExe
         if ($LASTEXITCODE -ne 0) { throw "Host test compile failed!" }
         & $TestExe
         if ($LASTEXITCODE -ne 0) { throw "Host test suite FAILED!" }
+        $CardTest = Join-Path $OutStage "test_tf_card.exe"
+        & $HostGcc.Source -std=c11 -O2 -Wall -Wextra -Werror -Iinclude -Ifirmware `
+            src/core/ns_tf_log.c firmware/mc02_tf_card.c firmware/fatfs/diskio.c `
+            firmware/fatfs/ff.c firmware/fatfs/ffunicode.c tests/test_tf_card.c -o $CardTest
+        if ($LASTEXITCODE -ne 0) { throw "TF test compile failed!" }
+        & $CardTest
+        if ($LASTEXITCODE -ne 0) { throw "TF test suite FAILED!" }
+        $GmbTest = Join-Path $OutStage "test_gimbal_rs485.exe"
+        & $HostGcc.Source -std=c11 -O2 -Wall -Wextra -Werror -Iinclude `
+            src/core/ns_rs485_rt.c src/core/ns_gimbal_yaw.c src/core/ns_feeder.c `
+            tests/test_gimbal_rs485.c -lm -o $GmbTest
+        if ($LASTEXITCODE -ne 0) { throw "Gimbal RS485 host test compile failed!" }
+        & $GmbTest
+        if ($LASTEXITCODE -ne 0) { throw "Gimbal RS485 host test suite FAILED!" }
     } finally {
         Pop-Location
     }
@@ -60,9 +74,21 @@ if ($HostGcc) {
 
 # 2. Cross-compile STM32H723 Cortex-M7 bare-metal firmware
 Write-Host "=== [2/3] Cross-compiling northstar_vmc_lqr.elf/.bin (Cortex-M7) ===" -ForegroundColor Cyan
-$ArmGcc     = (Get-Command arm-none-eabi-gcc -ErrorAction Stop).Source
-$ArmObjcopy = (Get-Command arm-none-eabi-objcopy -ErrorAction Stop).Source
-$ArmSize    = (Get-Command arm-none-eabi-size -ErrorAction Stop).Source
+function Resolve-ArmTool([string]$Name) {
+    $cmd = Get-Command $Name -ErrorAction SilentlyContinue
+    if ($cmd) { return $cmd.Source }
+    $candidates = @(
+        "C:\Users\28111\AppData\Local\ARBATOS\toolchains\xpack-arm-none-eabi-gcc-15.2.1-1.1\bin\$Name.exe",
+        "D:\ARBATOS\local\cache\zephyr-sdk\gnu\arm-zephyr-eabi\bin\$($Name -replace '^arm-none-eabi-','arm-zephyr-eabi-').exe"
+    )
+    foreach ($p in $candidates) {
+        if (Test-Path $p) { return $p }
+    }
+    throw "ARM toolchain tool not found: $Name"
+}
+$ArmGcc     = Resolve-ArmTool "arm-none-eabi-gcc"
+$ArmObjcopy = Resolve-ArmTool "arm-none-eabi-objcopy"
+$ArmSize    = Resolve-ArmTool "arm-none-eabi-size"
 
 $McuFlags = @(
     "-mcpu=cortex-m7", "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard",
@@ -77,9 +103,22 @@ $Sources = @(
     "src/core/ns_vmc.c",
     "src/core/ns_vmc_lqr.c",
     "src/core/ns_hi91.c",
+    "src/core/ns_hi91_imu.c",
+    "src/core/ns_tf_log.c",
+    "src/core/ns_rs485_rt.c",
+    "src/core/ns_gimbal_yaw.c",
+    "src/core/ns_feeder.c",
     "firmware/startup_stm32h723.c",
     "firmware/mc02_bmi088_spi2.c",
     "firmware/mc02_hi91_rx.c",
+    "firmware/mc02_rs485_rt.c",
+    "firmware/mc02_sd_spi3.c",
+    "firmware/sd_spi.c",
+    "firmware/mc02_tf_card.c",
+    "firmware/mc02_log_inputs.c",
+    "firmware/fatfs/diskio.c",
+    "firmware/fatfs/ff.c",
+    "firmware/fatfs/ffunicode.c",
     "firmware/main_vmc_lqr.c"
 )
 
@@ -88,7 +127,9 @@ Push-Location $SrcStage
 try {
     foreach ($s in $Sources) {
         $obj = Join-Path $OutStage (([System.IO.Path]::GetFileNameWithoutExtension($s)) + ".o")
-        & $ArmGcc @McuFlags -c $s -o $obj
+        $Flags = $McuFlags
+        if ($s -eq "firmware/fatfs/ff.c" -or $s -eq "firmware/fatfs/ffunicode.c") { $Flags = $McuFlags + @("-w") }
+        & $ArmGcc @Flags -c $s -o $obj
         if ($LASTEXITCODE -ne 0) { throw "Compile failed: $s" }
         $Objs += $obj
     }
