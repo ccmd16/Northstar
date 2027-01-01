@@ -128,6 +128,11 @@ typedef struct {
     double        roll_ref_deg;
     double        vel_est_mps;
     double        pos_m;
+    double        posFeedbackM;     /* 实际参与控制的前后位置误差，含制动交接 */
+    double        holdSpeedMps;     /* 驻车慢速阻尼附加量 */
+    double        pitchFb;          /* 俯仰反馈支路实际使用的角速度 */
+    double        legGyro;          /* 用于把相对腿摆速换算到地面坐标的角速度 */
+    double        tpFeedback;       /* 两侧虚拟髋力矩反馈的均值 */
     double        leg_ref_l_m;
     double        leg_ref_r_m;
     double        fn_left_n;
@@ -176,6 +181,7 @@ typedef struct {
     uint8_t       standup_subphase;      /* 0 = TUCK (joint sweep), 1 = LIFT (hip pitch-up) */
     double        sat_time_s;
     double        online_trim_rad;
+    double        com_offset_trim_m;     /* Learned horizontal CoM offset trim (m) keeping phi flat */
     double        still_time_s;
     double        hold_start_sw_rad[4];
     bool          hold_ramp_latched;
@@ -189,7 +195,7 @@ typedef struct {
     bool          yaw_ref_valid;
     double        spin_var_phase_s;      /* Variable-speed spin + wave leg dodge timer */
 
-    /* Selective 8.35 Hz biquad notch states (tall-leg resonance suppression) */
+    /* 俯仰角速度原有的 7.7 Hz 陷波状态 */
     double        notch_z1;
     double        notch_z2;
     double        notch_warm_s;
@@ -202,6 +208,8 @@ typedef struct {
     double        brake_quiet_s;
     double        brake_pos_ff;
     double        hold_blend;
+    double        turnTimeS;
+    double        holdSlowMps;
 
     /* Protected Spin-Top & SPIN_EXIT sequencing */
     double        spin_yaw_zero_rad;     /* Quaternion yaw captured at Spin-Top entry */

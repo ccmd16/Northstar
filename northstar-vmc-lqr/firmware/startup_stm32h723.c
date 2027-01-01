@@ -56,6 +56,8 @@ void Reset_Handler(void);
 void Default_Handler(void);
 void HardFault_Handler(void);
 void SysTick_Handler(void);
+void __attribute__((weak)) PendSV_Handler(void) { Default_Handler(); }
+void __attribute__((weak)) USART2_IRQHandler(void) { Default_Handler(); }
 void __attribute__((weak)) UART7_IRQHandler(void) { Default_Handler(); }
 void __attribute__((weak)) USART10_IRQHandler(void) { Default_Handler(); }
 
@@ -82,6 +84,16 @@ static void ns_enable_fpu_and_vtor(void) {
     SCB_CPACR_REG |= (0xFUL << 20);
     __asm volatile("dsb");
     __asm volatile("isb");
+
+    /* Enable Cortex-M7 L1 I-Cache (dramatically speeds up 64 MHz Flash execution) */
+    if ((NS_REG32(0xE000ED14UL) & (1UL << 17U)) == 0UL) {
+        NS_REG32(0xE000EF50UL) = 0UL; /* SCB_ICIALLU: invalidate entire I-cache */
+        __asm volatile("dsb");
+        __asm volatile("isb");
+        NS_REG32(0xE000ED14UL) |= (1UL << 17U); /* SCB_CCR.IC = 1 */
+        __asm volatile("dsb");
+        __asm volatile("isb");
+    }
 }
 
 void Reset_Handler(void) {
@@ -154,10 +166,12 @@ const ns_isr_fn_t g_isr_vector[180] = {
     Default_Handler,                  /* 11: SVCall */
     Default_Handler,                  /* 12: DebugMon */
     0,                                /* 13: Reserved */
-    Default_Handler,                  /* 14: PendSV */
+    PendSV_Handler,                   /* 14: PendSV */
     SysTick_Handler,                  /* 15: SysTick */
-    /* External IRQs (UART7 = IRQ 82 -> index 98, USART10 = IRQ 156 -> index 172) */
-    [16 ... 97]   = Default_Handler,
+    /* External IRQs (USART2 = IRQ 38 -> index 54, UART7 = IRQ 82 -> index 98, USART10 = IRQ 156 -> index 172) */
+    [16 ... 53]   = Default_Handler,
+    [54]          = USART2_IRQHandler,
+    [55 ... 97]   = Default_Handler,
     [98]          = UART7_IRQHandler,
     [99 ... 171]  = Default_Handler,
     [172]         = USART10_IRQHandler,

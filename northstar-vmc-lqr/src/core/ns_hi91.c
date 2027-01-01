@@ -50,6 +50,15 @@ bool ns_hi91_fresh(const ns_hi91_t *s, uint32_t now_ms)
            (now_ms - s->rx_ms) <= MAX_AGE_MS;
 }
 
+bool ns_hi91_fresh_hi14r(const ns_hi91_t *s, uint32_t now_ms)
+{
+    int32_t age_ms;
+    if (s == NULL || s->frames == 0UL || !s->progressing) return false;
+    /* Guard 1-2ms SysTick race when USART10 IRQ stamps rx_ms after PendSV reads now_ms */
+    age_ms = (int32_t)(now_ms - s->rx_ms);
+    return age_ms >= -5L && age_ms <= (int32_t)MAX_AGE_MS;
+}
+
 static void decode(ns_hi91_t *s, uint32_t now_ms)
 {
     const uint8_t *p = s->raw + 6;
@@ -109,7 +118,9 @@ void ns_hi91_feed(ns_hi91_t *s, uint8_t byte, uint32_t now_ms)
     if (s->used != sizeof(s->raw)) return;
     if (s->crc != u16le(s->raw + 4)) {
         ++s->crc_errors;
-        invalidate(s);
+        /* Resync stream without killing progressing flag (real stalls trip MAX_AGE_MS) */
+        s->used = 0;
+        s->crc = 0;
         for (unsigned i = 1; i < sizeof(s->raw); ++i) append(s, s->raw[i]);
         return;
     }

@@ -1,5 +1,6 @@
 #include "stm32h723_mc02_regs.h"
 #include "northstar/ns_balance.h"
+#include "northstar/ns_bmi_pitch.h"
 #include "northstar/ns_vmc_lqr.h"
 
 #include <math.h>
@@ -127,6 +128,8 @@ typedef struct {
     double   dpitch_rads;
     double   dyaw_rads;
     double   last_accel_fwd_g;
+    double   last_accel_b_g[3];
+    double   last_gyro_b_dps[3];
     double   gyro_bias_dps[3];
     uint8_t  pitch_gyro_axis; /* 0=X (real Northstar chassis map [-2,1,3]), 1=Y */
     int8_t   pitch_sign;      /* +1 or -1 */
@@ -137,10 +140,32 @@ typedef struct {
 } ns_bmi088_filter_t;
 
 static ns_bmi088_filter_t g_bmi;
+static double pitchCorrRad;
+
+/* 由控制中断在每次采样时取走，保留两条日志之间每个控制周期的贡献。 */
+double Mc02TakePitchCorrection(void)
+{
+    double rad = pitchCorrRad;
+    pitchCorrRad = 0.0;
+    return rad;
+}
 
 void ns_mc02_bmi088_get_ids(uint8_t *acc_id, uint8_t *gyro_id) {
     if (acc_id) *acc_id = g_bmi.last_acc_id;
     if (gyro_id) *gyro_id = g_bmi.last_gyro_id;
+}
+
+void ns_mc02_bmi088_get_body_raw(double gyro_dps[3], double accel_g[3]) {
+    if (gyro_dps) {
+        gyro_dps[0] = g_bmi.last_gyro_b_dps[0];
+        gyro_dps[1] = g_bmi.last_gyro_b_dps[1];
+        gyro_dps[2] = g_bmi.last_gyro_b_dps[2];
+    }
+    if (accel_g) {
+        accel_g[0] = g_bmi.last_accel_b_g[0];
+        accel_g[1] = g_bmi.last_accel_b_g[1];
+        accel_g[2] = g_bmi.last_accel_b_g[2];
+    }
 }
 
 bool ns_mc02_bmi088_init(void) {
@@ -223,7 +248,7 @@ void ns_mc02_bmi088_set_axis(uint8_t pitch_gyro_axis, int8_t pitch_sign) {
     g_bmi.pitch_sign = (pitch_sign < 0) ? -1 : +1;
 }
 
-bool ns_mc02_bmi088_poll(uint64_t now_us, ns_imu_sample_t *out) {
+static bool ns_mc02_bmi088_poll(uint64_t now_us, ns_imu_sample_t *out, bool balancing) {
     uint8_t abuf[6], gbuf[6];
     int16_t ax_r, ay_r, az_r, gx_r, gy_r, gz_r;
     double ax_g, ay_g, az_g, gx_dps, gy_dps, gz_dps;
@@ -320,6 +345,12 @@ bool ns_mc02_bmi088_poll(uint64_t now_us, ns_imu_sample_t *out) {
         r_rads = gz_dps * NS_DEG_TO_RAD;
     }
     g_bmi.last_accel_fwd_g = ax_b;
+    g_bmi.last_accel_b_g[0] = ax_b;
+    g_bmi.last_accel_b_g[1] = ay_b;
+    g_bmi.last_accel_b_g[2] = az_b;
+    g_bmi.last_gyro_b_dps[0] = p_rads * NS_RAD_TO_DEG;
+    g_bmi.last_gyro_b_dps[1] = q_rads * NS_RAD_TO_DEG;
+    g_bmi.last_gyro_b_dps[2] = r_rads * NS_RAD_TO_DEG;
 
     dt_s = (g_bmi.last_us > 0ULL && now_us > g_bmi.last_us)
                ? (((double)(now_us - g_bmi.last_us)) * 1e-6)
@@ -350,7 +381,7 @@ bool ns_mc02_bmi088_poll(uint64_t now_us, ns_imu_sample_t *out) {
         double gx = p_corr, gy = q_corr, gz = r_corr;
         double w_norm = sqrt(p_corr * p_corr + q_corr * q_corr + r_corr * r_corr);
 
-        /* Stationary: kp=1.5, ki=0.02; Normal motion: kp=0.5, ki=0; Fast spin (>2.2 rad/s): kp=0, ki=0 */
+        /* 保留高速旋转与加速度模长保护，俯仰修正单独判断。 */
         if (fabs(acc_norm - 1.0) < 0.08 && w_norm < 2.2 && acc_norm > 0.1) {
             double inv_a = 1.0 / acc_norm;
             double axh = ax_b * inv_a, ayh = ay_b * inv_a, azh = az_b * inv_a;
@@ -363,19 +394,18 @@ bool ns_mc02_bmi088_poll(uint64_t now_us, ns_imu_sample_t *out) {
 
             bool quiet = (fabs(acc_norm - 1.0) < 0.035 && w_norm < 0.15);
             double kp_acc = quiet ? 1.50 : 0.50;
+            double corr = BmiPitchCorrection(balancing, quiet, ey, dt_s, &g_bmi.mahony_iy);
+            pitchCorrRad += corr * dt_s;
             if (quiet) {
                 g_bmi.mahony_ix += 0.02 * ex * dt_s;
-                g_bmi.mahony_iy += 0.02 * ey * dt_s;
                 g_bmi.mahony_iz += 0.02 * ez * dt_s;
                 if (g_bmi.mahony_ix >  0.015) g_bmi.mahony_ix =  0.015;
                 if (g_bmi.mahony_ix < -0.015) g_bmi.mahony_ix = -0.015;
-                if (g_bmi.mahony_iy >  0.015) g_bmi.mahony_iy =  0.015;
-                if (g_bmi.mahony_iy < -0.015) g_bmi.mahony_iy = -0.015;
                 if (g_bmi.mahony_iz >  0.015) g_bmi.mahony_iz =  0.015;
                 if (g_bmi.mahony_iz < -0.015) g_bmi.mahony_iz = -0.015;
             }
             gx += kp_acc * ex;
-            gy += kp_acc * ey;
+            gy += corr;
             gz += kp_acc * ez;
         }
 
@@ -423,10 +453,10 @@ bool ns_mc02_bmi088_poll(uint64_t now_us, ns_imu_sample_t *out) {
     return true;
 }
 
-bool ns_mc02_bmi088_poll_vmc(uint64_t now_us, ns_vmc_imu_t *out) {
+bool ns_mc02_bmi088_poll_vmc(uint64_t now_us, ns_vmc_imu_t *out, bool balancing) {
     ns_imu_sample_t base;
     if (out == NULL) return false;
-    if (!ns_mc02_bmi088_poll(now_us, &base)) {
+    if (!ns_mc02_bmi088_poll(now_us, &base, balancing)) {
         out->valid = false;
         return false;
     }

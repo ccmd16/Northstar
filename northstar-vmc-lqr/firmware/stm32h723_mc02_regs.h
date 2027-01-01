@@ -11,8 +11,10 @@
 #define NS_REG32(addr) (*(volatile uint32_t *)(uintptr_t)(addr))
 
 /* Cortex-M7 System Control Block & SysTick */
+#define SCB_ICSR_REG          NS_REG32(0xE000ED04UL)
 #define SCB_VTOR_REG          NS_REG32(0xE000ED08UL)
 #define SCB_AIRCR_REG         NS_REG32(0xE000ED0CUL)
+#define SCB_SHPR3_REG         NS_REG32(0xE000ED20UL)
 #define SCB_CPACR_REG         NS_REG32(0xE000ED88UL)
 
 #define SYST_CSR_REG          NS_REG32(0xE000E010UL)

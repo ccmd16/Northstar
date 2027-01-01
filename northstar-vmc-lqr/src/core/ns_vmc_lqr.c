@@ -13,67 +13,59 @@ static double ns_clamp(double x, double lo, double hi) {
     return x;
 }
 
-/* 2026 10-State 4-Input Whole-Body LQR (WBR_SILK_3: Zero-Parkinson + Stiff-Hold):
- *   M=18.5 kg, Q=diag([220, 420, 28, 18, 40, 0.15, 40, 0.15, 220, 0.2]), R=diag([160, 160, 8.0, 8.0])
- *   8.5Hz tw8=0.311, tp8=1.352 (QUIETER than WBR_SILK_1!) with 1.8x firmer s/ds hold -> ZERO shake + ZERO drift!
- *   Exact mirror symmetry (err < 2e-13): store left outputs [TwL, TpL], mirror for [TwR, TpR]!
- *   State order: [0:s, 1:ds, 2:yaw, 3:dyaw, 4:thL, 5:dthL, 6:thR, 7:dthR, 8:phi, 9:dphi]
- *   Max poly2 fit error across 140..265 mm = 0.0469 */
+/* 交接固件 CAND_FINAL_B 的静止增益，保持与已编译版本一致。 */
 static const double k_wbr_l_poly[2][10][3] = {
     { /* TwL */
-        {   -0.47551,   -2.00232,   +3.19645 }, /* s    */
-        {   -1.04980,   -4.04705,   +6.07721 }, /* ds   */
-        {   -0.27544,   +0.05471,   -0.03567 }, /* yaw  */
-        {   -0.31683,   +0.06386,   -0.03952 }, /* dyaw */
-        {   +0.00829,  -25.93316,  +18.52221 }, /* thL  */
-        {   +0.02894,   -2.52430,   +0.11477 }, /* dthL */
-        {   -0.01310,  -17.47587,  +23.19236 }, /* thR  */
-        {   +0.04257,   -2.47146,   +0.54133 }, /* dthR */
-        {  -10.20381,  +18.36734,  -13.62557 }, /* phi  */
-        {   -1.54144,   +1.30515,   -0.27469 }, /* dphi */
+        {       -0.574664,       -3.081196,       +4.459500 }, /* s    */
+        {       -1.539044,       -5.677791,       +7.447841 }, /* ds   */
+        {       -0.410952,       +0.021218,       -0.019581 }, /* yaw  */
+        {       -0.324375,       +0.028393,       -0.029648 }, /* dyaw */
+        {       -0.144706,      -22.989626,      +18.519820 }, /* thL  */
+        {       +0.041788,       -2.788993,       -0.181651 }, /* dthL */
+        {       -0.069799,      -20.994102,      +20.017526 }, /* thR  */
+        {       +0.048809,       -2.839711,       -0.031019 }, /* dthR */
+        {      -12.184005,      +22.289428,      -18.127732 }, /* phi  */
+        {       -1.743024,       +1.454867,       -0.607117 }  /* dphi */
     },
     { /* TpL */
-        {   +3.44246,  -11.87351,  +13.27250 }, /* s    */
-        {   +6.79446,  -23.83797,  +26.71290 }, /* ds   */
-        {   -0.48594,   -0.56219,   +0.47513 }, /* yaw  */
-        {   -0.58197,   -0.61803,   +0.45727 }, /* dyaw */
-        {   +4.53354, +133.34909,  -79.74498 }, /* thL  */
-        {   +0.41917,   +5.17456,   -4.52009 }, /* dthL */
-        {   +4.07154,  -45.19266,  -72.35260 }, /* thR  */
-        {   +0.13070,   +2.68347,  -10.05592 }, /* dthR */
-        {  +10.93000, -165.63022, +231.14939 }, /* phi  */
-        {   +2.46569,  -23.77970,  +31.73979 }, /* dphi */
+        {       +9.147791,      -23.883414,      +21.884687 }, /* s    */
+        {      +16.302703,      -41.612740,      +38.126265 }, /* ds   */
+        {       -0.689082,       -0.714295,       +0.732711 }, /* yaw  */
+        {       -0.683279,       -0.943598,       +1.033085 }, /* dyaw */
+        {       +8.415289,     +127.548985,      -96.248353 }, /* thL  */
+        {       +0.568505,       +9.042261,      -10.683506 }, /* dthL */
+        {       +5.198837,      -16.277708,     -118.927580 }, /* thR  */
+        {       +0.129534,       +8.764732,      -18.395120 }, /* dthR */
+        {      +16.395052,     -288.507539,     +401.271424 }, /* phi  */
+        {       +5.219185,      -38.791590,      +49.761542 }  /* dphi */
     }
 };
 
-/* Second 10-State 4-Input Optimal LQR Table (WBR_MOVE) for DRIVE / BRAKE / STAND_UP:
- *   Q=diag([240, 140, 36, 22, 95, 1.0, 95, 1.0, 480, 3.0]), R=diag([80, 80, 3.8, 3.8])
- *   Blends smoothly with WBR_SILK_1 (0.0 in quiet HOLD -> ZERO shaking, 1.0 in DRIVE/BRAKE -> CRISP stop!)
- *   Max poly2 fit error across 140..265 mm = 0.0390 */
+/* 交接固件 CAND_FINAL_B 的行驶和制动增益。 */
 static const double k_wbr_move_poly[2][10][3] = {
     { /* TwL */
-        {   -0.77188,   -2.41290,   +3.64159 }, /* s    */
-        {   -1.26461,   -3.33559,   +4.43639 }, /* ds   */
-        {   -0.46365,   +0.00468,   -0.00148 }, /* yaw  */
-        {   -0.47311,   +0.00820,   +0.00184 }, /* dyaw */
-        {   -0.17692,  -21.81413,  +20.71554 }, /* thL  */
-        {   +0.01979,   -2.49197,   +0.21164 }, /* dthL */
-        {   +0.05318,  -21.76547,  +20.75508 }, /* thR  */
-        {   +0.04452,   -2.55670,   +0.28647 }, /* dthR */
-        {  -10.77878,  +20.79478,  -17.48159 }, /* phi  */
-        {   -1.62951,   +1.71249,   -0.99086 }, /* dphi */
+        {       -0.496438,       -2.601855,       +3.745656 }, /* s    */
+        {       -1.623270,       -6.112615,       +8.124455 }, /* ds   */
+        {       -0.505248,       +0.023344,       -0.021064 }, /* yaw  */
+        {       -0.382541,       +0.029927,       -0.031148 }, /* dyaw */
+        {       -0.145162,      -23.841973,      +18.847407 }, /* thL  */
+        {       +0.045085,       -2.949368,       -0.264764 }, /* dthL */
+        {       -0.059960,      -21.888618,      +20.365274 }, /* thR  */
+        {       +0.052727,       -3.009553,       -0.112455 }, /* dthR */
+        {      -12.985171,      +23.546275,      -19.058333 }, /* phi  */
+        {       -1.827458,       +1.422499,       -0.518569 }  /* dphi */
     },
     { /* TpL */
-        {   +4.79316,  -14.93017,  +14.47451 }, /* s    */
-        {   +6.72935,  -21.60075,  +21.36333 }, /* ds   */
-        {   -0.45950,   -0.09852,   +0.03788 }, /* yaw  */
-        {   -0.46937,   -0.25413,   +0.01494 }, /* dyaw */
-        {   +7.42211,  +42.99712,  -72.52370 }, /* thL  */
-        {   +0.58512,   +3.91053,   -6.22616 }, /* dthL */
-        {   +2.53549,  +39.60433,  -73.65183 }, /* thR  */
-        {   +0.05351,   +3.74655,   -8.16031 }, /* dthR */
-        {   +9.72767, -166.02854, +228.87286 }, /* phi  */
-        {   +2.29699,  -23.20464,  +30.17245 }, /* dphi */
+        {       +7.700669,      -19.815082,      +18.069733 }, /* s    */
+        {      +17.538339,      -44.147139,      +40.147676 }, /* ds   */
+        {       -0.830794,       -0.784851,       +0.786045 }, /* yaw  */
+        {       -0.765452,       -0.996980,       +1.083295 }, /* dyaw */
+        {       +8.656074,     +129.962146,      -99.579264 }, /* thL  */
+        {       +0.595750,       +9.853560,      -11.679598 }, /* dthL */
+        {       +5.161746,      -12.685361,     -124.303357 }, /* thR  */
+        {       +0.127200,       +9.623088,      -19.434800 }, /* dthR */
+        {      +15.699841,     -300.869155,     +416.902746 }, /* phi  */
+        {       +5.535883,      -39.670951,      +50.308711 }  /* dphi */
     }
 };
 
@@ -163,11 +155,11 @@ void ns_vmc_params_init_default(ns_vmc_params_t *p) {
     p->wheel_kt_nm_per_a = (0.3 / (3591.0 / 187.0)) * (268.0 / 17.0);
     p->track_width_m     = 0.4686; /* Verified from northstar.urdf */
 
-    p->sprung_mass_kg    = 18.50;  /* Loaded chassis + gimbal + feeder + battery (~100 N/leg @ tall) */
-    p->com_back_offset_m = 0.0248; /* 70-sample Runs 5-8 exact zero-current L*sin(th): 25.1/24.8/24.1mm (<0.15 deg!) */
-    p->pitch_zero_rad    = 0.0;    /* Absorbed directly into calibrated payload_trim_rad(L0) */
-    p->roll_zero_rad     = 0.0025; /* +0.15 deg calibrated quiet symmetric r_raw */
-    p->use_payload_trim  = true;
+    p->sprung_mass_kg    = 18.50;  /* Verified 18.5 kg loaded chassis + gimbal + feeder + battery */
+    p->com_back_offset_m = 0.0220; /* Horizontal CoM offset at flat chassis (phi=0): theta_eq(L)=asin(com_x/L) */
+    p->pitch_zero_rad    = 0.0;    /* External HI14R mounted flat on chassis (+0.04 deg at rest) */
+    p->roll_zero_rad     = 0.0063; /* +0.36 deg HI14R quiet flat roll */
+    p->use_payload_trim  = false;  /* Keep chassis level across leg heights (sweep legs instead of nose-down trim) */
 
     p->leg_len_min_m     = 0.145;  /* Safe above 140 mm bottom bump-stop */
     p->leg_len_max_m     = 0.250;  /* 2026 RMUC combat high stance (avoids 280+ mm top-heavy resonance) */
@@ -193,7 +185,7 @@ void ns_vmc_params_init_default(ns_vmc_params_t *p) {
     p->hold_hip_kp       = 90.0;
     p->hold_hip_kd       =  4.2;
 
-    p->wheel_max_amps         =  6.5;
+    p->wheel_max_amps         =  8.0;
     p->standup_wheel_max_amps =  5.5;
     p->standup_max_vel_mps    =  0.48; /* Velocity guard during STAND_UP lift */
     p->hip_max_torque_nm      = 18.0;
@@ -359,9 +351,29 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
         a_fwd     = imu->accel_fwd_mps2;
     }
 
-    /* Codex P0 fix: low-lag filtering cuts 8 Hz phase lag in half (33 deg -> 14 deg!) */
+    /* 保持交接固件的 7.7 Hz 陷波与陀螺仪滤波参数。 */
+    double dphi_notch;
+    {
+        const double b0 =  0.9785148966;
+        const double b1 = -1.9478753962;
+        const double b2 =  0.9785148966;
+        const double a1 = -1.9478753962;
+        const double a2 =  0.9570297932;
+        double w_n;
+        st->dphi_filt += 0.55 * (dphi - st->dphi_filt);
+        w_n = st->dphi_filt - a1 * st->notch_z1 - a2 * st->notch_z2;
+        dphi_notch = b0 * w_n + b1 * st->notch_z1 + b2 * st->notch_z2;
+        st->notch_z2 = st->notch_z1;
+        st->notch_z1 = w_n;
+    }
+
+    out->pitchFb = dphi_notch;
+    /* 两关节同向旋转时腿长不变，关节力矩之和就是该侧虚拟髋力矩。 */
+    out->tpFeedback = 0.5 * (tau_meas[0] + tau_meas[1] + tau_meas[2] + tau_meas[3]);
+
+    /* Low-lag velocity Kalman filter + clean notched dphi lever-arm term */
     st->a_fwd_filt += 0.25 * (a_fwd - st->a_fwd_filt);
-    double v_wheel_raw = 0.5 * (v_l + v_r) + dphi * p->wheel_radius_m;
+    double v_wheel_raw = 0.5 * (v_l + v_r) + dphi_notch * p->wheel_radius_m;
     out->vel_est_mps = ns_vel_kf_update(st, v_wheel_raw, st->a_fwd_filt, dt_s);
 
     /* Virtual leg world angle & support force estimation */
@@ -376,16 +388,16 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
                                 : 0.0;
     double theta_l_world = (out->leg_l.valid ? out->leg_l.theta0_rad : 0.0) + pitch_rad;
     double theta_r_world = (out->leg_r.valid ? out->leg_r.theta0_rad : 0.0) + pitch_rad;
-    double dtheta_l_world = (out->leg_l.valid ? out->leg_l.theta0_dot_rads : 0.0) + dphi;
-    double dtheta_r_world = (out->leg_r.valid ? out->leg_r.theta0_dot_rads : 0.0) + dphi;
+    /* 平衡时先把同期的相对腿速与机身角速度相加，再整体平滑。
+     * 俯仰支路的陷波会改变相位，单独用在和式的一侧会扭曲世界系腿速。 */
+    double legPitchRate = st->mode == NS_VMC_MODE_BALANCE ? st->dphi_filt : dphi_notch;
+    out->legGyro = legPitchRate;
+    double dtheta_l_world = (out->leg_l.valid ? out->leg_l.theta0_dot_rads : 0.0) + legPitchRate;
+    double dtheta_r_world = (out->leg_r.valid ? out->leg_r.theta0_dot_rads : 0.0) + legPitchRate;
     double theta_world = 0.5 * (theta_l_world + theta_r_world);
-    double dtheta_world = 0.5 * (dtheta_l_world + dtheta_r_world);
 
-    double dp_a = (fabs(dphi) > 0.40) ? 0.48 : 0.28;
-    double dt_a = (fabs(dtheta_world) > 0.50) ? 0.45 : 0.26;
-    st->dphi_filt     += dp_a * (dphi - st->dphi_filt);
-    st->dtheta_l_filt += dt_a * (dtheta_l_world - st->dtheta_l_filt);
-    st->dtheta_r_filt += dt_a * (dtheta_r_world - st->dtheta_r_filt);
+    st->dtheta_l_filt += 0.45 * (dtheta_l_world - st->dtheta_l_filt);
+    st->dtheta_r_filt += 0.45 * (dtheta_r_world - st->dtheta_r_filt);
     st->dtheta_filt    = 0.5 * (st->dtheta_l_filt + st->dtheta_r_filt);
     st->v_diff_filt   += 0.25 * ((v_r - v_l) - st->v_diff_filt);
 
@@ -422,6 +434,7 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
         st->yaw_ref_valid = false;
         st->spin_var_phase_s = 0.0;
         st->online_trim_rad = 0.0;
+        st->com_offset_trim_m = 0.0;
         st->roll_guard_blend = 1.0;
         st->braking = false;
         st->brake_pos_ff = 0.0;
@@ -526,7 +539,8 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
                 st->standup_phase_s  = 0.0;
             }
         } else {
-            if (fabs(phi_err) < 3.5 * NS_DEG_TO_RAD && fabs(st->dphi_filt) < 1.5) {
+            if (fabs(phi_err) < 3.5 * NS_DEG_TO_RAD && fabs(dphi_notch) < 1.5 &&
+                fabs(out->vel_est_mps) < 0.38) {
                 st->standup_ok_s += dt_s;
                 if (st->standup_ok_s >= 0.04) {
                     st->mode = NS_VMC_MODE_BALANCE;
@@ -561,6 +575,10 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
                                       ((now_us - st->mode_enter_us) / 1000ULL) : 0ULL);
 
     /* 3. Compute actuator outputs by mode */
+    if (st->mode != NS_VMC_MODE_BALANCE) {
+        st->turnTimeS = 0.0;
+        st->holdSlowMps = 0.0;
+    }
     if (st->mode == NS_VMC_MODE_PREVIEW || st->mode == NS_VMC_MODE_FAULT_LATCHED) {
         return; /* Zero wheel amps, hips disabled (0xFD) */
     }
@@ -588,7 +606,7 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
         return;
     }
 
-    /* 4. STAND_UP & BALANCE: Full VMC + 6-state LQR + BRAKE->HOLD + SPIN_EXIT + 8.35 Hz Notch! */
+    /* 4. STAND_UP & BALANCE */
     bool in_standup = (st->mode == NS_VMC_MODE_STAND_UP);
     bool spin_active = (!in_standup && req->spin_top_enable);
     bool spin_exit_edge = (!in_standup && st->spin_was_active && !spin_active);
@@ -639,6 +657,7 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
         st->roll_guard_blend = fmin(1.0, st->roll_guard_blend + dt_s / 0.300);
     }
 
+    bool heightSettled;
     /* Stage 2: Smooth Roll target & auto-centered independent L/R leg references (always inside [145,250]mm!) */
     {
         double roll_tgt = 0.0;
@@ -688,6 +707,8 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
         double dl_max = (spin_guard ? 0.06 : 0.12) * dt_s;
         st->leg_ref_l_m += ns_clamp(tgt_l - st->leg_ref_l_m, -dl_max, dl_max);
         st->leg_ref_r_m += ns_clamp(tgt_r - st->leg_ref_r_m, -dl_max, dl_max);
+        heightSettled = fabs(st->leg_ref_l_m - tgt_l) < 0.001 &&
+                        fabs(st->leg_ref_r_m - tgt_r) < 0.001;
         out->leg_ref_l_m = st->leg_ref_l_m;
         out->leg_ref_r_m = st->leg_ref_r_m;
     }
@@ -723,94 +744,114 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
         st->spin_yaw_ref_rads = 0.0;
     }
 
-    /* Dedicated DRIVE -> BRAKE -> HOLD state machine (Codex Run-3 braking fix):
-     *   - Never integrates premature coast distance into pos_m while still moving!
-     *   - Decelerates at 2.50 m/s^2 + 1.35x velocity feedback until truly stopped (<45 mm/s for 120 ms),
-     *     then captures clean pos_m=0 and smoothly blends HOLD over 200 ms! */
+    /* 行驶和制动跟踪移动目标，驻车单独记住停车时的位置。 */
     {
+        /* 小幅转向立即响应，但一次摇杆回中毛刺不应清掉前后驻车点。 */
+        double turn = fabs(req->cmd_yaw_rads);
+        st->turnTimeS = !in_standup && !spin_guard && turn > 0.05
+                            ? fmin(0.040, st->turnTimeS + dt_s) : 0.0;
+        bool turnDrive = turn > 0.05 &&
+                         (turn >= 0.30 || st->turnTimeS >= 0.040 || st->drive_was_active);
         bool drive_active = !in_standup && !spin_guard &&
                             (fabs(req->cmd_vel_mps) > 0.02 || fabs(req->cmd_strafe_mps) > 0.02 ||
-                             fabs(req->cmd_yaw_rads) > 0.05);
+                             turnDrive);
         if (!in_standup && !spin_active && st->drive_was_active && !drive_active) {
             st->braking = true;
             st->hold_active = false;
             st->brake_elapsed_s = 0.0;
             st->brake_quiet_s = 0.0;
-            /* High-speed-only braking position lead (ZERO at low speed <=0.50 m/s -> zero reverse walk!) */
-            double v_abs = fabs(out->vel_est_mps);
-            double v_sgn = (out->vel_est_mps >= 0.0) ? 1.0 : -1.0;
-            st->brake_pos_ff = (v_abs > 0.50)
-                                   ? (v_sgn * ns_clamp(0.18 * (v_abs - 0.50), 0.0, 0.14))
-                                   : 0.0;
+            st->brake_pos_ff = 0.0;
             st->hold_blend = 0.0;
             st->pos_m = 0.0;
+            /* Drop unfollowed accel lead on release so stopping begins smoothly from actual velocity */
+            {
+                double lag = st->vel_ref_mps - out->vel_est_mps;
+                double brk = (lag * out->vel_est_mps > 0.0)
+                                 ? (out->vel_est_mps - 0.5 * lag)
+                                 : out->vel_est_mps;
+                st->vel_ref_mps = (brk * out->vel_est_mps > 0.0) ? brk : 0.0;
+            }
         } else if (drive_active) {
             st->braking = false;
             st->brake_pos_ff = 0.0;
             st->hold_active = false;
             st->hold_blend = 0.0;
-            st->pos_m = 0.0;
             st->still_time_s = 0.0;
         }
         st->drive_was_active = drive_active;
 
-        double target_v = (cmd_v * st->vel_ref_mps < 0.0) ? 0.0 : cmd_v;
+        double target_v = (cmd_v * st->vel_ref_mps < -1e-4) ? 0.0 : cmd_v;
         double accel = spin_active ? 2.40
                                    : ((fabs(target_v) < fabs(st->vel_ref_mps) || st->spin_exiting)
-                                          ? 5.50
-                                          : (req->boost_enable ? 1.85 : 1.35));
+                                          ? (st->braking ? 2.55 : 2.50)
+                                          : (req->boost_enable ? 1.85 : 1.50));
         st->vel_ref_mps += ns_clamp(target_v - st->vel_ref_mps, -accel * dt_s, accel * dt_s);
 
-        if (in_standup || spin_active) {
-            /* Freeze pos_m during STAND_UP / Spin-Top (rotating forward axis != world position) */
+        if (in_standup || spin_guard) {
+            /* Freeze pos_m during STAND_UP / Spin-Top / SPIN_EXIT (rotating forward axis != world pos) */
             st->pos_m = 0.0;
             st->brake_pos_ff = 0.0;
             st->still_time_s = 0.0;
         } else if (st->braking) {
             st->brake_elapsed_s += dt_s;
-            st->pos_m = 0.0;
+            /* 目标速度已经收至零时逐渐释放此前的跟踪误差，避免停车前就开始追旧目标。 */
+            if (fabs(st->vel_ref_mps) < 0.015) st->pos_m *= 1.0 - 4.0 * dt_s;
+            st->pos_m = ns_clamp((st->pos_m + (out->vel_est_mps - st->vel_ref_mps) * dt_s) *
+                                     (1.0 - 2.5 * dt_s),
+                                 -0.08, 0.08);
             st->still_time_s = 0.0;
-            /* No reverse-walking position kick: crisp pure velocity braking! */
             st->brake_pos_ff = 0.0;
             bool stopped = !st->spin_exiting &&
-                           fabs(st->vel_ref_mps) < 0.005 &&
-                           fabs(out->vel_est_mps) < 0.045 &&
-                           fabs(v_l) < 0.060 && fabs(v_r) < 0.060 &&
-                           fabs(phi_err) < 3.5 * NS_DEG_TO_RAD &&
-                           fabs(st->dphi_filt) < 0.20 &&
+                           fabs(st->vel_ref_mps) < 0.015 &&
+                           fabs(out->vel_est_mps) < 0.050 &&
+                           fabs(v_l) < 0.065 && fabs(v_r) < 0.065 &&
+                           fabs(phi_err) < 3.0 * NS_DEG_TO_RAD &&
+                           fabs(dphi_notch) < 0.25 &&
                            fabs(dyaw) < 0.22;
             st->brake_quiet_s = stopped ? (st->brake_quiet_s + dt_s) : 0.0;
-            /* Hard 0.95 s BRAKE timeout guarantees pos_m HOLD ALWAYS engages (never walks away!) */
-            if (st->brake_quiet_s >= 0.080 || (!st->spin_exiting && st->brake_elapsed_s >= 0.95)) {
+            if (st->brake_quiet_s >= 0.080 || (!st->spin_exiting && st->brake_elapsed_s >= 1.40)) {
                 st->braking = false;
-                st->brake_pos_ff = 0.0;
+                /* 驻车点取此刻的实际位置，制动剩余力矩在混合期内逐渐退出。 */
+                st->brake_pos_ff = st->pos_m;
                 st->hold_active = true;
                 st->pos_m = 0.0;
                 st->hold_blend = 0.0;
             }
         } else if (st->hold_active) {
             st->hold_blend = fmin(1.0, st->hold_blend + dt_s / 0.160);
-            /* Leaky position anchor (tau=4s, +/-0.60m) prevents stick-slip integrator windup! */
-            st->pos_m = ns_clamp(st->pos_m + out->vel_est_mps * dt_s, -0.60, 0.60);
-            st->pos_m *= (1.0 - 0.25 * dt_s);
+            /* 保留短期位移，长时间仅缓慢释放里程误差。限幅防止打滑后追远处的旧点。 */
+            st->pos_m = ns_clamp(st->pos_m + out->vel_est_mps * dt_s, -0.30, 0.30);
+            st->pos_m *= (1.0 - 0.050 * dt_s);
+            st->holdSlowMps += dt_s / (0.060 + dt_s) * (out->vel_est_mps - st->holdSlowMps);
             if (st->hold_blend >= 0.99 && out->mode_elapsed_ms > 2000U &&
-                fabs(out->vel_est_mps) < 0.10 && fabs(dyaw) < 0.20 &&
-                fabs(st->roll_ref_rad) < 1.5 * NS_DEG_TO_RAD) {
+                fabs(out->vel_est_mps) < 0.060 && fabs(dphi_notch) < 0.20 &&
+                heightSettled &&
+                fabs(dyaw) < 0.20 && fabs(st->roll_ref_rad) < 1.5 * NS_DEG_TO_RAD) {
                 st->still_time_s += dt_s;
-                if (st->still_time_s >= 0.80 && fabs(st->pos_m) > 0.025) {
-                    /* Gentle automatic equilibrium finder (+/-2.5 deg, only after standup settles!) */
-                    st->online_trim_rad = ns_clamp(st->online_trim_rad - 0.022 * st->pos_m * dt_s,
-                                                   -0.044, 0.044);
+                if (st->still_time_s >= 3.0 && fabs(st->pos_m) > 0.025) {
+                    /* 回摆和升降腿时不把暂时的位移学成重心偏差。 */
+                    st->com_offset_trim_m = ns_clamp(
+                        st->com_offset_trim_m - 0.00035 * st->pos_m * dt_s, -0.020, 0.020);
                 }
             } else {
                 st->still_time_s = 0.0;
             }
+        } else {
+            /* Active DRIVE: leaky bounded x_err = (v_est - v_ref)*dt avoids speed overshoot while keeping legs swept */
+            st->pos_m = ns_clamp((st->pos_m + (out->vel_est_mps - st->vel_ref_mps) * dt_s) *
+                                     (1.0 - 2.5 * dt_s),
+                                 -0.08, 0.08);
+            st->still_time_s = 0.0;
+        }
+        if (!st->hold_active || spin_guard || in_standup) {
+            st->holdSlowMps = 0.0;
         }
         out->pos_m = st->pos_m;
     }
 
-    /* Common world-frame equilibrium leg angle for BOTH legs (prevents L/R fight during unequal legs!) */
-    double theta_eq  = asin(ns_clamp(p->com_back_offset_m / fmax(L0_avg, 0.12), 0.0, 0.35));
+    /* Common world-frame equilibrium leg angle: constant horizontal CoM offset / L0 (phi stays flat!) */
+    double com_eff_m = ns_clamp(p->com_back_offset_m + st->com_offset_trim_m, -0.025, 0.055);
+    double theta_eq  = asin(ns_clamp(com_eff_m / fmax(L0_avg, 0.12), -0.35, 0.35));
     double theta_err = theta_world - theta_eq;
 
     double pwr_scale = (req->power_limit_scale > 0.05)
@@ -840,14 +881,14 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
         /* Subphase 1 (LIFT): Hip Tp pitches body upright off floor bumper while LQR Tw stabilizes */
         double K[2][6];
         ns_vmc_eval_lqr_k(L0_avg, K);
-        double tp_c = ns_clamp(26.0 * phi_err + 3.2 * st->dphi_filt, -10.0, 10.0);
+        double tp_c = ns_clamp(26.0 * phi_err + 3.2 * dphi_notch, -10.0, 10.0);
         double state_err[6] = {
             ns_clamp(theta_err, -0.30, 0.30),
             st->dtheta_filt,
             0.0,
             out->vel_est_mps,
             ns_clamp(phi_err, -0.30, 0.30),
-            st->dphi_filt
+            dphi_notch
         };
         double tw_c = 0.0;
         int j;
@@ -857,10 +898,7 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
         tw_l_nm = tw_c; tw_r_nm = tw_c;
         tp_l_nm = tp_c; tp_r_nm = tp_c;
     } else {
-        /* 2026 Dual-Table 10-State 4-Input Whole-Body LQR (WBR_SILK_1 <-> WBR_MOVE):
-         *   - Quiet HOLD (move_blend=0): 100% WBR_SILK_1 -> DEAD SILENT (0.04A, ZERO shaking!)
-         *   - Active DRIVE / BRAKE (move_blend=1): 100% WBR_MOVE -> SNAPPY response & CRISP stop!
-         *   - Split U = U_bal (cols 4..9) + pwr_scale * U_spd (cols 0..3) -> power-limit never drops balance! */
+        /* 保留原有驻车、行驶两组增益与功率分配，慢速修正只作用于驻车位置和速度。 */
         double K_silk[4][10], K_move[4][10], K10[4][10];
         ns_vmc_eval_wbr10_table(k_wbr_l_poly, out->leg_l.L0_m, out->leg_r.L0_m, K_silk);
         ns_vmc_eval_wbr10_table(k_wbr_move_poly, out->leg_l.L0_m, out->leg_r.L0_m, K_move);
@@ -872,9 +910,8 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
         } else if (!st->hold_active && !spin_guard) {
             move_blend = 1.0;
         } else if (st->hold_active) {
-            /* Velocity-gated WBR_MOVE catch: 0.0 (100% dead-silent WBR_SILK_3) when |v|<=0.10 m/s,
-             * smoothly ramps to WBR_MOVE above 0.10 m/s to stop post-standup / push excursions in <20cm! */
-            move_blend = ns_clamp((fabs(out->vel_est_mps) - 0.10) / 0.16, 0.0, 1.0);
+            /* Velocity-gated catch: stay 100% in calm SILK_HI14R up to |v|=0.28 m/s (no limit-cycle switching!) */
+            move_blend = ns_clamp((fabs(out->vel_est_mps) - 0.28) / 0.20, 0.0, 1.0);
         }
         {
             int r, c;
@@ -902,20 +939,27 @@ void ns_vmc_lqr_step(ns_vmc_state_t          *st,
 
         /* Active spin/turn yaw rate boost so 3.8 rad/s spin feels crisp and exits cleanly */
         double dyaw_gain = spin_guard ? 2.40 : ((fabs(cmd_yaw) > 0.05) ? 1.60 : 1.0);
-        /* ZERO reverse-walking x_err kick in BRAKE: pure crisp WBR_MOVE velocity brake -> dead stop! */
-        double x_err = st->hold_active ? (st->hold_blend * st->pos_m) : 0.0;
+        out->posFeedbackM = spin_guard ? 0.0 : st->pos_m;
+        if (st->hold_active && !spin_guard) {
+            double h = st->hold_blend;
+            double holdPosition = ns_clamp(2.60 * st->pos_m, -0.30, 0.30);
+            out->posFeedbackM = (1.0 - h) * st->brake_pos_ff + h * holdPosition;
+            /* 补偿慢速往返，限制附加速度，快速失衡时让原平衡反馈接管。 */
+            out->holdSpeedMps = h * (1.0 - move_blend) *
+                                ns_clamp(0.26 * st->holdSlowMps, -0.045, 0.045);
+        }
 
         double x10[10] = {
-            x_err,
-            out->vel_est_mps - st->vel_ref_mps,
+            out->posFeedbackM,
+            out->vel_est_mps - st->vel_ref_mps + out->holdSpeedMps,
             yaw_err,
             dyaw_gain * (dyaw - cmd_yaw),
-            ns_clamp(theta_l_world - theta_eq, -0.35, 0.35),
+            ns_clamp(theta_l_world - theta_eq, -0.55, 0.55),
             st->dtheta_l_filt,
-            ns_clamp(theta_r_world - theta_eq, -0.35, 0.35),
+            ns_clamp(theta_r_world - theta_eq, -0.55, 0.55),
             st->dtheta_r_filt,
-            ns_clamp(phi_err, -0.30, 0.30),
-            st->dphi_filt
+            ns_clamp(phi_err, -0.45, 0.45),
+            dphi_notch
         };
 
         double u_bal[4] = { 0, 0, 0, 0 };

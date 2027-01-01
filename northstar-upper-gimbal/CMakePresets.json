@@ -1,0 +1,127 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "default",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+		    "toolchainFile": "${sourceDir}/cmake/gcc-arm-none-eabi.cmake",
+            "cacheVariables": {
+            }
+        },
+        {
+            "name": "Debug",
+            "inherits": "default",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "FourWheel",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "MC02_FOUR_WHEEL_TEST": "ON",
+                "MC02_ENABLE_MOTOR_DRIVE": "OFF"
+            }
+        },
+        {
+            "name": "FourWheel600",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "MC02_CONTINUOUS_600": "ON",
+                "MC02_FOUR_WHEEL_TEST": "OFF",
+                "MC02_ENABLE_MOTOR_DRIVE": "OFF"
+            }
+        },
+        {
+            "name": "Chassis",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "MC02_CHASSIS": "ON",
+                "MC02_CONTINUOUS_600": "OFF",
+                "MC02_FOUR_WHEEL_TEST": "OFF",
+                "MC02_ENABLE_MOTOR_DRIVE": "OFF"
+            }
+        },
+        {
+            "name": "Chassis-Release",
+            "inherits": "Chassis",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
+            "name": "Hi91-Cal",
+            "inherits": "Chassis",
+            "cacheVariables": {
+                "MC02_HI91_CALIBRATION": "ON",
+                "MC02_GIMBAL_CALIBRATION": "OFF"
+            }
+        },
+        {
+            "name": "NorthstarUpper",
+            "inherits": "default",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "MC02_NORTHSTAR_UPPER": "ON",
+                "MC02_CHASSIS": "OFF",
+                "MC02_CONTINUOUS_600": "OFF",
+                "MC02_FOUR_WHEEL_TEST": "OFF",
+                "MC02_ENABLE_MOTOR_DRIVE": "OFF"
+            }
+        },
+        {
+            "name": "NorthstarUpper-Release",
+            "inherits": "NorthstarUpper",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
+            "name": "Release",
+            "inherits": "default",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "Debug",
+            "configurePreset": "Debug"
+        },
+        {
+            "name": "FourWheel",
+            "configurePreset": "FourWheel"
+        },
+        {
+            "name": "FourWheel600",
+            "configurePreset": "FourWheel600"
+        },
+        {
+            "name": "Chassis",
+            "configurePreset": "Chassis"
+        },
+        {
+            "name": "Chassis-Release",
+            "configurePreset": "Chassis-Release"
+        },
+        {
+            "name": "Hi91-Cal",
+            "configurePreset": "Hi91-Cal"
+        },
+        {
+            "name": "NorthstarUpper",
+            "configurePreset": "NorthstarUpper"
+        },
+        {
+            "name": "NorthstarUpper-Release",
+            "configurePreset": "NorthstarUpper-Release"
+        },
+        {
+            "name": "Release",
+            "configurePreset": "Release"
+        }
+    ]
+}
